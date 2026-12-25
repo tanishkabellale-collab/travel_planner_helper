@@ -8,8 +8,12 @@ export const verifiedCareFeature: FeatureDefinition = {
   description:
     "Find nearby clinics, pharmacies, and urgent care facilities with clear verification provenance.",
   plannedRoute: "/features/verified-care",
-  status: "planned",
-  capabilities: ["Clinic & pharmacy search", "Language & hours metadata", "Verified source badges"],
+  status: "active",
+  capabilities: [
+    "Specialty & budget search",
+    "Simulated credential evidence",
+    "Itemized fee comparison",
+  ],
 };
 
 export type { CareFacilityStub } from "./types";

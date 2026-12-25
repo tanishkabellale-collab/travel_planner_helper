@@ -74,7 +74,8 @@ export function SiteHeader({
   const isExploreActive =
     pathname === "/" ||
     pathname.startsWith("/connectivity") ||
-    pathname.startsWith("/features/powermap");
+    pathname.startsWith("/features/powermap") ||
+    pathname.startsWith("/features/verified-care");
 
   return (
     <header className="sticky top-0 z-30 border-b border-border-subtle bg-surface-elevated/95 backdrop-blur-xs">

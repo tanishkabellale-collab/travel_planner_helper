@@ -17,7 +17,9 @@ export function MobileBottomNav({ userEmail, isConfigured }: MobileBottomNavProp
 
   const isHome = pathname === "/";
   const isExplore =
-    pathname.startsWith("/connectivity") || pathname.startsWith("/features/powermap");
+    pathname.startsWith("/connectivity") ||
+    pathname.startsWith("/features/powermap") ||
+    pathname.startsWith("/features/verified-care");
 
   return (
     <>
