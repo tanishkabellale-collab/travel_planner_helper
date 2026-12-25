@@ -1,8 +1,8 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { SidebarNav } from "@/components/layout/SidebarNav";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
 interface AppShellProps {
@@ -15,26 +15,22 @@ export function AppShell({ userEmail, isAuthConfigured, children }: AppShellProp
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-surface text-text-primary">
-      <SidebarNav />
+    <div className="flex min-h-screen flex-col bg-surface pb-16 text-text-primary md:pb-0">
+      <SiteHeader
+        userEmail={userEmail}
+        isConfigured={isAuthConfigured}
+        isMobileNavOpen={isMobileNavOpen}
+        onOpenMobileNav={() => setIsMobileNavOpen(true)}
+      />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <SiteHeader
-          userEmail={userEmail}
-          isConfigured={isAuthConfigured}
-          isMobileNavOpen={isMobileNavOpen}
-          onOpenMobileNav={() => setIsMobileNavOpen(true)}
-        />
+      <main className="flex-1">{children}</main>
 
-        <main className="flex-1">{children}</main>
-
-        <footer className="border-t border-border-subtle bg-surface-elevated">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <span>Traveler Helper Platform · Phase 0 Foundation</span>
-            <span className="font-mono">Next.js · TypeScript · Tailwind CSS · Supabase Auth</span>
-          </div>
-        </footer>
-      </div>
+      <footer className="border-t border-border-subtle bg-surface-elevated">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span>Safar Go — Your trusted local guide, exactly when you need it.</span>
+          <span className="font-mono">Phase 1 · Smart Connectivity Finder (Demo Data)</span>
+        </div>
+      </footer>
 
       <MobileNav
         isOpen={isMobileNavOpen}
@@ -42,6 +38,8 @@ export function AppShell({ userEmail, isAuthConfigured, children }: AppShellProp
         userEmail={userEmail}
         isConfigured={isAuthConfigured}
       />
+
+      <MobileBottomNav userEmail={userEmail} isConfigured={isAuthConfigured} />
     </div>
   );
 }

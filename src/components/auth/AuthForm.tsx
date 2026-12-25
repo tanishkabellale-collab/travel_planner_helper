@@ -149,7 +149,7 @@ export function AuthForm({ mode, nextPath, initialNotice, isConfigured }: AuthFo
           {isSignup ? "Create Account" : "Welcome Back"}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-navy-brand">
-          {isSignup ? "Sign up for Traveler Helper" : "Sign in to Traveler Helper"}
+          {isSignup ? "Sign up for Safar Go" : "Sign in to Safar Go"}
         </h1>
         <p className="text-sm leading-relaxed text-text-muted">
           {isSignup

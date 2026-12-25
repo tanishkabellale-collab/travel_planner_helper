@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
 import "@/app/globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -15,9 +15,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Traveler Helper Platform",
+  title: "Safar Go — Your trusted local guide, exactly when you need it.",
   description:
-    "Modular travel assistance platform foundation built with Next.js, TypeScript, and Tailwind CSS.",
+    "Safar Go helps travelers find reliable connectivity, essential utilities, care, menus, and local insights.",
+  icons: {
+    icon: "/images/safar-go-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -26,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-surface font-sans text-text-primary antialiased">
         {children}
       </body>

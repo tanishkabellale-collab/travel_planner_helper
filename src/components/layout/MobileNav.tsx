@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { NavLinks } from "@/components/layout/NavLinks";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/Button";
 import { CloseIcon } from "@/components/ui/Icons";
 
@@ -54,14 +55,8 @@ export function MobileNav({ isOpen, onClose, userEmail, isConfigured }: MobileNa
 
       <div className="relative flex h-full w-80 max-w-[85vw] flex-col border-r border-border-subtle bg-surface-elevated shadow-lg">
         <div className="flex h-16 items-center justify-between gap-3 border-b border-border-subtle px-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-brand font-mono text-xs font-semibold text-white"
-            >
-              TH
-            </span>
-            <span className="truncate text-sm font-semibold text-navy-brand">Traveler Helper</span>
+          <div className="flex min-w-0 items-center">
+            <BrandLogo size="sm" />
           </div>
 
           <button

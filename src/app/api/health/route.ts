@@ -7,7 +7,7 @@ export async function GET() {
     return apiSuccess(
       {
         status: "ok",
-        service: "traveler-helper-platform",
+        service: "safar-go",
       },
       {
         status: 200,

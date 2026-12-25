@@ -21,8 +21,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#f7f6f2",
-          color: "#0f1e36",
+          backgroundColor: "#fafafa",
+          color: "#111111",
           fontFamily: "ui-sans-serif, system-ui, sans-serif",
           padding: "24px",
         }}
@@ -33,7 +33,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             width: "100%",
             maxWidth: "36rem",
             backgroundColor: "#ffffff",
-            border: "1px solid #e4e1d8",
+            border: "1px solid #e4e4e7",
             borderRadius: "16px",
             padding: "32px",
           }}
@@ -45,15 +45,15 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               fontWeight: 600,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#0f766e",
+              color: "#ea580c",
             }}
           >
             Application Error
           </p>
-          <h1 style={{ margin: "12px 0 8px", fontSize: "24px", color: "#13294b" }}>
+          <h1 style={{ margin: "12px 0 8px", fontSize: "24px", color: "#111111" }}>
             Something went wrong
           </h1>
-          <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "#4b5c73" }}>
+          <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "#52525b" }}>
             An unexpected error interrupted the application. You can retry loading or return to the
             overview page.
           </p>
@@ -63,7 +63,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 margin: "12px 0 0",
                 fontSize: "12px",
                 fontFamily: "ui-monospace, monospace",
-                color: "#4b5c73",
+                color: "#52525b",
               }}
             >
               Reference: {error.digest}
@@ -76,7 +76,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               style={{
                 border: "none",
                 borderRadius: "8px",
-                backgroundColor: "#0f766e",
+                backgroundColor: "#ea580c",
                 color: "#ffffff",
                 padding: "10px 16px",
                 fontSize: "14px",
@@ -89,10 +89,10 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             <a
               href="/"
               style={{
-                border: "1px solid #e4e1d8",
+                border: "1px solid #e4e4e7",
                 borderRadius: "8px",
-                backgroundColor: "#f7f6f2",
-                color: "#0f1e36",
+                backgroundColor: "#fafafa",
+                color: "#111111",
                 padding: "10px 16px",
                 fontSize: "14px",
                 fontWeight: 500,

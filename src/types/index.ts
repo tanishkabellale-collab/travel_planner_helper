@@ -63,7 +63,7 @@ export interface FeatureDefinition {
   name: string;
   shortLabel: string;
   description: string;
-  plannedRoute: `/features/${FeatureSlug}`;
+  plannedRoute: "/connectivity" | `/features/${FeatureSlug}`;
   status: FeatureStatus;
   capabilities: readonly string[];
 }

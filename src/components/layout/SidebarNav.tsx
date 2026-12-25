@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { NavLinks } from "@/components/layout/NavLinks";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function SidebarNav() {
   return (
@@ -10,16 +11,8 @@ export function SidebarNav() {
       className="hidden border-r border-border-subtle bg-surface-elevated lg:flex lg:w-64 lg:shrink-0 lg:flex-col"
     >
       <div className="flex h-16 items-center gap-3 border-b border-border-subtle px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-brand font-mono text-xs font-semibold text-white"
-          >
-            TH
-          </span>
-          <span className="truncate text-sm font-semibold tracking-tight text-navy-brand">
-            Traveler Helper
-          </span>
+        <Link href="/" className="flex min-w-0 items-center">
+          <BrandLogo size="md" />
         </Link>
       </div>
 

@@ -53,7 +53,7 @@ export function NavLinks({ onNavigate }: NavLinksProps) {
                 <ModuleIcon id={item.id} className="h-4 w-4 shrink-0 opacity-75" />
                 <span className="truncate">{item.shortLabel}</span>
               </span>
-              <Badge variant="muted">Planned</Badge>
+              <Badge variant="muted">Coming Soon</Badge>
             </div>
           </li>
         );

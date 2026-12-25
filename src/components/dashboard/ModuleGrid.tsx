@@ -14,9 +14,9 @@ import { getFeatureNavItems } from "@/lib/navigation";
 import type { FeatureSlug, FeatureStatus } from "@/types";
 
 const STATUS_DISPLAY: Record<FeatureStatus, { label: string; variant: BadgeVariant }> = {
-  planned: { label: "Planned", variant: "muted" },
+  planned: { label: "Coming Soon", variant: "muted" },
   "in-progress": { label: "In Progress", variant: "navy" },
-  active: { label: "Active", variant: "accent" },
+  active: { label: "Available", variant: "success" },
 };
 
 export function ModuleGrid() {
@@ -27,10 +27,11 @@ export function ModuleGrid() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 id="platform-modules-heading" className="text-lg font-semibold text-navy-brand">
-            Platform Modules
+            Safar Go Modules
           </h2>
           <p className="text-sm text-text-muted">
-            Independent travel modules registered for phased rollout.
+            Smart Connectivity Finder is live with Pune demo data; remaining utilities are queued
+            for upcoming phases.
           </p>
         </div>
         <Badge variant="navy">{featureItems.length} Modules</Badge>
@@ -42,13 +43,29 @@ export function ModuleGrid() {
           const moduleDef = getFeatureBySlug(slug);
           const statusKey: FeatureStatus = item.status === "active" ? "active" : item.status;
           const statusMeta = STATUS_DISPLAY[statusKey];
+          const isActive = item.href !== null;
 
           return (
-            <Card key={item.id} className="flex flex-col justify-between">
+            <Card
+              key={item.id}
+              className={[
+                "flex flex-col justify-between",
+                isActive ? "border-accent/50" : undefined,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
               <div>
                 <CardHeader>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                    <div
+                      className={[
+                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+                        isActive
+                          ? "bg-accent-soft text-accent"
+                          : "bg-surface-muted text-text-muted",
+                      ].join(" ")}
+                    >
                       <ModuleIcon id={item.id} className="h-5 w-5" />
                     </div>
                     <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
@@ -73,7 +90,10 @@ export function ModuleGrid() {
                         <li key={capability} className="flex items-center gap-2">
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                            className={[
+                              "h-1.5 w-1.5 shrink-0 rounded-full",
+                              isActive ? "bg-accent" : "bg-border-subtle",
+                            ].join(" ")}
                           />
                           <span className="truncate">{capability}</span>
                         </li>
@@ -90,16 +110,16 @@ export function ModuleGrid() {
 
                 {item.href !== null ? (
                   <LinkButton href={item.href} variant="primary" size="sm">
-                    Open module
+                    Open Finder
                   </LinkButton>
                 ) : (
                   <Button
                     variant="outline"
                     size="sm"
                     disabled
-                    title={`${item.label} will be enabled in its dedicated build phase`}
+                    title={`${item.label} — Coming Soon`}
                   >
-                    Scheduled
+                    Coming Soon
                   </Button>
                 )}
               </CardFooter>

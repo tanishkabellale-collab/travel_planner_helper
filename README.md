@@ -1,6 +1,8 @@
-# Traveler Helper Platform
+# Safar Go (Traveler Helper Platform)
 
-A modular, hackathon-ready travel assistance platform designed to help travelers solve practical, high-friction needs on the move—starting from a clean, extensible Phase 0 foundation.
+> **Your trusted local guide, exactly when you need it.**
+
+A modular, hackathon-ready travel assistance platform designed to help travelers solve practical, high-friction needs on the move.
 
 ---
 
@@ -8,38 +10,39 @@ A modular, hackathon-ready travel assistance platform designed to help travelers
 
 Travelers frequently rely on fragmented apps, unreliable crowd posts, or opaque listings when trying to find reliable internet, locate power outlets, identify trustworthy healthcare, understand unfamiliar restaurant menus, or discover authentic neighborhood spots.
 
-The **Traveler Helper Platform** aims to unify these five utilities inside a single, modular workspace built around:
+**Safar Go** unifies these five utilities inside a single, modular workspace built around:
 
 - **Independent feature modules** that can be developed, tested, and shipped one by one without cross-module coupling.
 - **Explicit data provenance** (`verified`, `community-reported`, `simulated`, `unknown`) so travelers always know how trustworthy a record is.
 - **Accessible, responsive UI** across mobile, tablet, and desktop viewports.
-- **Safe defaults** for error handling, environment validation, and cookie-based authentication.
+- **Safe defaults** for error handling, environment validation, Row Level Security (RLS), and cookie-based authentication.
 
 ---
 
 ## Current Implementation Status
 
-> **Phase 0 (Foundation) is implemented; none of the five travel feature modules are implemented yet.**
+> **Phase 0 (Foundation) and Phase 1 (Feature #1 — Smart Connectivity Finder with simulated Pune demo data) are implemented. Features #3, #4, #5, and #6 remain Coming Soon / Planned.**
 
-| Area                                                   | Status          | Notes                                                                                                     |
-| ------------------------------------------------------ | --------------- | --------------------------------------------------------------------------------------------------------- |
-| Repository hygiene & env templates                     | **Implemented** | `.gitignore`, `.env.example`, `.env.local` (gitignored)                                                   |
-| Core Next.js + TypeScript + Tailwind setup             | **Implemented** | Next.js 16 App Router, strict TS, Tailwind CSS v4 tokens, Biome                                           |
-| Modular feature boundaries & shared contracts          | **Implemented** | `src/types/`, `src/lib/env.ts`, `src/lib/navigation.ts`, `src/features/registry.ts`                       |
-| Error handling & health API                            | **Implemented** | `src/lib/errors.ts`, `ErrorBoundary`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `GET /api/health` |
-| Supabase authentication & session refresh              | **Implemented** | Browser/server clients, `src/proxy.ts`, `/login`, `/signup`, `/auth/callback`, `POST /api/auth/logout`    |
-| Shared UI primitives & responsive layout shell         | **Implemented** | `AppShell`, `SiteHeader`, `SidebarNav`, `MobileNav`, `ModuleGrid`, UI primitives                          |
-| Features #1, #3, #4, #5, #6 (business logic, DB, maps) | **Planned**     | Stub descriptors and type boundaries only under `src/features/`                                           |
+| Area                                                  | Status                      | Notes                                                                                                             |
+| ----------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Repository hygiene & env templates                    | **Implemented**             | `.gitignore`, `.env.example`, `.env.local` (gitignored)                                                           |
+| Core Next.js + TypeScript + Tailwind setup            | **Implemented**             | Next.js 16 App Router, strict TS, Tailwind CSS v4 tokens, Manrope font, Biome                                     |
+| Modular feature boundaries & shared contracts         | **Implemented**             | `src/types/`, `src/lib/env.ts`, `src/lib/navigation.ts`, `src/features/registry.ts`                               |
+| Error handling & health API                           | **Implemented**             | `src/lib/errors.ts`, `ErrorBoundary`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `GET /api/health`         |
+| Supabase authentication & session refresh             | **Implemented**             | Browser/server clients, `src/proxy.ts`, `/login`, `/signup`, `/auth/callback`, `POST /api/auth/logout`            |
+| Safar Go UI & responsive navigation                   | **Implemented**             | `AppShell`, `SiteHeader`, `MobileBottomNav`, Explore dashboard, UI primitives                                     |
+| **Feature #1 — Smart Connectivity Finder**            | **Implemented (Demo Data)** | `/connectivity`, `/connectivity/[id]`, `/api/connectivity*`, Leaflet + OSM, Supabase + PostGIS (`is_demo = true`) |
+| Features #3, #4, #5, #6 (PowerMap, Care, Menu, Picks) | **Coming Soon / Planned**   | Stub descriptors and type boundaries only under `src/features/`                                                   |
 
 ---
 
-## Five Planned Feature Modules
+## Five Feature Modules
 
-1. **Feature #1 — Smart Connectivity Finder** (`connectivity`): Discover nearby Wi-Fi hotspots, cellular coverage notes, and work-friendly connectivity spots. _(Planned)_
-2. **Feature #3 — PowerMap** (`powermap`): Locate public charging stations, outlet-equipped cafes, and regional plug/voltage guidance. _(Planned)_
-3. **Feature #4 — VerifiedCareFinder** (`verified-care`): Find nearby clinics, pharmacies, and urgent care facilities with clear verification provenance. _(Planned)_
-4. **Feature #5 — MenuLens** (`menulens`): Translate dishes, surface dietary or allergen flags, and inspect local food explanations. _(Planned)_
-5. **Feature #6 — LocalPicks** (`localpicks`): Curated neighborhood spots, transit tips, and authentic recommendations separated by source trust. _(Planned)_
+1. **Feature #1 — Smart Connectivity Finder** (`connectivity`): Search Pune demo WiFi hotspots, eSIM options, Local SIM counters, and offline connectivity tips on an interactive Leaflet + OpenStreetMap view backed by Supabase PostgreSQL + PostGIS. _**(Implemented with simulated demo data)**_
+2. **Feature #3 — PowerMap** (`powermap`): Locate public charging stations, outlet-equipped cafes, and regional plug/voltage guidance. _**(Coming Soon)**_
+3. **Feature #4 — VerifiedCareFinder** (`verified-care`): Find nearby clinics, pharmacies, and urgent care facilities with clear verification provenance. _**(Coming Soon)**_
+4. **Feature #5 — MenuLens** (`menulens`): Translate dishes, surface dietary or allergen flags, and inspect local food explanations. _**(Coming Soon)**_
+5. **Feature #6 — LocalPicks** (`localpicks`): Curated neighborhood spots, transit tips, and authentic recommendations separated by source trust. _**(Coming Soon)**_
 
 See [docs/features.md](docs/features.md) for detailed scope, expected data requirements, and planned integrations for each module.
 
@@ -47,28 +50,23 @@ See [docs/features.md](docs/features.md) for detailed scope, expected data requi
 
 ## Technology Stack
 
-### Implemented in Phase 0
-
 - **Framework:** Next.js `16.5.3` (App Router, `src/` directory, `src/proxy.ts`)
 - **UI Library:** React `19.3.1`
 - **Language:** TypeScript `5.9.x` (`strict: true`, `noUncheckedIndexedAccess: true`)
-- **Styling:** Tailwind CSS `4.x` (`@tailwindcss/postcss`) with custom CSS design tokens
-- **Authentication:** Supabase Auth via `@supabase/supabase-js` and `@supabase/ssr`
+- **Styling:** Tailwind CSS `4.x` (`@tailwindcss/postcss`) with Safar Go design tokens
+- **Authentication & Database:** Supabase Auth, Supabase PostgreSQL + PostGIS (`@supabase/supabase-js`, `@supabase/ssr`)
+- **Maps:** Leaflet (`1.9.4`) and OpenStreetMap
 - **Linting & Formatting:** Biome `2.6.x` (`biome.json`)
-
-### Planned for Feature Phases & Deployment
-
-- **Database:** Supabase PostgreSQL with PostGIS (for spatial queries in feature phases)
-- **Maps:** Leaflet and OpenStreetMap (deferred until Feature #1)
 - **Version Control & Hosting:** GitHub and Vercel
 
 ---
 
 ## Architecture Overview
 
-- **Feature isolation:** Each planned module lives in `src/features/<slug>/` with its own `index.ts` and `types.ts`, aggregated exclusively through `src/features/registry.ts` and `src/lib/navigation.ts`.
-- **Server/client separation:** Server Components (`src/app/page.tsx`, `/login`, `/signup`) inspect session state via `getCurrentUser()` and pass plain serializable props to Client Components (`AppShell`, `SiteHeader`, `MobileNav`).
-- **Safe API & error contracts:** Shared `ApiResponse<T>` (`ok: true | false`) and `AppError` in `src/lib/errors.ts` prevent leaking stack traces, internal error details, or environment credentials.
+- **Feature isolation:** Each module lives in `src/features/<slug>/` with its own `index.ts` and `types.ts`, aggregated exclusively through `src/features/registry.ts` and `src/lib/navigation.ts`.
+- **Server/client separation:** Server Components (`src/app/page.tsx`, `/connectivity`, `/login`, `/signup`) fetch auth/database data via `getCurrentUser()` and server query helpers, passing plain serializable props to Client Components.
+- **Database & Spatial Search:** Feature #1 queries `public.connectivity_locations` and `public.connectivity_plans` through `src/features/connectivity/lib/connectivity-queries.ts` and `/api/connectivity*`, using PostGIS (`ST_DWithin` / `ST_Distance`) when available and falling back gracefully to Haversine distance if PostGIS is absent.
+- **Simulated Demo Labelling:** Every seeded Pune location and plan carries `is_demo = true` (`verification_status = 'simulated'`), surfaced across the UI with explicit demo badges and disclaimers—never represented as live or independently verified telemetry.
 
 For full architectural details and diagrams, see [docs/architecture.md](docs/architecture.md).
 
@@ -81,7 +79,16 @@ travel_planner_helper/
 ├── docs/
 │   ├── architecture.md             # System architecture, auth flow & Mermaid diagram
 │   ├── development-guide.md        # Workflow, conventions, verification & git rules
-│   └── features.md                 # Detailed specification for the 5 planned modules
+│   └── features.md                 # Detailed specification for the 5 modules
+├── scripts/
+│   └── seed-connectivity.mjs       # Optional CLI upsert script (requires service-role key)
+├── supabase/
+│   ├── migrations/
+│   │   ├── 202612250001_connectivity_schema_and_rls.sql
+│   │   ├── 202612250002_postgis_nearby_support.sql
+│   │   └── 202612250003_connectivity_read_permissions.sql
+│   ├── README.md                   # Database setup & PostGIS verification notes
+│   └── seed.sql                    # Repeatable Pune demo dataset (is_demo = true)
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/
@@ -90,20 +97,24 @@ travel_planner_helper/
 │   │   │   └── signup/page.tsx         # Sign-up page
 │   │   ├── api/
 │   │   │   ├── auth/logout/route.ts    # Server cookie sign-out endpoint
+│   │   │   ├── connectivity/           # GET /api/connectivity, /[id], /plans
 │   │   │   └── health/route.ts         # Safe health check endpoint
+│   │   ├── connectivity/
+│   │   │   ├── [id]/page.tsx           # Location details & demo plans view
+│   │   │   └── page.tsx                # Stay Connected — Smart Connectivity Finder
 │   │   ├── error.tsx                   # Route-level error boundary
 │   │   ├── global-error.tsx            # Root fallback error boundary
-│   │   ├── globals.css                 # Tailwind v4 & design tokens
-│   │   ├── layout.tsx                  # Root layout & Google Fonts
+│   │   ├── globals.css                 # Tailwind v4 & Safar Go tokens
+│   │   ├── layout.tsx                  # Root layout & Manrope / JetBrains Mono fonts
 │   │   ├── not-found.tsx               # Custom 404 page
-│   │   └── page.tsx                    # Responsive overview / authenticated dashboard
+│   │   └── page.tsx                    # Explore dashboard & nearby map preview
 │   ├── components/
 │   │   ├── auth/                       # AuthForm, SignOutButton
-│   │   ├── dashboard/                  # ModuleGrid
-│   │   ├── layout/                     # AppShell, SiteHeader, SidebarNav, MobileNav, NavLinks, PageContainer, PageHeader
+│   │   ├── dashboard/                  # ExploreSearchHero, ModuleGrid, NearbyMapPreview
+│   │   ├── layout/                     # AppShell, SiteHeader, MobileBottomNav, MobileNav, etc.
 │   │   └── ui/                         # Badge, Button, Card, ErrorBoundary, Icons, Input, StateViews
 │   ├── features/
-│   │   ├── connectivity/               # Feature #1 boundary (planned)
+│   │   ├── connectivity/               # Feature #1 components, queries, validation, offline tips
 │   │   ├── localpicks/                 # Feature #6 boundary (planned)
 │   │   ├── menulens/                   # Feature #5 boundary (planned)
 │   │   ├── powermap/                   # Feature #3 boundary (planned)
@@ -144,23 +155,28 @@ travel_planner_helper/
    ```bash
    cd travel_planner_helper
    ```
+
 2. Install dependencies:
 
    ```bash
    npm install
    ```
+
 3. Copy the environment template to `.env.local`:
 
    ```bash
    cp .env.example .env.local
    ```
-4. Configure your Supabase values in `.env.local` (optional for running `/` and `/api/health`; required for authentication).
-5. Start the development server:
+
+4. Configure your Supabase project values in `.env.local`.
+5. Apply the Supabase database migrations and seed data (see **Supabase Database Setup** below).
+6. Start the development server:
 
    ```bash
    npm run dev
    ```
-6. Open `http://localhost:3000`.
+
+7. Open `http://localhost:3000` (and `http://localhost:3000/connectivity`).
 
 ---
 
@@ -168,12 +184,12 @@ travel_planner_helper/
 
 Environment variables are validated in `src/lib/env.ts` without crashing when optional Supabase keys are missing.
 
-| Variable                        | Scope       | Required in Phase 0                      | Purpose                                          |
-| ------------------------------- | ----------- | ---------------------------------------- | ------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL`          | Public      | No (defaults to `http://localhost:3000`) | Base URL for metadata & auth callback redirects  |
-| `NEXT_PUBLIC_SUPABASE_URL`      | Public      | For auth only                            | Supabase project URL                             |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public      | For auth only                            | Supabase publishable or legacy anon key          |
-| `SUPABASE_SERVICE_ROLE_KEY`     | Server-only | No                                       | Reserved for future privileged server operations |
+| Variable                        | Scope       | Required                                 | Purpose                                              |
+| ------------------------------- | ----------- | ---------------------------------------- | ---------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | Public      | No (defaults to `http://localhost:3000`) | Base URL for metadata & auth callback redirects      |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Public      | For auth & Feature #1 DB queries         | Supabase project URL                                 |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public      | For auth & Feature #1 DB queries         | Supabase publishable or legacy anon key              |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Server-only | Optional (CLI seed script only)          | Reserved for CLI seeding / privileged server scripts |
 
 Never commit `.env.local` or real credentials. Only `.env.example` (containing placeholders) is tracked by Git.
 
@@ -186,11 +202,27 @@ Never commit `.env.local` or real credentials. Only `.env.example` (containing p
    - Set **Site URL** to `http://localhost:3000`.
    - Add `http://localhost:3000/auth/callback` under **Redirect URLs** (plus your Vercel production callback URL when deployed).
 3. Under **Authentication → Providers → Email**, ensure the Email provider is enabled.
-4. Auth routes available in Phase 0:
+4. Auth routes:
    - `/signup` — email/password registration with email confirmation prompt
    - `/login` — email/password sign-in with safe redirect validation (`sanitizeRedirectPath`)
    - `/auth/callback` — handles PKCE `code` exchange and OTP `token_hash` verification
    - `POST /api/auth/logout` — server-side sign-out clearing auth cookies
+
+---
+
+## Supabase Database Setup (Feature #1)
+
+Run the SQL files in your Supabase Dashboard → **SQL Editor** in this exact order:
+
+1. **`supabase/migrations/202612250001_connectivity_schema_and_rls.sql`**
+   - Creates `public.connectivity_locations` and `public.connectivity_plans` with check constraints, indexes, `updated_at` triggers, and Row Level Security (`SELECT` restricted to `is_published = true`; writes restricted to admins with `app_metadata.role = 'admin'`).
+2. **`supabase/migrations/202612250002_postgis_nearby_support.sql`**
+   - Checks `pg_available_extensions` for `postgis`. If available, enables PostGIS, adds a trigger-maintained `location_geog` (`geography(Point, 4326)`) column + GiST index, and creates the `SECURITY INVOKER` nearby RPC `public.get_nearby_connectivity_locations`. Falls back cleanly to a clamped Haversine RPC if PostGIS is unavailable.
+3. **`supabase/migrations/202612250003_connectivity_read_permissions.sql`**
+   - Grants `USAGE` on `schema public` and least-privilege `SELECT` on both connectivity tables to `anon` and `authenticated` so RLS policies can evaluate public reads.
+4. **`supabase/seed.sql`**
+   - Repeatable (`ON CONFLICT (slug) DO UPDATE`) Pune demo dataset seeding 10 locations (Cafés, Hotels, Libraries, Airport, Coworking, Connectivity Hub) and 4 demo eSIM/Local SIM plans. Every seeded row is flagged `is_demo = true` (`verification_status = 'simulated'`).
+   - _(Optional CLI alternative)_: Set `SUPABASE_SERVICE_ROLE_KEY` temporarily in `.env.local` and run `node scripts/seed-connectivity.mjs`.
 
 ---
 
@@ -211,9 +243,9 @@ Defined in `package.json`:
 
 ## Development Roadmap
 
-- **Phase 0 — Project Foundation:** Repository hygiene, Next.js + TypeScript + Tailwind setup, modular boundaries, error handling, Supabase Auth, shared UI/layout, and documentation.
-- **Phase 1 — Feature #1:** Smart Connectivity Finder (+ initial Leaflet/OpenStreetMap integration and PostGIS schema).
-- **Phase 2 — Feature #3:** PowerMap.
-- **Phase 3 — Feature #4:** VerifiedCareFinder.
-- **Phase 4 — Feature #5:** MenuLens.
-- **Phase 5 — Feature #6:** LocalPicks.
+- **Phase 0 — Project Foundation:** Repository hygiene, Next.js + TypeScript + Tailwind setup, modular boundaries, error handling, Supabase Auth, shared UI/layout, and documentation. _(Complete)_
+- **Phase 1 — Feature #1:** Smart Connectivity Finder (Leaflet/OpenStreetMap UI, Supabase schema/RLS/PostGIS, repeatable Pune demo seed). _(Complete)_
+- **Phase 2 — Feature #3:** PowerMap. _(Planned)_
+- **Phase 3 — Feature #4:** VerifiedCareFinder. _(Planned)_
+- **Phase 4 — Feature #5:** MenuLens. _(Planned)_
+- **Phase 5 — Feature #6:** LocalPicks. _(Planned)_

@@ -7,8 +7,8 @@ export const connectivityFeature: FeatureDefinition = {
   shortLabel: "Connectivity",
   description:
     "Discover nearby Wi-Fi hotspots, cellular coverage notes, and work-friendly connectivity spots.",
-  plannedRoute: "/features/connectivity",
-  status: "planned",
+  plannedRoute: "/connectivity",
+  status: "active",
   capabilities: [
     "Spatial hotspot lookup",
     "Speed & reliability provenance",
