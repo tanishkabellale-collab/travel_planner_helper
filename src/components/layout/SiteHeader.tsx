@@ -71,7 +71,10 @@ export function SiteHeader({
   }, [profileOpen]);
 
   const avatarInitial = userEmail ? userEmail.charAt(0).toUpperCase() : "G";
-  const isExploreActive = pathname === "/" || pathname.startsWith("/connectivity");
+  const isExploreActive =
+    pathname === "/" ||
+    pathname.startsWith("/connectivity") ||
+    pathname.startsWith("/features/powermap");
 
   return (
     <header className="sticky top-0 z-30 border-b border-border-subtle bg-surface-elevated/95 backdrop-blur-xs">

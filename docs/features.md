@@ -29,19 +29,21 @@ Every future feature must classify its records using the shared `DataProvenance`
 ## 2. PowerMap (Feature #3)
 
 - **Module path:** `src/features/powermap/`
-- **Planned route:** `/features/powermap`
-- **Current implementation status:** **Planned** (Phase 0 `index.ts` descriptor and `PowerOutletSpotStub` type boundary only; no UI, API, or database tables implemented)
+- **Routes:** `/features/powermap`, `/features/powermap/[id]`
+- **API routes:** `GET /api/powermap`, `GET /api/powermap/[id]`, `POST /api/powermap/[id]/reports`, `GET /api/powermap/plug-guides`
+- **Current implementation status:** **Implemented (Demo Data)** — Interactive Leaflet + OpenStreetMap explorer, location detail view, Supabase PostgreSQL + PostGIS backend, authenticated community status reporting, and country plug compatibility guide backed by fictional Pune demo data (`is_demo = true`, `verification_status = 'simulated'`).
 - **Problem addressed:** Dead phones or laptops during long travel days can cut off boarding passes, maps, and payments; finding accessible outlets and knowing local plug/voltage standards is often guesswork.
 - **Target users:** Commuters, transit travelers, remote workers, and international travelers carrying multi-device gear.
-- **Planned functionality:**
-  - Interactive lookup of public charging stations and outlet-equipped cafes/transit hubs.
-  - Regional electrical guidance (plug types, voltage, frequency) alongside location results.
-  - Availability and access status tagged with data provenance.
-- **Expected data requirements:**
-  - Location coordinates, outlet availability notes, connector/plug types, access conditions, and `ProvenanceMetadata`.
-- **Planned integrations:**
-  - Leaflet + OpenStreetMap for spatial pins and filtering.
-  - Supabase PostgreSQL + PostGIS for nearby charging location queries.
+- **Implemented functionality:**
+  - Interactive Leaflet + OpenStreetMap map synced with scrollable charging-point cards on desktop and a List/Map toggle on mobile.
+  - Text search by venue name, area, or address, plus filters for port type (`usb-c`, `usb-a`, `ac-socket`, `fast-charge`), access (`free`, `paid`), and reported status (`working`, `occupied`, `unknown`).
+  - "Sort Nearby" using browser geolocation (falling back to Pune center `18.5362, 73.8615`, 15 km radius) backed by PostGIS (`get_nearby_powermap_locations`) with a clamped Haversine fallback.
+  - Location detail view (`/features/powermap/[id]`) with OpenStreetMap directions links, socket/USB-A/USB-C/operating-hours metadata, recent community reports, and an authenticated form (`POST /api/powermap/[id]/reports`) to submit live status updates (`working`, `occupied`, `unknown`) that trigger-update the parent location's `reported_status` and `last_reported_at`.
+  - Country plug compatibility guide (`public.country_plug_guides` / `GET /api/powermap/plug-guides`) covering plug types, voltage, frequency, and adapter notes.
+- **Database tables (Migration 004):**
+  - `public.powermap_locations`, `public.powermap_reports`, and `public.country_plug_guides` with RLS, `anon`/`authenticated` `SELECT` grants on published rows, and authenticated user `INSERT` policies for community reports.
+- **Seeded demo dataset (`supabase/seed_powermap.sql` / `scripts/seed-powermap.mjs`):**
+  - 20 fictional Pune charging locations, 50 simulated community reports, and 10 country plug compatibility guides (`is_demo = true`, `verification_status = 'simulated'`). Not verified real-world facility telemetry.
 
 ---
 

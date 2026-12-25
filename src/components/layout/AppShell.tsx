@@ -28,7 +28,7 @@ export function AppShell({ userEmail, isAuthConfigured, children }: AppShellProp
       <footer className="border-t border-border-subtle bg-surface-elevated">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>Safar Go — Your trusted local guide, exactly when you need it.</span>
-          <span className="font-mono">Phase 1 · Smart Connectivity Finder (Demo Data)</span>
+          <span className="font-mono">Safar Go · Connectivity &amp; PowerMap (Demo Data)</span>
         </div>
       </footer>
 

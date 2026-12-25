@@ -21,25 +21,26 @@ Travelers frequently rely on fragmented apps, unreliable crowd posts, or opaque 
 
 ## Current Implementation Status
 
-> **Phase 0 (Foundation) and Phase 1 (Feature #1 — Smart Connectivity Finder with simulated Pune demo data) are implemented. Features #3, #4, #5, and #6 remain Coming Soon / Planned.**
+> **Phase 0 (Foundation), Phase 1 (Feature #1 — Smart Connectivity Finder), and Feature #3 (PowerMap) are implemented with simulated Pune demo data. Features #4, #5, and #6 remain Coming Soon / Planned.**
 
-| Area                                                  | Status                      | Notes                                                                                                             |
-| ----------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Repository hygiene & env templates                    | **Implemented**             | `.gitignore`, `.env.example`, `.env.local` (gitignored)                                                           |
-| Core Next.js + TypeScript + Tailwind setup            | **Implemented**             | Next.js 16 App Router, strict TS, Tailwind CSS v4 tokens, Manrope font, Biome                                     |
-| Modular feature boundaries & shared contracts         | **Implemented**             | `src/types/`, `src/lib/env.ts`, `src/lib/navigation.ts`, `src/features/registry.ts`                               |
-| Error handling & health API                           | **Implemented**             | `src/lib/errors.ts`, `ErrorBoundary`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `GET /api/health`         |
-| Supabase authentication & session refresh             | **Implemented**             | Browser/server clients, `src/proxy.ts`, `/login`, `/signup`, `/auth/callback`, `POST /api/auth/logout`            |
-| Safar Go UI & responsive navigation                   | **Implemented**             | `AppShell`, `SiteHeader`, `MobileBottomNav`, Explore dashboard, UI primitives                                     |
-| **Feature #1 — Smart Connectivity Finder**            | **Implemented (Demo Data)** | `/connectivity`, `/connectivity/[id]`, `/api/connectivity*`, Leaflet + OSM, Supabase + PostGIS (`is_demo = true`) |
-| Features #3, #4, #5, #6 (PowerMap, Care, Menu, Picks) | **Coming Soon / Planned**   | Stub descriptors and type boundaries only under `src/features/`                                                   |
+| Area                                                | Status                      | Notes                                                                                                             |
+| --------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Repository hygiene & env templates                  | **Implemented**             | `.gitignore`, `.env.example`, `.env.local` (gitignored)                                                           |
+| Core Next.js + TypeScript + Tailwind setup          | **Implemented**             | Next.js 16 App Router, strict TS, Tailwind CSS v4 tokens, Manrope font, Biome                                     |
+| Modular feature boundaries & shared contracts       | **Implemented**             | `src/types/`, `src/lib/env.ts`, `src/lib/navigation.ts`, `src/features/registry.ts`                               |
+| Error handling & health API                         | **Implemented**             | `src/lib/errors.ts`, `ErrorBoundary`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `GET /api/health`         |
+| Supabase authentication & session refresh           | **Implemented**             | Browser/server clients, `src/proxy.ts`, `/login`, `/signup`, `/auth/callback`, `POST /api/auth/logout`            |
+| Safar Go UI & responsive navigation                 | **Implemented**             | `AppShell`, `SiteHeader`, `MobileBottomNav`, Explore dashboard, UI primitives                                     |
+| **Feature #1 — Smart Connectivity Finder**          | **Implemented (Demo Data)** | `/connectivity`, `/connectivity/[id]`, `/api/connectivity*`, Leaflet + OSM, Supabase + PostGIS (`is_demo = true`) |
+| **Feature #3 — PowerMap**                           | **Implemented (Demo Data)** | `/features/powermap`, `/features/powermap/[id]`, `/api/powermap*`, Leaflet + OSM, Supabase + PostGIS, plug guides |
+| Features #4, #5, #6 (VerifiedCare, MenuLens, Picks) | **Coming Soon / Planned**   | Stub descriptors and type boundaries only under `src/features/`                                                   |
 
 ---
 
 ## Five Feature Modules
 
 1. **Feature #1 — Smart Connectivity Finder** (`connectivity`): Search Pune demo WiFi hotspots, eSIM options, Local SIM counters, and offline connectivity tips on an interactive Leaflet + OpenStreetMap view backed by Supabase PostgreSQL + PostGIS. _**(Implemented with simulated demo data)**_
-2. **Feature #3 — PowerMap** (`powermap`): Locate public charging stations, outlet-equipped cafes, and regional plug/voltage guidance. _**(Coming Soon)**_
+2. **Feature #3 — PowerMap** (`powermap`): Locate fictional Pune demo public charging spots, filter by port type (USB-C, USB-A, AC Socket, Fast Charge), free/paid access, and reported status (`working`, `occupied`, `unknown`), sort nearby via geolocation + PostGIS, submit authenticated community status reports, and check the country plug compatibility guide. _**(Implemented with simulated demo data)**_
 3. **Feature #4 — VerifiedCareFinder** (`verified-care`): Find nearby clinics, pharmacies, and urgent care facilities with clear verification provenance. _**(Coming Soon)**_
 4. **Feature #5 — MenuLens** (`menulens`): Translate dishes, surface dietary or allergen flags, and inspect local food explanations. _**(Coming Soon)**_
 5. **Feature #6 — LocalPicks** (`localpicks`): Curated neighborhood spots, transit tips, and authentic recommendations separated by source trust. _**(Coming Soon)**_
@@ -64,9 +65,9 @@ See [docs/features.md](docs/features.md) for detailed scope, expected data requi
 ## Architecture Overview
 
 - **Feature isolation:** Each module lives in `src/features/<slug>/` with its own `index.ts` and `types.ts`, aggregated exclusively through `src/features/registry.ts` and `src/lib/navigation.ts`.
-- **Server/client separation:** Server Components (`src/app/page.tsx`, `/connectivity`, `/login`, `/signup`) fetch auth/database data via `getCurrentUser()` and server query helpers, passing plain serializable props to Client Components.
-- **Database & Spatial Search:** Feature #1 queries `public.connectivity_locations` and `public.connectivity_plans` through `src/features/connectivity/lib/connectivity-queries.ts` and `/api/connectivity*`, using PostGIS (`ST_DWithin` / `ST_Distance`) when available and falling back gracefully to Haversine distance if PostGIS is absent.
-- **Simulated Demo Labelling:** Every seeded Pune location and plan carries `is_demo = true` (`verification_status = 'simulated'`), surfaced across the UI with explicit demo badges and disclaimers—never represented as live or independently verified telemetry.
+- **Server/client separation:** Server Components (`src/app/page.tsx`, `/connectivity`, `/features/powermap`, `/login`, `/signup`) fetch auth/database data via `getCurrentUser()` and server query helpers, passing plain serializable props to Client Components.
+- **Database & Spatial Search:** Feature #1 queries `public.connectivity_locations` and `public.connectivity_plans` through `src/features/connectivity/lib/connectivity-queries.ts` and `/api/connectivity*`, and Feature #3 (PowerMap) queries `public.powermap_locations`, `public.powermap_reports`, and `public.country_plug_guides` through `src/features/powermap/` and `/api/powermap*`, using PostGIS (`ST_DWithin` / `ST_Distance`) when available and falling back gracefully to Haversine distance if PostGIS is absent.
+- **Simulated Demo Labelling:** Every seeded Pune location, plan, charging point, seeded community report, and plug guide carries `is_demo = true` (`verification_status = 'simulated'`), surfaced across the UI with explicit demo badges and disclaimers—never represented as live or independently verified telemetry.
 
 For full architectural details and diagrams, see [docs/architecture.md](docs/architecture.md).
 
@@ -81,14 +82,17 @@ travel_planner_helper/
 │   ├── development-guide.md        # Workflow, conventions, verification & git rules
 │   └── features.md                 # Detailed specification for the 5 modules
 ├── scripts/
-│   └── seed-connectivity.mjs       # Optional CLI upsert script (requires service-role key)
+│   ├── seed-connectivity.mjs       # Optional CLI upsert script for Feature #1 (requires service-role key)
+│   └── seed-powermap.mjs           # Optional CLI upsert script for PowerMap (requires service-role key)
 ├── supabase/
 │   ├── migrations/
 │   │   ├── 202612250001_connectivity_schema_and_rls.sql
 │   │   ├── 202612250002_postgis_nearby_support.sql
-│   │   └── 202612250003_connectivity_read_permissions.sql
+│   │   ├── 202612250003_connectivity_read_permissions.sql
+│   │   └── 202612250004_powermap_schema_rls_and_postgis.sql
 │   ├── README.md                   # Database setup & PostGIS verification notes
-│   └── seed.sql                    # Repeatable Pune demo dataset (is_demo = true)
+│   ├── seed.sql                    # Repeatable Feature #1 Pune demo dataset (is_demo = true)
+│   └── seed_powermap.sql           # Repeatable PowerMap Pune demo dataset (is_demo = true)
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/
@@ -98,7 +102,8 @@ travel_planner_helper/
 │   │   ├── api/
 │   │   │   ├── auth/logout/route.ts    # Server cookie sign-out endpoint
 │   │   │   ├── connectivity/           # GET /api/connectivity, /[id], /plans
-│   │   │   └── health/route.ts         # Safe health check endpoint
+│   │   │   ├── health/route.ts         # Safe health check endpoint
+│   │   │   └── powermap/               # GET /api/powermap, /[id], /plug-guides & POST /[id]/reports
 │   │   ├── connectivity/
 │   │   │   ├── [id]/page.tsx           # Location details & demo plans view
 │   │   │   └── page.tsx                # Stay Connected — Smart Connectivity Finder
@@ -117,7 +122,7 @@ travel_planner_helper/
 │   │   ├── connectivity/               # Feature #1 components, queries, validation, offline tips
 │   │   ├── localpicks/                 # Feature #6 boundary (planned)
 │   │   ├── menulens/                   # Feature #5 boundary (planned)
-│   │   ├── powermap/                   # Feature #3 boundary (planned)
+│   │   ├── powermap/                   # Feature #3 components, queries, validation, plug guides, Leaflet map
 │   │   ├── verified-care/              # Feature #4 boundary (planned)
 │   │   ├── README.md                   # Feature module integration contract
 │   │   └── registry.ts                 # Central module catalog
@@ -176,7 +181,7 @@ travel_planner_helper/
    npm run dev
    ```
 
-7. Open `http://localhost:3000` (and `http://localhost:3000/connectivity`).
+7. Open `http://localhost:3000`, `http://localhost:3000/connectivity`, and `http://localhost:3000/features/powermap`.
 
 ---
 
@@ -187,8 +192,8 @@ Environment variables are validated in `src/lib/env.ts` without crashing when op
 | Variable                        | Scope       | Required                                 | Purpose                                              |
 | ------------------------------- | ----------- | ---------------------------------------- | ---------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`          | Public      | No (defaults to `http://localhost:3000`) | Base URL for metadata & auth callback redirects      |
-| `NEXT_PUBLIC_SUPABASE_URL`      | Public      | For auth & Feature #1 DB queries         | Supabase project URL                                 |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public      | For auth & Feature #1 DB queries         | Supabase publishable or legacy anon key              |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Public      | For auth & Feature #1/#3 DB queries      | Supabase project URL                                 |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public      | For auth & Feature #1/#3 DB queries      | Supabase publishable or legacy anon key              |
 | `SUPABASE_SERVICE_ROLE_KEY`     | Server-only | Optional (CLI seed script only)          | Reserved for CLI seeding / privileged server scripts |
 
 Never commit `.env.local` or real credentials. Only `.env.example` (containing placeholders) is tracked by Git.
@@ -224,6 +229,23 @@ Run the SQL files in your Supabase Dashboard → **SQL Editor** in this exact or
    - Repeatable (`ON CONFLICT (slug) DO UPDATE`) Pune demo dataset seeding 10 locations (Cafés, Hotels, Libraries, Airport, Coworking, Connectivity Hub) and 4 demo eSIM/Local SIM plans. Every seeded row is flagged `is_demo = true` (`verification_status = 'simulated'`).
    - _(Optional CLI alternative)_: Set `SUPABASE_SERVICE_ROLE_KEY` temporarily in `.env.local` and run `node scripts/seed-connectivity.mjs`.
 
+## Supabase Database Setup (Feature #3 — PowerMap)
+
+After completing Migrations 001–003, run Migration 004 and the PowerMap seed file in Supabase Dashboard → **SQL Editor**:
+
+1. **`supabase/migrations/202612250004_powermap_schema_rls_and_postgis.sql`**
+   - Creates `public.powermap_locations`, `public.powermap_reports`, and `public.country_plug_guides` with check constraints, indexes, `updated_at` triggers, and Row Level Security.
+   - Grants `USAGE` on `schema public` and `SELECT` on published records to `anon` and `authenticated`, plus `INSERT` on `public.powermap_reports` to `authenticated` users (`auth.uid() = user_id`, `is_demo = false`, `verification_status = 'community_reported'`); triggers keep parent `reported_status` and `last_reported_at` current on new reports.
+   - Adds a trigger-maintained `location_geog` (`geography(Point, 4326)`) column + GiST index and the `SECURITY INVOKER` nearby RPC `public.get_nearby_powermap_locations` (with clamped Haversine fallback).
+2. **`supabase/seed_powermap.sql`**
+   - Repeatable Pune demo dataset seeding 20 fictional charging locations, 50 simulated community status reports, and 10 country plug compatibility guides. All seeded rows are flagged `is_demo = true` (`verification_status = 'simulated'`) and represent simulated demo data only.
+   - _(Optional CLI alternative)_: Set `SUPABASE_SERVICE_ROLE_KEY` temporarily in `.env.local` and run `node scripts/seed-powermap.mjs`.
+
+### Feature #3 — PowerMap Routes, APIs & Capabilities
+
+- **UI Routes:** `/features/powermap` (interactive Leaflet + OSM map, search, port/access/status filters, geolocation + PostGIS nearby sorting, Country Plug Compatibility Guide, mobile List/Map toggle) and `/features/powermap/[id]` (location specs, OSM directions link, community status reporting form).
+- **API Routes:** `GET /api/powermap` (`q`, `port`, `access`, `status`, `lat`, `lng`, `radius`), `GET /api/powermap/[id]`, `POST /api/powermap/[id]/reports` (authenticated), and `GET /api/powermap/plug-guides`.
+
 ---
 
 ## Available npm Commands
@@ -245,7 +267,7 @@ Defined in `package.json`:
 
 - **Phase 0 — Project Foundation:** Repository hygiene, Next.js + TypeScript + Tailwind setup, modular boundaries, error handling, Supabase Auth, shared UI/layout, and documentation. _(Complete)_
 - **Phase 1 — Feature #1:** Smart Connectivity Finder (Leaflet/OpenStreetMap UI, Supabase schema/RLS/PostGIS, repeatable Pune demo seed). _(Complete)_
-- **Phase 2 — Feature #3:** PowerMap. _(Planned)_
+- **Phase 2 — Feature #3:** PowerMap (Leaflet/OpenStreetMap charging spots, port/access/status filters, nearby PostGIS sorting, authenticated community reporting, country plug compatibility guide, Pune demo seed). _(Complete)_
 - **Phase 3 — Feature #4:** VerifiedCareFinder. _(Planned)_
 - **Phase 4 — Feature #5:** MenuLens. _(Planned)_
 - **Phase 5 — Feature #6:** LocalPicks. _(Planned)_
