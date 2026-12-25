@@ -116,7 +116,9 @@ export function DashboardPage() {
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <Badge variant="warning">{mod.statusLabel}</Badge>
+                    <Badge variant={mod.status === 'active' ? 'success' : 'warning'}>
+                      {mod.statusLabel}
+                    </Badge>
                   </div>
 
                   <p className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -134,7 +136,7 @@ export function DashboardPage() {
                       to={mod.path}
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300"
                     >
-                      Open module
+                      {mod.status === 'active' ? 'Open module' : 'View module shell'}
                       <ArrowRight
                         className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                         aria-hidden="true"

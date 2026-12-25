@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server:dev": "npm --prefix server run dev",
+    "server:start": "npm --prefix server run start",
+    "server:seed": "npm --prefix server run seed",
+    "server:test": "npm --prefix server run test"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

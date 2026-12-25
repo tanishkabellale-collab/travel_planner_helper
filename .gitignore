@@ -32,3 +32,11 @@ Thumbs.db
 
 # Test / coverage artifacts
 coverage/
+
+# Local SQLite database files
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+*.db
+*.sqlite
+*.sqlite3

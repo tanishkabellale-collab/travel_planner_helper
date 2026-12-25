@@ -89,8 +89,11 @@ function SidebarContent({ onNavigate }) {
                         <span className="truncate">{mod.shortTitle}</span>
                       </span>
                       <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"
-                        title="Planned — not yet implemented"
+                        className={cn(
+                          'h-1.5 w-1.5 shrink-0 rounded-full',
+                          mod.status === 'active' ? 'bg-emerald-500' : 'bg-amber-400'
+                        )}
+                        title={mod.status === 'active' ? 'Live module' : 'Planned — not yet implemented'}
                         aria-hidden="true"
                       />
                     </NavLink>

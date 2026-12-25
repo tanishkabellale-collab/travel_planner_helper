@@ -98,7 +98,9 @@ export function LandingPage() {
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <Badge variant="warning">{mod.statusLabel}</Badge>
+                    <Badge variant={mod.status === 'active' ? 'success' : 'warning'}>
+                      {mod.statusLabel}
+                    </Badge>
                   </div>
                   <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
                     {mod.title}
@@ -110,7 +112,7 @@ export function LandingPage() {
                     to={mod.path}
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 transition-colors hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300"
                   >
-                    View module shell
+                    {mod.status === 'active' ? 'Open module' : 'View module shell'}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </CardContent>

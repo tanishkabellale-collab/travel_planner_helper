@@ -54,11 +54,11 @@ export const TRAVEL_MODULES = Object.freeze([
     title: 'Smart Travel Phrasebook',
     shortTitle: 'Phrasebook',
     path: '/modules/smart-phrasebook',
-    status: 'planned',
-    statusLabel: 'Coming soon',
+    status: 'active',
+    statusLabel: 'Live',
     category: 'Communication',
     description:
-      'Access essential situational phrases for transit, dining, lodging, and urgent moments — structured for quick reading on the move.',
+      'Access essential situational phrases for transit, dining, lodging, and urgent moments — with pronunciation, Show Local cards, bookmarks, and custom phrases.',
     icon: Languages,
     accentClass: 'bg-sky-50 text-sky-700 border-sky-100 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/70',
     plannedCapabilities: [
