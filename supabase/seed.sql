@@ -1,0 +1,2 @@
+-- Supabase seed data placeholder.
+-- Tables and seed records will be added after backend & database schema approval.

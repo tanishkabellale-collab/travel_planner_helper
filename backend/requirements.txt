@@ -1,0 +1,2 @@
+# Dependencies — to be finalized once the backend architecture is approved.
+# Planned core stack: Python backend (e.g., FastAPI) + Supabase (PostgreSQL & Auth).

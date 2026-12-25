@@ -1,67 +1,75 @@
 # Traveler Helper Platform
 
-A modular, full-stack React + Express + SQLite travel platform organized around five independent yet connected modules:
+A monorepo travel-tech platform built around five independent, integrated modules:
 
-1. **Feature 9 – Smart Travel Phrasebook** (`/modules/smart-phrasebook`) — **Live**
-2. **Feature 7 – True Cost Calculator** (`/modules/true-cost-calculator`) — Planned
-3. **Feature 20 – Travel Help Desk & Emergency Assistance** (`/modules/travel-help-desk`) — Planned
-4. **Feature 8 – Fair Price Guide & Tourist Scam Alerts** (`/modules/fair-price-guide`) — Planned
-5. **Feature 10 – Unified Trip Planner** (`/modules/unified-trip-planner`) — Planned
+1. **Feature 9 – Smart Travel Phrasebook** (`frontend/src/features/phrasebook/`) — *UI ready, awaiting backend API*
+2. **Feature 7 – True Cost Calculator** (`frontend/src/features/cost-calculator/`) — *Planned*
+3. **Feature 20 – Travel Help Desk & Emergency Assistance** (`frontend/src/features/help-desk/`) — *Planned*
+4. **Feature 8 – Fair Price Guide & Tourist Scam Alerts** (`frontend/src/features/fair-price/`) — *Planned*
+5. **Feature 10 – Unified Trip Planner** (`frontend/src/features/trip-planner/`) — *Planned*
 
-## Tech Stack
+## Monorepo Structure
 
-- **Frontend:** React 18, Vite 6, JavaScript, Tailwind CSS v4 (Light/Dark/System), React Router 7, Lucide React
-- **Backend:** Node.js, Express 4, Zod validation
-- **Database:** SQLite (`better-sqlite3`, WAL mode, foreign keys, idempotent seeding)
-- **Tests:** Node built-in test runner (`node --test`)
+```text
+traveler-helper-platform/
+├── frontend/
+│   ├── src/
+│   │   ├── app/              # App root & router
+│   │   ├── components/       # Reusable UI primitives & layouts
+│   │   ├── pages/            # Landing, Login, Register, Dashboard, Profile, Settings, 404
+│   │   ├── features/
+│   │   │   ├── phrasebook/
+│   │   │   ├── cost-calculator/
+│   │   │   ├── fair-price/
+│   │   │   ├── trip-planner/
+│   │   │   └── help-desk/
+│   │   ├── services/         # apiClient, env config
+│   │   ├── hooks/            # Shared hooks
+│   │   ├── contexts/         # ThemeContext (persistent Light / Dark / System)
+│   │   ├── utils/            # Validators, className helpers
+│   │   └── styles/           # Tailwind CSS v4 tokens
+│   ├── public/
+│   ├── index.html
+│   ├── vite.config.js
+│   └── package.json
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── core/
+│   ├── tests/
+│   └── requirements.txt
+├── supabase/
+│   ├── migrations/
+│   └── seed.sql
+├── docs/
+│   └── architecture.md
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-## Getting Started
+## Running the Frontend
 
 ```bash
-# 1. Install frontend & backend dependencies
+cd frontend
 npm install
-npm --prefix server install
-
-# 2. Seed SQLite database (idempotent)
-npm run server:seed
-
-# 3. Start backend API (http://127.0.0.1:4000)
-npm run server:dev
-
-# 4. In another terminal, start frontend (http://127.0.0.1:5173)
-#    Vite proxies `/api` requests automatically to the backend.
 npm run dev
 ```
 
-## Scripts
+Build for production:
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start Vite frontend dev server with `/api` proxy |
-| `npm run build` | Production build of frontend |
-| `npm run server:dev` | Start Express API with `--watch` |
-| `npm run server:start` | Start Express API |
-| `npm run server:seed` | Run idempotent SQLite seed script |
-| `npm run server:test` | Run backend integration tests (`node --test`) |
+```bash
+cd frontend
+npm run build
+```
 
-## Environment Variables
+## Backend & Supabase
 
-Never commit `.env`, `.env.local`, API keys, or local `.db` files.
+- **Database & Auth:** Supabase (PostgreSQL + Auth) — secrets stay strictly in gitignored environment files (see [.env.example](.env.example)).
+- **Backend:** Python service scaffold reserved in `backend/`. Implementation will begin once the backend architecture (e.g., FastAPI endpoints, Supabase client/SQLAlchemy setup, and auth middleware) is confirmed.
+- **Documentation:** See [docs/architecture.md](docs/architecture.md).
 
-- Frontend template: [.env.example](.env.example) (`VITE_APP_NAME`, `VITE_APP_ENV`, `VITE_API_BASE_URL`, `VITE_SUPPORT_EMAIL`)
-- Backend template: [server/.env.example](server/.env.example) (`PORT`, `NODE_ENV`, `CORS_ORIGIN`, `DATABASE_PATH`)
-
-## Feature 9 – Smart Travel Phrasebook
-
-- **Database schema:** `languages`, `phrase_categories`, and `phrases` (foreign keys, check constraints, indexes, unique partial index on seeded phrases)
-- **Seeded content:** 6 languages (Japanese, Spanish, French, Hindi, German, Thai), 6 categories, 58 curated phrases
-- **API endpoints:**
-  - `GET /api/health`
-  - `GET /api/phrasebook/meta`
-  - `GET /api/phrasebook/phrases` (filters: `language`, `category`, `formality`, `search`, `emergencyOnly`, `bookmarkedOnly`, `customOnly`)
-  - `GET /api/phrasebook/phrases/:id`
-  - `POST /api/phrasebook/phrases` (creates custom phrase with Zod validation)
-  - `PATCH /api/phrasebook/phrases/:id` (updates custom phrases; protects built-in entries)
-  - `PATCH /api/phrasebook/phrases/:id/bookmark` (persists bookmark toggles on all phrases)
-  - `DELETE /api/phrasebook/phrases/:id` (deletes custom phrases only)
-- **UI capabilities:** Language strip with cultural tips, live debounced search + category/formality/chip filters, device pronunciation (`speechSynthesis`) with graceful fallback, one-tap copy, full-screen **Show Local** communication card, custom phrase create/edit/delete modal, and Light/Dark theme support.
+> **Note:** Earlier Express/SQLite prototype code for Feature 9 is preserved in Git history (`4608298`) for easy reference when porting its API contract and multilingual seed data to Supabase + Python.
