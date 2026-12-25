@@ -18,10 +18,45 @@ export class ApiRequestError extends Error {
   }
 }
 
+function extractApiErrorMessage(payload, status) {
+  if (payload?.error?.message) {
+    const details = payload.error.details;
+    const detailText =
+      Array.isArray(details) && details.length > 0
+        ? ` (${details.map((d) => d.message).join(' ')})`
+        : '';
+    return {
+      message: `${payload.error.message}${detailText}`,
+      details: details || null,
+    };
+  }
+
+  // FastAPI HTTPException & Pydantic validation format (`detail`)
+  if (typeof payload?.detail === 'string') {
+    return { message: payload.detail, details: null };
+  }
+
+  if (Array.isArray(payload?.detail) && payload.detail.length > 0) {
+    const joined = payload.detail
+      .map((item) => item?.msg || item?.message || '')
+      .filter(Boolean)
+      .join(' ');
+    return {
+      message: joined || `Validation failed (status ${status}).`,
+      details: payload.detail,
+    };
+  }
+
+  return {
+    message: `Request failed with status ${status}.`,
+    details: null,
+  };
+}
+
 /**
  * Shared HTTP client boundary used by every module.
- * Surfaces server validation messages cleanly and throws ApiNotConfiguredError
- * when no API URL is configured in production builds.
+ * Surfaces FastAPI and custom error payloads cleanly and throws
+ * ApiNotConfiguredError when no API URL is configured.
  */
 export async function apiRequest(path, options = {}) {
   if (!config.isApiConfigured) {
@@ -65,16 +100,8 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    const serverMessage = payload?.error?.message;
-    const details = payload?.error?.details || null;
-    const detailText = Array.isArray(details) && details.length > 0
-      ? ` (${details.map((d) => d.message).join(' ')})`
-      : '';
-    throw new ApiRequestError(
-      `${serverMessage || `Request failed with status ${response.status}.`}${detailText}`,
-      response.status,
-      details
-    );
+    const { message, details } = extractApiErrorMessage(payload, response.status);
+    throw new ApiRequestError(message, response.status, details);
   }
 
   return payload;

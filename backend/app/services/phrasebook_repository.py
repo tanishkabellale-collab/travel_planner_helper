@@ -33,6 +33,8 @@ class PhrasebookRepository(Protocol):
     def list_collections(self, user_id: str) -> list[dict[str, Any]]: ...
     def create_collection(self, user_id: str, name: str, description: str, color_accent: str) -> dict[str, Any]: ...
     def add_phrase_to_collection(self, user_id: str, collection_id: str, phrase_id: str, language_code: str) -> dict[str, Any] | None: ...
+    def remove_phrase_from_collection(self, user_id: str, collection_id: str, phrase_id: str, language_code: str | None = None) -> bool: ...
+    def delete_collection(self, user_id: str, collection_id: str) -> bool: ...
     def list_recent(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]: ...
     def record_recent(self, user_id: str, phrase_id: str, language_code: str, context: str | None = None) -> dict[str, Any]: ...
 
@@ -134,10 +136,24 @@ class SupabasePhrasebookRepository:
         page: int = 1,
         page_size: int = 20,
     ) -> tuple[list[dict[str, Any]], int]:
+        tr_query = (
+            self.client.table("phrase_translations")
+            .select("phrase_id")
+            .or_(f"translated_text.ilike.%{query}%,transliteration.ilike.%{query}%")
+        )
+        if language_code:
+            tr_query = tr_query.eq("language_code", language_code)
+        tr_matches = {row["phrase_id"] for row in (tr_query.execute().data or [])}
+
         q = self.client.table("phrases").select("*", count="exact").eq("is_active", True)
         if category:
             q = q.eq("category", category)
-        q = q.ilike("english_text", f"%{query}%")
+
+        if tr_matches:
+            ids_csv = ",".join(tr_matches)
+            q = q.or_(f"english_text.ilike.%{query}%,id.in.({ids_csv})")
+        else:
+            q = q.ilike("english_text", f"%{query}%")
 
         start = (page - 1) * page_size
         end = start + page_size - 1
@@ -186,7 +202,7 @@ class SupabasePhrasebookRepository:
         }
 
     def list_favorites(self, user_id: str) -> list[dict[str, Any]]:
-        rows = (
+        return (
             self.client.table("user_favorites")
             .select("*")
             .eq("user_id", user_id)
@@ -195,7 +211,6 @@ class SupabasePhrasebookRepository:
             .data
             or []
         )
-        return rows
 
     def add_favorite(self, user_id: str, phrase_id: str, language_code: str) -> dict[str, Any]:
         res = (
@@ -303,6 +318,43 @@ class SupabasePhrasebookRepository:
             .execute()
         )
         return (res.data or [{}])[0]
+
+    def remove_phrase_from_collection(
+        self, user_id: str, collection_id: str, phrase_id: str, language_code: str | None = None
+    ) -> bool:
+        owned = (
+            self.client.table("user_phrase_collections")
+            .select("id")
+            .eq("id", collection_id)
+            .eq("user_id", user_id)
+            .limit(1)
+            .execute()
+            .data
+            or []
+        )
+        if not owned:
+            return False
+
+        q = (
+            self.client.table("collection_phrases")
+            .delete()
+            .eq("collection_id", collection_id)
+            .eq("phrase_id", phrase_id)
+        )
+        if language_code:
+            q = q.eq("language_code", language_code)
+        res = q.execute()
+        return len(res.data or []) > 0
+
+    def delete_collection(self, user_id: str, collection_id: str) -> bool:
+        res = (
+            self.client.table("user_phrase_collections")
+            .delete()
+            .eq("id", collection_id)
+            .eq("user_id", user_id)
+            .execute()
+        )
+        return len(res.data or []) > 0
 
     def list_recent(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]:
         return (

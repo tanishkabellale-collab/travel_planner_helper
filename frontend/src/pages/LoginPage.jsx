@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
@@ -7,9 +7,10 @@ import { Button } from '../components/ui/Button';
 import { Alert } from '../components/ui/Alert';
 import { validateEmail, validatePassword } from '../utils/validators';
 import { config } from '../services/config';
-import { apiRequest } from '../services/apiClient';
+import { signInWithPassword } from '../services/supabaseAuth';
 
 export function LoginPage() {
+  const navigate = useNavigate();
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
@@ -45,29 +46,21 @@ export function LoginPage() {
 
     setSubmitting(true);
     try {
-      await apiRequest('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({
-          email: form.email.trim(),
-          password: form.password,
-        }),
+      await signInWithPassword({
+        email: form.email.trim(),
+        password: form.password,
       });
-      setSubmitFeedback({
-        variant: 'info',
-        title: 'Response received',
-        message:
-          'Authentication endpoint responded. Session storage handling will be wired alongside the backend API specification.',
-      });
+      navigate('/modules/smart-phrasebook');
     } catch (error) {
       setSubmitFeedback({
         variant: 'error',
         title:
-          error.name === 'ApiNotConfiguredError'
-            ? 'Authentication backend not connected'
+          error.name === 'AuthNotConfiguredError'
+            ? 'Supabase Auth not connected'
             : 'Unable to sign in',
         message:
-          error.name === 'ApiNotConfiguredError'
-            ? 'Form validation passed, but no authentication API is configured (VITE_API_BASE_URL is empty). You can still explore the dashboard shell directly.'
+          error.name === 'AuthNotConfiguredError'
+            ? 'Form validation passed, but Supabase Auth credentials (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY) are not configured yet. You can still explore the dashboard and offline phrasebook.'
             : error.message,
       });
     } finally {
@@ -81,14 +74,14 @@ export function LoginPage() {
         <CardHeader>
           <CardTitle className="text-2xl">Log in</CardTitle>
           <CardDescription>
-            Sign in to access your saved trips, alerts, and preferences.
+            Sign in with Supabase Auth to sync your saved phrases, collections, and preferences.
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-5">
-          {!config.isApiConfigured && (
-            <Alert variant="warning" title="Authentication not connected yet">
-              Client-side validation is active, but no backend API URL is configured in this foundation build.
+          {!config.isSupabaseConfigured && (
+            <Alert variant="warning" title="Supabase Auth not configured yet">
+              Client-side validation is active, but VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are not set in this environment.
             </Alert>
           )}
 

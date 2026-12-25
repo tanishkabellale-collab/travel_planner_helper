@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import { PageHeader } from '../../../components/ui/PageHeader';
 import { Badge } from '../../../components/ui/Badge';
 import { Select } from '../../../components/ui/Select';
 import { EmptyState } from '../../../components/ui/EmptyState';
-import { Spinner } from '../../../components/ui/Spinner';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { PhrasebookShell } from '../components/PhrasebookShell';
 import { PhraseItemCard } from '../components/PhraseItemCard';
+import { PhraseSkeletonGrid } from '../components/PhraseSkeletonGrid';
 import { ShowLocalModal } from '../components/ShowLocalModal';
 import { PHRASE_CATEGORIES, SEARCH_SUGGESTIONS } from '../constants';
 import { searchPhrases } from '../api';
@@ -18,17 +19,23 @@ export function PhraseSearchPage() {
   const [category, setCategory] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const triggerReload = useCallback(() => setReloadKey((k) => k + 1), []);
 
   useEffect(() => {
     const trimmed = query.trim();
     if (!trimmed) {
       setResults([]);
+      setLoadError('');
       return undefined;
     }
 
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setLoading(true);
+      setLoadError('');
       try {
         const res = await searchPhrases(
           trimmed,
@@ -39,15 +46,21 @@ export function PhraseSearchPage() {
       } catch (err) {
         if (err.name === 'AbortError') return;
         const offline = await state.getOfflinePhrasesFallback();
-        const needle = trimmed.toLowerCase();
-        setResults(
-          offline.filter(
-            (p) =>
-              (!category || p.category === category) &&
-              (p.english_text.toLowerCase().includes(needle) ||
-                (p.translation?.translated_text || '').toLowerCase().includes(needle))
-          )
-        );
+        if (offline.length > 0) {
+          const needle = trimmed.toLowerCase();
+          setResults(
+            offline.filter(
+              (p) =>
+                (!category || p.category === category) &&
+                (p.english_text.toLowerCase().includes(needle) ||
+                  (p.translation?.translated_text || '').toLowerCase().includes(needle) ||
+                  (p.translation?.transliteration || '').toLowerCase().includes(needle))
+            )
+          );
+        } else {
+          setResults([]);
+          setLoadError(err.message || 'Search request failed.');
+        }
       } finally {
         setLoading(false);
       }
@@ -57,7 +70,7 @@ export function PhraseSearchPage() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, category, state.selectedLanguage, state.getOfflinePhrasesFallback]);
+  }, [query, category, state.selectedLanguage, reloadKey, state.getOfflinePhrasesFallback]);
 
   return (
     <PhrasebookShell
@@ -116,9 +129,13 @@ export function PhraseSearchPage() {
           description="Try one of the suggested keywords above to find relevant phrases."
         />
       ) : loading ? (
-        <div className="flex justify-center py-12">
-          <Spinner label="Searching phrases…" />
-        </div>
+        <PhraseSkeletonGrid count={4} />
+      ) : loadError ? (
+        <ErrorState
+          title="Search failed"
+          description={loadError}
+          onRetry={triggerReload}
+        />
       ) : results.length === 0 ? (
         <EmptyState
           icon={Search}
@@ -134,9 +151,11 @@ export function PhraseSearchPage() {
               languageCode={state.selectedLanguage}
               isFavorite={state.favoriteKeys.has(`${phrase.id}:${state.selectedLanguage}`)}
               isSpeaking={state.speakingId === phrase.id}
+              collections={state.collections}
               onSpeak={state.speak}
               onShowLocal={state.openShowLocal}
               onToggleFavorite={state.toggleFavorite}
+              onAddToCollection={state.addToCollection}
             />
           ))}
         </div>

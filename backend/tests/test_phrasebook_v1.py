@@ -167,7 +167,17 @@ class InMemoryPhrasebookRepository:
 
     def search_phrases(self, *, query, language_code=None, category=None, page=1, page_size=20):
         needle = query.lower()
-        items = [p for p in self.phrases if needle in p["english_text"].lower()]
+        matching_tr_ids = {
+            t["phrase_id"]
+            for t in self.translations
+            if (not language_code or t["language_code"] == language_code)
+            and (needle in t["translated_text"].lower() or needle in t["transliteration"].lower())
+        }
+        items = [
+            p
+            for p in self.phrases
+            if needle in p["english_text"].lower() or p["id"] in matching_tr_ids
+        ]
         if category:
             items = [p for p in items if p["category"] == category]
         total = len(items)
@@ -259,6 +269,34 @@ class InMemoryPhrasebookRepository:
         }
         self.collection_phrases.append(row)
         return row
+
+    def remove_phrase_from_collection(self, user_id, collection_id, phrase_id, language_code=None):
+        owned = any(c["id"] == collection_id and c["user_id"] == user_id for c in self.collections)
+        if not owned:
+            return False
+        before = len(self.collection_phrases)
+        self.collection_phrases = [
+            cp
+            for cp in self.collection_phrases
+            if not (
+                cp["collection_id"] == collection_id
+                and cp["phrase_id"] == phrase_id
+                and (language_code is None or cp["language_code"] == language_code)
+            )
+        ]
+        return len(self.collection_phrases) < before
+
+    def delete_collection(self, user_id, collection_id):
+        before = len(self.collections)
+        self.collections = [
+            c for c in self.collections if not (c["id"] == collection_id and c["user_id"] == user_id)
+        ]
+        if len(self.collections) < before:
+            self.collection_phrases = [
+                cp for cp in self.collection_phrases if cp["collection_id"] != collection_id
+            ]
+            return True
+        return False
 
     def list_recent(self, user_id, limit=20):
         return [r for r in self.recent if r["user_id"] == user_id][:limit]
@@ -394,9 +432,26 @@ def test_favorites_collections_recent_and_user_isolation():
         == 404
     )
 
-    # Switch back to User A and delete favorite
+    # Switch back to User A and delete favorite + collection phrase + collection
     app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(id="user-a", email="a@example.com")
     assert client.delete("/api/v1/users/favorites/p-1?language=ja").status_code == 204
+    assert client.delete(f"/api/v1/users/collections/{col_id}/phrases/p-1?language=ja").status_code == 204
+    assert client.delete(f"/api/v1/users/collections/{col_id}").status_code == 204
+    assert client.get("/api/v1/users/collections").json()["total"] == 0
+
+
+def test_pagination_and_transliteration_search():
+    client, _, _ = _build_client()
+    p1 = client.get("/api/v1/phrases?page=1&page_size=2").json()
+    p2 = client.get("/api/v1/phrases?page=2&page_size=2").json()
+    assert p1["total"] == 3
+    assert len(p1["phrases"]) == 2
+    assert len(p2["phrases"]) == 1
+
+    # Search by transliteration substring
+    tr_search = client.get("/api/v1/phrases/search?q=alergia&language=es").json()
+    assert tr_search["total"] == 1
+    assert tr_search["phrases"][0]["id"] == "p-1"
 
 
 def test_invalid_inputs_and_unconfigured_supabase_503():

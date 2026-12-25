@@ -127,6 +127,26 @@ class PhrasebookService:
             )
         return added
 
+    def remove_phrase_from_collection(
+        self, user_id: str, collection_id: str, phrase_id: str, language_code: str | None = None
+    ) -> None:
+        removed = self.repo.remove_phrase_from_collection(
+            user_id, collection_id, phrase_id, language_code=language_code
+        )
+        if not removed:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Phrase not found in this collection.",
+            )
+
+    def delete_collection(self, user_id: str, collection_id: str) -> None:
+        deleted = self.repo.delete_collection(user_id, collection_id)
+        if not deleted:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Collection not found or not owned by user.",
+            )
+
     def list_recent(self, user_id: str, limit: int = 20) -> dict:
         recent = self.repo.list_recent(user_id, limit=limit)
         return {"recent": recent, "total": len(recent)}

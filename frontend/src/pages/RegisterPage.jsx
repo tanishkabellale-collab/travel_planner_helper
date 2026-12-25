@@ -12,7 +12,7 @@ import {
   validateRequired,
 } from '../utils/validators';
 import { config } from '../services/config';
-import { apiRequest } from '../services/apiClient';
+import { signUpWithPassword } from '../services/supabaseAuth';
 
 export function RegisterPage() {
   const [form, setForm] = useState({
@@ -60,30 +60,28 @@ export function RegisterPage() {
 
     setSubmitting(true);
     try {
-      await apiRequest('/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
-          password: form.password,
-        }),
+      const res = await signUpWithPassword({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        password: form.password,
       });
       setSubmitFeedback({
-        variant: 'info',
-        title: 'Response received',
-        message:
-          'Registration endpoint responded. Onboarding flow will be finalized with the backend auth contract.',
+        variant: 'success',
+        title: res?.access_token ? 'Account created & signed in' : 'Check your email',
+        message: res?.access_token
+          ? 'Your Supabase account is active and ready to sync phrases.'
+          : 'Check your email to confirm your account before logging in.',
       });
     } catch (error) {
       setSubmitFeedback({
         variant: 'error',
         title:
-          error.name === 'ApiNotConfiguredError'
-            ? 'Registration backend not connected'
+          error.name === 'AuthNotConfiguredError'
+            ? 'Supabase Auth not connected'
             : 'Unable to create account',
         message:
-          error.name === 'ApiNotConfiguredError'
-            ? 'Form validation passed, but no backend API is configured yet (VITE_API_BASE_URL is empty). No account data was stored.'
+          error.name === 'AuthNotConfiguredError'
+            ? 'Form validation passed, but Supabase Auth credentials (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY) are not configured yet. No account data was stored.'
             : error.message,
       });
     } finally {
@@ -97,14 +95,14 @@ export function RegisterPage() {
         <CardHeader>
           <CardTitle className="text-2xl">Create your account</CardTitle>
           <CardDescription>
-            Prepare your traveler profile for upcoming trip tools and emergency contacts.
+            Create a Supabase-backed traveler account for synced favorites, collections, and recent phrases.
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-5">
-          {!config.isApiConfigured && (
-            <Alert variant="warning" title="Registration not connected yet">
-              Account creation requires a configured backend API. You can test client-side validation below without storing any data.
+          {!config.isSupabaseConfigured && (
+            <Alert variant="warning" title="Supabase Auth not configured yet">
+              Account creation requires VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. You can test client-side validation below without storing any data.
             </Alert>
           )}
 

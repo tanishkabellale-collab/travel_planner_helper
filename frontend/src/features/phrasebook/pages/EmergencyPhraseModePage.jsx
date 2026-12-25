@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { PageHeader } from '../../../components/ui/PageHeader';
 import { Badge } from '../../../components/ui/Badge';
 import { Alert } from '../../../components/ui/Alert';
 import { EmptyState } from '../../../components/ui/EmptyState';
-import { Spinner } from '../../../components/ui/Spinner';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { PhrasebookShell } from '../components/PhrasebookShell';
 import { PhraseItemCard } from '../components/PhraseItemCard';
+import { PhraseSkeletonGrid } from '../components/PhraseSkeletonGrid';
 import { ShowLocalModal } from '../components/ShowLocalModal';
 import { EMERGENCY_TYPES } from '../constants';
 import { fetchPhrases } from '../api';
@@ -18,11 +19,16 @@ export function EmergencyPhraseModePage() {
   const [emergencyType, setEmergencyType] = useState('medical');
   const [phrases, setPhrases] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const triggerReload = useCallback(() => setReloadKey((k) => k + 1), []);
 
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       setLoading(true);
+      setLoadError('');
       try {
         const res = await fetchPhrases(
           {
@@ -36,14 +42,19 @@ export function EmergencyPhraseModePage() {
       } catch (err) {
         if (err.name === 'AbortError') return;
         const offline = await state.getOfflinePhrasesFallback();
-        setPhrases(offline.filter((p) => p.emergency_type === emergencyType));
+        if (offline.length > 0) {
+          setPhrases(offline.filter((p) => p.emergency_type === emergencyType));
+        } else {
+          setPhrases([]);
+          setLoadError(err.message || 'Unable to load emergency phrases.');
+        }
       } finally {
         setLoading(false);
       }
     }
     load();
     return () => controller.abort();
-  }, [state.selectedLanguage, emergencyType, state.getOfflinePhrasesFallback]);
+  }, [state.selectedLanguage, emergencyType, reloadKey, state.getOfflinePhrasesFallback]);
 
   return (
     <PhrasebookShell
@@ -85,14 +96,18 @@ export function EmergencyPhraseModePage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12">
-          <Spinner label="Loading emergency phrases…" />
-        </div>
+        <PhraseSkeletonGrid count={4} />
+      ) : loadError ? (
+        <ErrorState
+          title="Could not load emergency phrases"
+          description={loadError}
+          onRetry={triggerReload}
+        />
       ) : phrases.length === 0 ? (
         <EmptyState
           icon={ShieldAlert}
-          title="No emergency phrases loaded"
-          description="Connect the backend API or download an offline language pack so emergency phrases are always available."
+          title="No emergency phrases found"
+          description="Try another emergency category above."
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
@@ -103,9 +118,11 @@ export function EmergencyPhraseModePage() {
               languageCode={state.selectedLanguage}
               isFavorite={state.favoriteKeys.has(`${phrase.id}:${state.selectedLanguage}`)}
               isSpeaking={state.speakingId === phrase.id}
+              collections={state.collections}
               onSpeak={state.speak}
               onShowLocal={(p) => state.openShowLocal(p, 'emergency')}
               onToggleFavorite={state.toggleFavorite}
+              onAddToCollection={state.addToCollection}
             />
           ))}
         </div>

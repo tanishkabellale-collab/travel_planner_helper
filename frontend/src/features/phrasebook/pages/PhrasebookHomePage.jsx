@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Compass, ShieldAlert, Sparkles } from 'lucide-react';
 import { PageHeader } from '../../../components/ui/PageHeader';
@@ -7,9 +7,10 @@ import { Button } from '../../../components/ui/Button';
 import { Alert } from '../../../components/ui/Alert';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { EmptyState } from '../../../components/ui/EmptyState';
-import { Spinner } from '../../../components/ui/Spinner';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { PhrasebookShell } from '../components/PhrasebookShell';
 import { PhraseItemCard } from '../components/PhraseItemCard';
+import { PhraseSkeletonGrid } from '../components/PhraseSkeletonGrid';
 import { ShowLocalModal } from '../components/ShowLocalModal';
 import { TRAVEL_CONTEXTS } from '../constants';
 import { fetchPhrases } from '../api';
@@ -23,11 +24,16 @@ export function PhrasebookHomePage() {
   const [contextPhrases, setContextPhrases] = useState([]);
   const [recentItems, setRecentItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const triggerReload = useCallback(() => setReloadKey((k) => k + 1), []);
 
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       setLoading(true);
+      setLoadError('');
       try {
         const res = await fetchPhrases(
           { language: state.selectedLanguage, context, page_size: 6 },
@@ -37,16 +43,21 @@ export function PhrasebookHomePage() {
       } catch (err) {
         if (err.name === 'AbortError') return;
         const offline = await state.getOfflinePhrasesFallback();
-        setContextPhrases(
-          offline.filter((p) => (p.context_tags || []).includes(context)).slice(0, 6)
-        );
+        if (offline.length > 0) {
+          setContextPhrases(
+            offline.filter((p) => (p.context_tags || []).includes(context)).slice(0, 6)
+          );
+        } else {
+          setContextPhrases([]);
+          setLoadError(err.message || 'Unable to load phrases from backend API.');
+        }
       } finally {
         setLoading(false);
       }
     }
     load();
     return () => controller.abort();
-  }, [state.selectedLanguage, context, state.getOfflinePhrasesFallback]);
+  }, [state.selectedLanguage, context, reloadKey, state.getOfflinePhrasesFallback]);
 
   useEffect(() => {
     listLocalRecent()
@@ -121,19 +132,23 @@ export function PhrasebookHomePage() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-10">
-            <Spinner label="Loading context suggestions…" />
-          </div>
+          <PhraseSkeletonGrid count={4} />
+        ) : loadError ? (
+          <ErrorState
+            title="Could not load context suggestions"
+            description={`${loadError} Download an offline language pack or connect the FastAPI + Supabase backend.`}
+            onRetry={triggerReload}
+            action={
+              <Button as={Link} to="/modules/smart-phrasebook/offline" variant="secondary">
+                Offline packs
+              </Button>
+            }
+          />
         ) : contextPhrases.length === 0 ? (
           <EmptyState
             icon={Compass}
-            title="No phrases loaded for this context"
-            description="Connect the FastAPI + Supabase backend or download an offline language pack to view phrases here."
-            action={
-              <Button as={Link} to="/modules/smart-phrasebook/offline" variant="secondary">
-                Manage offline packs
-              </Button>
-            }
+            title="No phrases found for this travel context"
+            description="Try selecting another travel context above or searching all phrases."
           />
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
@@ -144,9 +159,11 @@ export function PhrasebookHomePage() {
                 languageCode={state.selectedLanguage}
                 isFavorite={state.favoriteKeys.has(`${phrase.id}:${state.selectedLanguage}`)}
                 isSpeaking={state.speakingId === phrase.id}
+                collections={state.collections}
                 onSpeak={state.speak}
                 onShowLocal={(p) => state.openShowLocal(p, context)}
                 onToggleFavorite={state.toggleFavorite}
+                onAddToCollection={state.addToCollection}
               />
             ))}
           </div>
@@ -177,9 +194,11 @@ export function PhrasebookHomePage() {
                 languageCode={item.language_code}
                 isFavorite={state.favoriteKeys.has(`${item.phrase_id}:${item.language_code}`)}
                 isSpeaking={state.speakingId === item.phrase_id}
+                collections={state.collections}
                 onSpeak={state.speak}
                 onShowLocal={(p) => state.openShowLocal(p, item.context)}
                 onToggleFavorite={state.toggleFavorite}
+                onAddToCollection={state.addToCollection}
               />
             ))}
           </div>

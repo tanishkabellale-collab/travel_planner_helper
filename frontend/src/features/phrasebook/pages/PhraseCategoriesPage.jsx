@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Grid } from 'lucide-react';
 import { PageHeader } from '../../../components/ui/PageHeader';
 import { Badge } from '../../../components/ui/Badge';
 import { EmptyState } from '../../../components/ui/EmptyState';
-import { Spinner } from '../../../components/ui/Spinner';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { PhrasebookShell } from '../components/PhrasebookShell';
 import { PhraseItemCard } from '../components/PhraseItemCard';
+import { PhraseSkeletonGrid } from '../components/PhraseSkeletonGrid';
 import { ShowLocalModal } from '../components/ShowLocalModal';
 import { PHRASE_CATEGORIES } from '../constants';
 import { fetchPhrases } from '../api';
@@ -18,11 +19,16 @@ export function PhraseCategoriesPage() {
   const [allergyOnly, setAllergyOnly] = useState(false);
   const [phrases, setPhrases] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const triggerReload = useCallback(() => setReloadKey((k) => k + 1), []);
 
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       setLoading(true);
+      setLoadError('');
       try {
         const res = await fetchPhrases(
           {
@@ -37,20 +43,31 @@ export function PhraseCategoriesPage() {
       } catch (err) {
         if (err.name === 'AbortError') return;
         const offline = await state.getOfflinePhrasesFallback();
-        setPhrases(
-          offline.filter(
-            (p) =>
-              p.category === selectedCategory &&
-              (!allergyOnly || p.is_allergy_related)
-          )
-        );
+        if (offline.length > 0) {
+          setPhrases(
+            offline.filter(
+              (p) =>
+                p.category === selectedCategory &&
+                (!allergyOnly || p.is_allergy_related)
+            )
+          );
+        } else {
+          setPhrases([]);
+          setLoadError(err.message || 'Unable to load category phrases.');
+        }
       } finally {
         setLoading(false);
       }
     }
     load();
     return () => controller.abort();
-  }, [state.selectedLanguage, selectedCategory, allergyOnly, state.getOfflinePhrasesFallback]);
+  }, [
+    state.selectedLanguage,
+    selectedCategory,
+    allergyOnly,
+    reloadKey,
+    state.getOfflinePhrasesFallback,
+  ]);
 
   return (
     <PhrasebookShell
@@ -102,14 +119,18 @@ export function PhraseCategoriesPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12">
-          <Spinner label="Loading category phrases…" />
-        </div>
+        <PhraseSkeletonGrid count={4} />
+      ) : loadError ? (
+        <ErrorState
+          title="Could not load category phrases"
+          description={loadError}
+          onRetry={triggerReload}
+        />
       ) : phrases.length === 0 ? (
         <EmptyState
           icon={Grid}
-          title="No phrases in this category yet"
-          description="Connect the backend API or download an offline language pack to browse phrases."
+          title="No phrases in this category"
+          description="Try turning off the allergy filter or selecting another category."
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
@@ -120,9 +141,11 @@ export function PhraseCategoriesPage() {
               languageCode={state.selectedLanguage}
               isFavorite={state.favoriteKeys.has(`${phrase.id}:${state.selectedLanguage}`)}
               isSpeaking={state.speakingId === phrase.id}
+              collections={state.collections}
               onSpeak={state.speak}
               onShowLocal={state.openShowLocal}
               onToggleFavorite={state.toggleFavorite}
+              onAddToCollection={state.addToCollection}
             />
           ))}
         </div>

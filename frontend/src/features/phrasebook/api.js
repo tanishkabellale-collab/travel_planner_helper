@@ -81,6 +81,31 @@ export function createCollection(token, payload) {
   });
 }
 
+export function addPhraseToCollection(token, collectionId, phraseId, languageCode) {
+  return apiRequest(`/v1/users/collections/${collectionId}/phrases`, {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify({ phrase_id: phraseId, language_code: languageCode }),
+  });
+}
+
+export function removePhraseFromCollection(token, collectionId, phraseId, languageCode) {
+  const params = new URLSearchParams();
+  if (languageCode) params.set('language', languageCode);
+  const q = params.toString();
+  return apiRequest(`/v1/users/collections/${collectionId}/phrases/${phraseId}${q ? `?${q}` : ''}`, {
+    method: 'DELETE',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function deleteCollection(token, collectionId) {
+  return apiRequest(`/v1/users/collections/${collectionId}`, {
+    method: 'DELETE',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
 export function fetchRecentPhrases(token, signal) {
   return apiRequest('/v1/users/recent', {
     signal,

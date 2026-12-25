@@ -46,9 +46,11 @@ export function FavoritesPage() {
               languageCode={item.language_code}
               isFavorite
               isSpeaking={state.speakingId === item.phrase_id}
+              collections={state.collections}
               onSpeak={state.speak}
               onShowLocal={state.openShowLocal}
               onToggleFavorite={state.toggleFavorite}
+              onAddToCollection={state.addToCollection}
             />
           ))}
         </div>

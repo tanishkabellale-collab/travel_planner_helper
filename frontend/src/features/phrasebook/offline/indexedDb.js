@@ -95,20 +95,52 @@ export async function removeLocalFavorite(phraseId, languageCode) {
 }
 
 export async function listLocalCollections() {
-  return withStore(STORES.COLLECTIONS, 'readonly', (store) => store.getAll());
+  const all = await withStore(STORES.COLLECTIONS, 'readonly', (store) => store.getAll());
+  return all.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 }
 
 export async function saveLocalCollection(collection) {
+  const items = collection.items || [];
   const record = {
     ...collection,
     id: collection.id || `local-${Date.now()}`,
-    phrase_ids: collection.phrase_ids || [],
-    phrase_count: (collection.phrase_ids || []).length,
+    items,
+    phrase_ids: items.map((item) => item.phrase.id),
+    phrase_count: items.length,
     created_at: collection.created_at || new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };
   await withStore(STORES.COLLECTIONS, 'readwrite', (store) => store.put(record));
   return record;
+}
+
+export async function addPhraseToLocalCollection(collectionId, phrase, languageCode) {
+  const existing = await withStore(STORES.COLLECTIONS, 'readonly', (store) => store.get(collectionId));
+  if (!existing) return null;
+
+  const items = existing.items || [];
+  const alreadyExists = items.some(
+    (entry) => entry.phrase.id === phrase.id && entry.language_code === languageCode
+  );
+  const nextItems = alreadyExists
+    ? items
+    : [...items, { phrase, language_code: languageCode, added_at: new Date().toISOString() }];
+
+  return saveLocalCollection({ ...existing, items: nextItems });
+}
+
+export async function removePhraseFromLocalCollection(collectionId, phraseId, languageCode) {
+  const existing = await withStore(STORES.COLLECTIONS, 'readonly', (store) => store.get(collectionId));
+  if (!existing) return null;
+
+  const nextItems = (existing.items || []).filter(
+    (entry) => !(entry.phrase.id === phraseId && entry.language_code === languageCode)
+  );
+  return saveLocalCollection({ ...existing, items: nextItems });
+}
+
+export async function deleteLocalCollection(collectionId) {
+  return withStore(STORES.COLLECTIONS, 'readwrite', (store) => store.delete(collectionId));
 }
 
 export async function listLocalRecent() {

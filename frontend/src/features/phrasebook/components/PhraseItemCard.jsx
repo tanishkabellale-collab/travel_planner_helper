@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  FolderPlus,
   Maximize2,
   ShieldAlert,
   Square,
@@ -20,12 +21,17 @@ export function PhraseItemCard({
   languageCode,
   isFavorite = false,
   isSpeaking = false,
+  collections = [],
   onSpeak,
   onCopy,
   onShowLocal,
   onToggleFavorite,
+  onAddToCollection,
 }) {
   const [copied, setCopied] = useState(false);
+  const [collectionMenuOpen, setCollectionMenuOpen] = useState(false);
+  const [addedCollectionName, setAddedCollectionName] = useState('');
+
   const translation = phrase.translation || phrase.translations?.[0] || null;
   const reviewMeta = getReviewBadgeMeta(translation);
   const isCriticalUnverified =
@@ -42,6 +48,14 @@ export function PhraseItemCard({
     } catch {
       setCopied(false);
     }
+  }
+
+  async function handleSelectCollection(col) {
+    if (!onAddToCollection) return;
+    await onAddToCollection(col.id, phrase);
+    setCollectionMenuOpen(false);
+    setAddedCollectionName(col.name);
+    setTimeout(() => setAddedCollectionName(''), 2000);
   }
 
   return (
@@ -67,26 +81,60 @@ export function PhraseItemCard({
             )}
           </div>
 
-          {onToggleFavorite && (
-            <button
-              type="button"
-              onClick={() => onToggleFavorite(phrase)}
-              aria-label={isFavorite ? 'Remove from favorites' : 'Save to favorites'}
-              aria-pressed={isFavorite}
-              className={cn(
-                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer',
-                isFavorite
-                  ? 'bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-400'
-                  : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
-              )}
-            >
-              <Bookmark
-                className="h-4 w-4"
-                fill={isFavorite ? 'currentColor' : 'none'}
-                aria-hidden="true"
-              />
-            </button>
-          )}
+          <div className="flex items-center gap-1">
+            {onAddToCollection && collections.length > 0 && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setCollectionMenuOpen((open) => !open)}
+                  aria-label="Add phrase to collection"
+                  aria-expanded={collectionMenuOpen}
+                  title="Add to collection"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 cursor-pointer dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                >
+                  <FolderPlus className="h-4 w-4" aria-hidden="true" />
+                </button>
+                {collectionMenuOpen && (
+                  <div className="absolute right-0 z-20 mt-1 w-48 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                    <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      Add to collection
+                    </p>
+                    {collections.map((col) => (
+                      <button
+                        key={col.id}
+                        type="button"
+                        onClick={() => handleSelectCollection(col)}
+                        className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                      >
+                        {col.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {onToggleFavorite && (
+              <button
+                type="button"
+                onClick={() => onToggleFavorite(phrase)}
+                aria-label={isFavorite ? 'Remove from favorites' : 'Save to favorites'}
+                aria-pressed={isFavorite}
+                className={cn(
+                  'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer',
+                  isFavorite
+                    ? 'bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-400'
+                    : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+                )}
+              >
+                <Bookmark
+                  className="h-4 w-4"
+                  fill={isFavorite ? 'currentColor' : 'none'}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+          </div>
         </div>
 
         <p className="mt-3 text-sm font-medium text-slate-600 dark:text-slate-400">
@@ -106,6 +154,12 @@ export function PhraseItemCard({
         {isCriticalUnverified && (
           <p className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
             Not yet human-reviewed for medical reliability. Confirm with a qualified interpreter when possible.
+          </p>
+        )}
+
+        {addedCollectionName && (
+          <p className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            Added to &ldquo;{addedCollectionName}&rdquo;
           </p>
         )}
 

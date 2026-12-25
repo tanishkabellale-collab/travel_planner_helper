@@ -156,6 +156,34 @@ def add_phrase_to_collection(
     )
 
 
+@router.delete(
+    "/users/collections/{collection_id}/phrases/{phrase_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def remove_phrase_from_collection(
+    collection_id: str,
+    phrase_id: str,
+    language: str | None = Query(default=None, min_length=2, max_length=10),
+    current_user: AuthenticatedUser = Depends(get_current_user),
+    service: PhrasebookService = Depends(get_phrasebook_service),
+):
+    service.remove_phrase_from_collection(
+        current_user.id,
+        collection_id,
+        phrase_id,
+        language_code=language,
+    )
+
+
+@router.delete("/users/collections/{collection_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_collection(
+    collection_id: str,
+    current_user: AuthenticatedUser = Depends(get_current_user),
+    service: PhrasebookService = Depends(get_phrasebook_service),
+):
+    service.delete_collection(current_user.id, collection_id)
+
+
 @router.get("/users/recent", response_model=RecentPhrasesResponse)
 def list_recent(
     limit: int = Query(default=20, ge=1, le=50),

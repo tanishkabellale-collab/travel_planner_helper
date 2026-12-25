@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchLanguages, addFavorite, removeFavorite, recordRecentPhrase } from '../api';
 import {
+  addFavorite,
+  addPhraseToCollection,
+  fetchLanguages,
+  recordRecentPhrase,
+  removeFavorite,
+} from '../api';
+import {
+  addPhraseToLocalCollection,
   getOfflinePack,
+  listLocalCollections,
   listLocalFavorites,
   listOfflinePacks,
   recordLocalRecent,
@@ -22,6 +30,7 @@ export function usePhrasebookState() {
   });
   const [languages, setLanguages] = useState([]);
   const [favoriteKeys, setFavoriteKeys] = useState(() => new Set());
+  const [collections, setCollections] = useState([]);
   const [showLocalPhrase, setShowLocalPhrase] = useState(null);
   const [apiNotice, setApiNotice] = useState('');
 
@@ -36,6 +45,15 @@ export function usePhrasebookState() {
     }
   }, []);
 
+  const refreshCollections = useCallback(async () => {
+    try {
+      const rows = await listLocalCollections();
+      setCollections(rows);
+    } catch {
+      setCollections([]);
+    }
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -45,7 +63,6 @@ export function usePhrasebookState() {
         setApiNotice('');
       } catch (err) {
         if (err.name === 'AbortError') return;
-        // Fallback to any offline packs stored in IndexedDB.
         try {
           const packs = await listOfflinePacks();
           if (packs.length > 0) {
@@ -69,11 +86,14 @@ export function usePhrasebookState() {
         setFavoriteKeys(new Set(rows.map((r) => `${r.phrase_id}:${r.language_code}`)));
       })
       .catch(() => {});
-  }, []);
+    refreshCollections();
+  }, [refreshCollections]);
 
   const speak = useCallback(
     (phrase, translation) => {
-      const langMeta = languages.find((l) => l.code === (translation?.language_code || selectedLanguage));
+      const langMeta = languages.find(
+        (l) => l.code === (translation?.language_code || selectedLanguage)
+      );
       rawSpeak({
         id: phrase.id,
         translatedText: translation?.translated_text || phrase.english_text,
@@ -92,7 +112,6 @@ export function usePhrasebookState() {
       } catch {
         // Ignore IndexedDB errors.
       }
-      // Best-effort sync to backend if token exists.
       const token = localStorage.getItem('thp_access_token');
       if (token) {
         recordRecentPhrase(token, {
@@ -133,6 +152,21 @@ export function usePhrasebookState() {
     [favoriteKeys, selectedLanguage]
   );
 
+  const addToCollection = useCallback(
+    async (collectionId, phrase) => {
+      const updated = await addPhraseToLocalCollection(collectionId, phrase, selectedLanguage);
+      if (updated) {
+        await refreshCollections();
+      }
+      const token = localStorage.getItem('thp_access_token');
+      if (token) {
+        addPhraseToCollection(token, collectionId, phrase.id, selectedLanguage).catch(() => {});
+      }
+      return updated;
+    },
+    [refreshCollections, selectedLanguage]
+  );
+
   const getOfflinePhrasesFallback = useCallback(async () => {
     try {
       const pack = await getOfflinePack(selectedLanguage);
@@ -148,6 +182,9 @@ export function usePhrasebookState() {
     languages,
     favoriteKeys,
     toggleFavorite,
+    collections,
+    refreshCollections,
+    addToCollection,
     showLocalPhrase,
     setShowLocalPhrase,
     openShowLocal,
