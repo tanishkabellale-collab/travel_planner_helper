@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  /* Core 5 Semantic Design Tokens — Deep Navy, Teal & Warm Neutral */
+  --surface: #f7f6f2;
+  --surface-elevated: #ffffff;
+  --text-primary: #0f1e36;
+  --text-muted: #4b5c73;
+  --accent: #0f766e;
+
+  /* Supporting Brand & Hairline Tokens */
+  --accent-hover: #0d5e58;
+  --accent-soft: #e6f4f2;
+  --navy-brand: #13294b;
+  --navy-soft: #e8edf4;
+  --surface-muted: #efede6;
+  --border-subtle: #e4e1d8;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-navy-brand: var(--navy-brand);
+  --color-navy-soft: var(--navy-soft);
+  --color-border-subtle: var(--border-subtle);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
