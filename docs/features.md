@@ -69,19 +69,16 @@ Every future feature must classify its records using the shared `DataProvenance`
 ## 4. MenuLens (Feature #5)
 
 - **Module path:** `src/features/menulens/`
-- **Planned route:** `/features/menulens`
-- **Current implementation status:** **Planned** (Phase 0 `index.ts` descriptor and `MenuAnalysisStub` type boundary only; no UI, API, or database tables implemented)
-- **Problem addressed:** Travelers facing menus in unfamiliar scripts or regional dialects often cannot tell what a dish contains, risking unexpected allergens or dietary conflicts.
-- **Target users:** Travelers with allergies or dietary restrictions (vegetarian, vegan, halal, kosher, nut/gluten sensitivities) and curious diners exploring local cuisine.
-- **Planned functionality:**
-  - Submit or inspect menu text/dish names to view plain-language explanations.
-  - Highlight potential dietary tags and common allergen cues with explicit confidence/provenance labeling.
-  - Keep medical/allergy disclaimers clear when results are automated or unverified.
-- **Expected data requirements:**
-  - Dish text or structured menu items, source language, translated/explained summary, dietary/allergen flags, and `ProvenanceMetadata`.
-- **Planned integrations:**
-  - Next.js API routes for server-side menu analysis requests.
-  - Supabase PostgreSQL for optional saved dish/menu history scoped to authenticated users.
+- **Route:** `/features/menulens`
+- **API routes:** `GET /api/menulens`, `POST /api/menulens/extract`, `POST /api/menulens/translate`
+- **Current implementation status:** **Implemented (Demo Data — Not Food-Safety Certified)** — Interactive Demo Menus A/B/C, consent-gated OCR/review flow, deterministic allergen & dietary rules engine, trilingual staff phrases (pending native review), and IndexedDB offline cache backed by Supabase `menulens_*` tables.
+- **Implemented functionality:**
+  - Fictional demo menu exploration (`Menu A – Detailed`, `Menu B – Names only`, `Menu C – Marathi`) alongside editable on-device `tesseract.js` (`eng+hin+mar`) Web Worker OCR and optional consent-gated server Vision API extraction (`MENULENS_VISION_API_KEY`). Uploaded photos stay in memory only and uploaded text is sanitized as untrusted data.
+  - Deterministic evaluation (`Warning`, `Confirm`, `Likely`, `Unknown` — never declaring `"allergen-safe"`/`"allergen-free"`) across Indian vegetarian, vegan, user-defined Jain exclusions (`onion`, `garlic`, `root_vegetable`), explicit menu Halal statements, spice estimates, and 10 FSSAI-reference / app allergen categories plus granular peanut vs. tree-nut checks.
+  - Full evidence traceability distinguishing `stated_on_menu` supporting text, illustrative `typical_recipe` (`typical`/`optional`), and `unknown` cross-contact / unlisted sulphite threshold risks.
+  - Curated bilingual dish & glossary translation (with optional server translation key `MENULENS_TRANSLATE_API_KEY`), 20 trilingual staff-question cards visibly marked `Pending native review`, and native IndexedDB offline catalog caching (`safargo_menulens_v1`, excluding personal allergy profiles and uploaded images).
+- **Database tables (Migration 006):** `menulens_allergens`, `menulens_ingredients`, `menulens_ingredient_allergens`, `menulens_dishes`, `menulens_dish_ingredients`, `menulens_menus`, `menulens_menu_items`, `menulens_item_evidence`, `menulens_staff_phrases`, `menulens_diet_rules`.
+- **Implementation Plan:** [docs/features/feature-5/implementation-plan.md](features/feature-5/implementation-plan.md).
 
 ---
 

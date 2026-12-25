@@ -1,4 +1,4 @@
-# Supabase Database Setup (Features #1, #3 & #4)
+# Supabase Database Setup (Features #1, #3, #4 & #5)
 
 ## Migrations
 
@@ -20,6 +20,9 @@ Apply these files in order using the Supabase Dashboard **SQL Editor** or the Su
    - Creates `public.care_specialties`, `public.care_facilities`, `public.care_doctors`, `public.care_fees` (nullable fee fields so unknown components stay `NULL`), `public.care_availability` (explicit `demo_anchor_date` and `timezone`), `public.care_verifications`, and `public.care_reviews`.
    - Enforces read-only `SELECT` access on published records for `anon` and `authenticated` while restricting writes to admins (`app_metadata.role = 'admin'`).
    - Adds trigger-maintained `location_geog` (`geography(Point, 4326)`) + GiST index on `public.care_facilities` and the `SECURITY INVOKER` `public.get_nearby_care_facilities` RPC (with clamped Haversine fallback).
+6. `supabase/migrations/202612250006_menulens_schema_and_rls.sql`
+   - Creates 10 `public.menulens_*` tables (`menulens_allergens`, `menulens_ingredients`, `menulens_ingredient_allergens`, `menulens_dishes`, `menulens_dish_ingredients`, `menulens_menus`, `menulens_menu_items`, `menulens_item_evidence`, `menulens_staff_phrases`, `menulens_diet_rules`).
+   - Enforces read-only `SELECT` access on published records (`is_published = true`) for `anon` and `authenticated` and restricts writes to admins. Does not create storage for uploaded photos or user allergy profiles.
 
 ## Repeatable Seed Data
 
@@ -37,6 +40,11 @@ Apply these files in order using the Supabase Dashboard **SQL Editor** or the Su
 
 - **Option A (SQL Editor):** Run `supabase/seed_verified_care.sql`. Idempotently upserts 12 specialties, 30 fictional clinics, 100 fictional doctors, 100 fee schedules, 300 simulated availability slots (`demo_anchor_date = '2026-12-25'`, `Asia/Kolkata`), 100 verification records (`simulated_verified`, `pending`, `unverified`, `expired`), and 298 synthetic reviews (`is_synthetic = true`, `is_demo = true`).
 - **Option B (CLI script):** Set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and run `node scripts/seed-verified-care.mjs`.
+
+### Feature #5 — MenuLens
+
+- **Option A (SQL Editor):** Run `supabase/seed_menulens.sql` after Migration 006. Idempotently upserts 10 allergen codes, 55 ingredients, 22 ingredient-allergen mappings, 50 dishes, 232 dish-ingredient links, 3 fictional menus (15 items), 248 item evidence records (`stated_on_menu`, `typical_recipe`, `unknown`), 3 diet rules, and 20 trilingual staff phrases (`review_status = 'pending'`).
+- **Option B (CLI script):** Set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and run `node scripts/seed-menulens.mjs`.
 
 ## Verifying PostGIS & RLS in SQL Editor
 

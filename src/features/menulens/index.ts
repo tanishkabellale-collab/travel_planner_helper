@@ -8,8 +8,12 @@ export const menuLensFeature: FeatureDefinition = {
   description:
     "Translate dishes, surface dietary or allergen flags, and inspect local food explanations.",
   plannedRoute: "/features/menulens",
-  status: "planned",
-  capabilities: ["Dish & menu breakdown", "Dietary/allergen cues", "Confidence provenance"],
+  status: "active",
+  capabilities: [
+    "Demo menus & consent OCR",
+    "Deterministic allergen cues",
+    "Trilingual staff questions",
+  ],
 };
 
 export type { MenuAnalysisStub } from "./types";

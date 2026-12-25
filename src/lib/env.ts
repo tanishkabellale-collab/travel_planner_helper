@@ -9,6 +9,14 @@ export interface PublicEnv {
 export interface ServerEnv extends PublicEnv {
   supabaseServiceRoleKey: string | null;
   hasServiceRoleKey: boolean;
+  menulensVisionApiKey: string | null;
+  menulensVisionApiUrl: string | null;
+  menulensVisionModel: string | null;
+  hasMenulensVisionKey: boolean;
+  menulensTranslateApiKey: string | null;
+  menulensTranslateApiUrl: string | null;
+  menulensTranslateModel: string | null;
+  hasMenulensTranslateKey: boolean;
 }
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
@@ -89,6 +97,20 @@ export function getServerEnv(): ServerEnv {
   const publicEnv = getPublicEnv();
   const warnings = [...publicEnv.warnings];
   const supabaseServiceRoleKey = normalizeValue(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const menulensVisionApiKey = normalizeValue(process.env.MENULENS_VISION_API_KEY);
+  const menulensVisionApiUrl =
+    validateOptionalUrl(process.env.MENULENS_VISION_API_URL, "MENULENS_VISION_API_URL", warnings) ??
+    "https://api.openai.com/v1/chat/completions";
+  const menulensVisionModel = normalizeValue(process.env.MENULENS_VISION_MODEL) ?? "gpt-4o-mini";
+  const menulensTranslateApiKey = normalizeValue(process.env.MENULENS_TRANSLATE_API_KEY);
+  const menulensTranslateApiUrl =
+    validateOptionalUrl(
+      process.env.MENULENS_TRANSLATE_API_URL,
+      "MENULENS_TRANSLATE_API_URL",
+      warnings,
+    ) ?? "https://api.openai.com/v1/chat/completions";
+  const menulensTranslateModel =
+    normalizeValue(process.env.MENULENS_TRANSLATE_MODEL) ?? "gpt-4o-mini";
 
   if (!supabaseServiceRoleKey) {
     warnings.push("SUPABASE_SERVICE_ROLE_KEY is not configured yet.");
@@ -99,5 +121,13 @@ export function getServerEnv(): ServerEnv {
     warnings,
     supabaseServiceRoleKey,
     hasServiceRoleKey: Boolean(supabaseServiceRoleKey),
+    menulensVisionApiKey,
+    menulensVisionApiUrl,
+    menulensVisionModel,
+    hasMenulensVisionKey: Boolean(menulensVisionApiKey),
+    menulensTranslateApiKey,
+    menulensTranslateApiUrl,
+    menulensTranslateModel,
+    hasMenulensTranslateKey: Boolean(menulensTranslateApiKey),
   };
 }
