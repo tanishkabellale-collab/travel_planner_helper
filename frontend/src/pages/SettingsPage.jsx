@@ -217,6 +217,12 @@ export function SettingsPage() {
                 {config.isApiConfigured ? 'Configured' : 'Unset'}
               </Badge>
             </div>
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2.5 dark:border-slate-800">
+              <span className="text-slate-500 dark:text-slate-400">Supabase</span>
+              <Badge variant={config.isSupabaseConfigured ? 'success' : 'warning'}>
+                {config.isSupabaseConfigured ? 'Configured' : 'Unset'}
+              </Badge>
+            </div>
             <div className="flex items-center justify-between gap-3">
               <span className="text-slate-500 dark:text-slate-400">Support email</span>
               <span className="truncate font-medium text-slate-800 dark:text-slate-200">

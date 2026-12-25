@@ -1,2 +1,12 @@
-# Dependencies — to be finalized once the backend architecture is approved.
-# Planned core stack: Python backend (e.g., FastAPI) + Supabase (PostgreSQL & Auth).
+# Core FastAPI foundation
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+
+# Testing & HTTP client
+httpx>=0.27.2
+pytest>=8.3.0
+
+# Optional: enable when Supabase project credentials are ready in backend/.env
+# supabase>=2.10.0
