@@ -1,0 +1,133 @@
+const DB_NAME = 'thp_phrasebook_db';
+const DB_VERSION = 1;
+
+const STORES = {
+  PACKS: 'packs',
+  FAVORITES: 'favorites',
+  COLLECTIONS: 'collections',
+  RECENT: 'recent',
+};
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') {
+      reject(new Error('IndexedDB is not supported in this browser.'));
+      return;
+    }
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORES.PACKS)) {
+        db.createObjectStore(STORES.PACKS, { keyPath: 'languageCode' });
+      }
+      if (!db.objectStoreNames.contains(STORES.FAVORITES)) {
+        db.createObjectStore(STORES.FAVORITES, { keyPath: 'key' });
+      }
+      if (!db.objectStoreNames.contains(STORES.COLLECTIONS)) {
+        db.createObjectStore(STORES.COLLECTIONS, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(STORES.RECENT)) {
+        db.createObjectStore(STORES.RECENT, { keyPath: 'key' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Failed to open IndexedDB.'));
+  });
+}
+
+async function withStore(storeName, mode, operation) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, mode);
+    const store = tx.objectStore(storeName);
+    const req = operation(store);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    tx.oncomplete = () => db.close();
+  });
+}
+
+export async function saveOfflinePack(pack) {
+  const record = {
+    languageCode: pack.language.code,
+    language: pack.language,
+    packVersion: pack.pack_version || pack.packVersion || '1.0.0',
+    phraseCount: pack.phrase_count ?? pack.phrases?.length ?? 0,
+    phrases: pack.phrases || [],
+    downloadedAt: new Date().toISOString(),
+  };
+  await withStore(STORES.PACKS, 'readwrite', (store) => store.put(record));
+  return record;
+}
+
+export async function getOfflinePack(languageCode) {
+  return withStore(STORES.PACKS, 'readonly', (store) => store.get(languageCode));
+}
+
+export async function listOfflinePacks() {
+  return withStore(STORES.PACKS, 'readonly', (store) => store.getAll());
+}
+
+export async function deleteOfflinePack(languageCode) {
+  return withStore(STORES.PACKS, 'readwrite', (store) => store.delete(languageCode));
+}
+
+export async function listLocalFavorites() {
+  return withStore(STORES.FAVORITES, 'readonly', (store) => store.getAll());
+}
+
+export async function saveLocalFavorite(phrase, languageCode) {
+  const key = `${phrase.id}:${languageCode}`;
+  const record = {
+    key,
+    phrase_id: phrase.id,
+    language_code: languageCode,
+    phrase,
+    created_at: new Date().toISOString(),
+  };
+  await withStore(STORES.FAVORITES, 'readwrite', (store) => store.put(record));
+  return record;
+}
+
+export async function removeLocalFavorite(phraseId, languageCode) {
+  const key = `${phraseId}:${languageCode}`;
+  return withStore(STORES.FAVORITES, 'readwrite', (store) => store.delete(key));
+}
+
+export async function listLocalCollections() {
+  return withStore(STORES.COLLECTIONS, 'readonly', (store) => store.getAll());
+}
+
+export async function saveLocalCollection(collection) {
+  const record = {
+    ...collection,
+    id: collection.id || `local-${Date.now()}`,
+    phrase_ids: collection.phrase_ids || [],
+    phrase_count: (collection.phrase_ids || []).length,
+    created_at: collection.created_at || new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+  await withStore(STORES.COLLECTIONS, 'readwrite', (store) => store.put(record));
+  return record;
+}
+
+export async function listLocalRecent() {
+  const all = await withStore(STORES.RECENT, 'readonly', (store) => store.getAll());
+  return all.sort((a, b) => new Date(b.used_at) - new Date(a.used_at)).slice(0, 20);
+}
+
+export async function recordLocalRecent(phrase, languageCode, context = null) {
+  const key = `${phrase.id}:${languageCode}`;
+  const existing = await withStore(STORES.RECENT, 'readonly', (store) => store.get(key));
+  const record = {
+    key,
+    phrase_id: phrase.id,
+    language_code: languageCode,
+    context,
+    use_count: (existing?.use_count || 0) + 1,
+    used_at: new Date().toISOString(),
+    phrase,
+  };
+  await withStore(STORES.RECENT, 'readwrite', (store) => store.put(record));
+  return record;
+}

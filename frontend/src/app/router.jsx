@@ -9,7 +9,15 @@ import { ProfilePage } from '../pages/ProfilePage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ModulePlaceholderPage } from '../features/ModulePlaceholderPage';
-import { SmartPhrasebookPage } from '../features/phrasebook/SmartPhrasebookPage';
+import { PhrasebookHomePage } from '../features/phrasebook/pages/PhrasebookHomePage';
+import { LanguageSelectionPage } from '../features/phrasebook/pages/LanguageSelectionPage';
+import { PhraseCategoriesPage } from '../features/phrasebook/pages/PhraseCategoriesPage';
+import { PhraseSearchPage } from '../features/phrasebook/pages/PhraseSearchPage';
+import { PhraseDetailPage } from '../features/phrasebook/pages/PhraseDetailPage';
+import { FavoritesPage } from '../features/phrasebook/pages/FavoritesPage';
+import { CollectionsPage } from '../features/phrasebook/pages/CollectionsPage';
+import { OfflinePacksPage } from '../features/phrasebook/pages/OfflinePacksPage';
+import { EmergencyPhraseModePage } from '../features/phrasebook/pages/EmergencyPhraseModePage';
 
 export const router = createBrowserRouter([
   {
@@ -27,7 +35,15 @@ export const router = createBrowserRouter([
       { path: '/dashboard', element: <DashboardPage /> },
       { path: '/profile', element: <ProfilePage /> },
       { path: '/settings', element: <SettingsPage /> },
-      { path: '/modules/smart-phrasebook', element: <SmartPhrasebookPage /> },
+      { path: '/modules/smart-phrasebook', element: <PhrasebookHomePage /> },
+      { path: '/modules/smart-phrasebook/languages', element: <LanguageSelectionPage /> },
+      { path: '/modules/smart-phrasebook/categories', element: <PhraseCategoriesPage /> },
+      { path: '/modules/smart-phrasebook/search', element: <PhraseSearchPage /> },
+      { path: '/modules/smart-phrasebook/phrases/:phraseId', element: <PhraseDetailPage /> },
+      { path: '/modules/smart-phrasebook/favorites', element: <FavoritesPage /> },
+      { path: '/modules/smart-phrasebook/collections', element: <CollectionsPage /> },
+      { path: '/modules/smart-phrasebook/offline', element: <OfflinePacksPage /> },
+      { path: '/modules/smart-phrasebook/emergency', element: <EmergencyPhraseModePage /> },
       { path: '/modules/:slug', element: <ModulePlaceholderPage /> },
     ],
   },

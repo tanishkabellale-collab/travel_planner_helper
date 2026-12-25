@@ -1,46 +1,97 @@
 import { apiRequest } from '../../services/apiClient';
 
-export function fetchPhrasebookMeta(signal) {
-  return apiRequest('/phrasebook/meta', { signal });
+export function fetchLanguages(destination = '', signal) {
+  const params = new URLSearchParams();
+  if (destination.trim()) params.set('destination', destination.trim());
+  const q = params.toString();
+  return apiRequest(`/v1/languages${q ? `?${q}` : ''}`, { signal });
 }
 
 export function fetchPhrases(filters = {}, signal) {
   const params = new URLSearchParams();
   if (filters.language) params.set('language', filters.language);
   if (filters.category) params.set('category', filters.category);
-  if (filters.formality) params.set('formality', filters.formality);
-  if (filters.search?.trim()) params.set('search', filters.search.trim());
-  if (filters.emergencyOnly) params.set('emergencyOnly', 'true');
-  if (filters.bookmarkedOnly) params.set('bookmarkedOnly', 'true');
-  if (filters.customOnly) params.set('customOnly', 'true');
-
-  const query = params.toString();
-  return apiRequest(`/phrasebook/phrases${query ? `?${query}` : ''}`, { signal });
+  if (filters.context) params.set('context', filters.context);
+  if (filters.emergency_type) params.set('emergency_type', filters.emergency_type);
+  if (filters.allergy_only) params.set('allergy_only', 'true');
+  if (filters.severity) params.set('severity', filters.severity);
+  if (filters.page) params.set('page', String(filters.page));
+  if (filters.page_size) params.set('page_size', String(filters.page_size));
+  const q = params.toString();
+  return apiRequest(`/v1/phrases${q ? `?${q}` : ''}`, { signal });
 }
 
-export function createPhrase(payload) {
-  return apiRequest('/phrasebook/phrases', {
+export function searchPhrases(query, filters = {}, signal) {
+  const params = new URLSearchParams({ q: query.trim() });
+  if (filters.language) params.set('language', filters.language);
+  if (filters.category) params.set('category', filters.category);
+  if (filters.page) params.set('page', String(filters.page));
+  if (filters.page_size) params.set('page_size', String(filters.page_size));
+  return apiRequest(`/v1/phrases/search?${params.toString()}`, { signal });
+}
+
+export function fetchPhraseById(phraseId, languageCode = '', signal) {
+  const params = new URLSearchParams();
+  if (languageCode) params.set('language', languageCode);
+  const q = params.toString();
+  return apiRequest(`/v1/phrases/${phraseId}${q ? `?${q}` : ''}`, { signal });
+}
+
+export function downloadLanguagePack(languageCode, signal) {
+  return apiRequest(`/v1/phrase-packs/${languageCode}`, { signal });
+}
+
+export function fetchFavorites(token, signal) {
+  return apiRequest('/v1/users/favorites', {
+    signal,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function addFavorite(token, phraseId, languageCode) {
+  return apiRequest('/v1/users/favorites', {
     method: 'POST',
-    body: JSON.stringify(payload),
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify({ phrase_id: phraseId, language_code: languageCode }),
   });
 }
 
-export function updatePhrase(id, payload) {
-  return apiRequest(`/phrasebook/phrases/${id}`, {
-    method: 'PATCH',
-    body: JSON.stringify(payload),
-  });
-}
-
-export function togglePhraseBookmark(id, isBookmarked) {
-  return apiRequest(`/phrasebook/phrases/${id}/bookmark`, {
-    method: 'PATCH',
-    body: JSON.stringify({ isBookmarked }),
-  });
-}
-
-export function deletePhrase(id) {
-  return apiRequest(`/phrasebook/phrases/${id}`, {
+export function removeFavorite(token, phraseId, languageCode) {
+  const params = new URLSearchParams();
+  if (languageCode) params.set('language', languageCode);
+  const q = params.toString();
+  return apiRequest(`/v1/users/favorites/${phraseId}${q ? `?${q}` : ''}`, {
     method: 'DELETE',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function fetchCollections(token, signal) {
+  return apiRequest('/v1/users/collections', {
+    signal,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function createCollection(token, payload) {
+  return apiRequest('/v1/users/collections', {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchRecentPhrases(token, signal) {
+  return apiRequest('/v1/users/recent', {
+    signal,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function recordRecentPhrase(token, payload) {
+  return apiRequest('/v1/users/recent', {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify(payload),
   });
 }

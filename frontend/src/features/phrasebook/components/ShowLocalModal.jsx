@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, Copy, ShieldAlert, Square, Volume2, X } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
+import { getReviewBadgeMeta } from '../constants';
 
 export function ShowLocalModal({ phrase, isSpeaking, onSpeak, onClose }) {
   const [copied, setCopied] = useState(false);
@@ -9,9 +10,7 @@ export function ShowLocalModal({ phrase, isSpeaking, onSpeak, onClose }) {
   useEffect(() => {
     if (!phrase) return undefined;
     function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+      if (event.key === 'Escape') onClose();
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -19,9 +18,14 @@ export function ShowLocalModal({ phrase, isSpeaking, onSpeak, onClose }) {
 
   if (!phrase) return null;
 
+  const translation = phrase.translation || phrase.translations?.[0] || null;
+  const translatedText = translation?.translated_text || phrase.english_text;
+  const transliteration = translation?.transliteration || '';
+  const reviewMeta = getReviewBadgeMeta(translation);
+
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(phrase.translatedText);
+      await navigator.clipboard.writeText(translatedText);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -34,7 +38,7 @@ export function ShowLocalModal({ phrase, isSpeaking, onSpeak, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label="Show phrase to a local"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -51,57 +55,50 @@ export function ShowLocalModal({ phrase, isSpeaking, onSpeak, onClose }) {
         </button>
 
         <div className="flex flex-wrap items-center gap-2 pr-12">
-          <Badge variant="brand">
-            {phrase.languageName} · {phrase.languageNativeName}
+          <Badge variant="neutral" className="capitalize">
+            {phrase.category}
           </Badge>
-          <Badge variant="neutral">{phrase.categoryName}</Badge>
-          {phrase.isEmergency && (
+          <Badge variant={reviewMeta.variant}>{reviewMeta.label}</Badge>
+          {phrase.severity === 'critical' && (
             <Badge variant="danger">
               <ShieldAlert className="h-3 w-3" aria-hidden="true" />
-              Emergency phrase
+              Critical
             </Badge>
           )}
         </div>
 
         <div className="my-10 text-center">
-          <p
-            dir={phrase.direction || 'ltr'}
-            className="text-3xl font-bold leading-snug tracking-tight text-slate-900 sm:text-5xl dark:text-white"
-          >
-            {phrase.translatedText}
+          <p className="text-3xl font-bold leading-snug tracking-tight text-slate-950 sm:text-5xl dark:text-white">
+            {translatedText}
           </p>
 
-          {phrase.pronunciation && (
+          {transliteration && (
             <p className="mt-5 text-lg font-medium text-brand-700 sm:text-xl dark:text-brand-300">
-              {phrase.pronunciation}
+              {transliteration}
             </p>
           )}
 
-          <p className="mt-6 text-sm text-slate-500 sm:text-base dark:text-slate-400">
-            English: <span className="font-medium text-slate-700 dark:text-slate-200">{phrase.englishText}</span>
+          <p className="mt-6 text-sm text-slate-600 sm:text-base dark:text-slate-300">
+            English: <span className="font-semibold text-slate-900 dark:text-white">{phrase.english_text}</span>
           </p>
-
-          {phrase.usageNote && (
-            <p className="mx-auto mt-4 max-w-lg rounded-xl bg-slate-50 px-4 py-2.5 text-xs leading-relaxed text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              {phrase.usageNote}
-            </p>
-          )}
         </div>
 
         <div className="flex flex-wrap justify-center gap-3">
-          <Button onClick={() => onSpeak(phrase)}>
-            {isSpeaking ? (
-              <>
-                <Square className="h-4 w-4 fill-current" aria-hidden="true" />
-                Stop audio
-              </>
-            ) : (
-              <>
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
-                Speak aloud
-              </>
-            )}
-          </Button>
+          {onSpeak && translation && (
+            <Button onClick={() => onSpeak(phrase, translation)}>
+              {isSpeaking ? (
+                <>
+                  <Square className="h-4 w-4 fill-current" aria-hidden="true" />
+                  Stop audio
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  Speak aloud
+                </>
+              )}
+            </Button>
+          )}
           <Button variant="secondary" onClick={handleCopy}>
             {copied ? (
               <>
