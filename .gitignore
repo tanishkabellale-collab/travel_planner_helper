@@ -32,6 +32,7 @@ next-env.d.ts
 /data/raw/*.pdf
 /data/raw/*.html
 /data/raw/extracted/
+/data/raw/_failed/
 
 # Python caches
 __pycache__/
