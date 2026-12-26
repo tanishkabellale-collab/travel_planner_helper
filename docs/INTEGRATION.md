@@ -143,3 +143,25 @@ Every path below is `VERIFIED` on disk inside `e:\Software\travel-integration`:
 ---
 
 **STOP — Waiting for your explicit OK on which Phase 2 items to implement (and whether I may run `npx tsx` temporarily or add a test script to `package.json`).**
+
+---
+
+## Phase 2 & Phase 3 Final Results (`features-integration`, `2026-12-27`)
+
+### Verified Live Official Unlocks Added
+- **Montreal Convention 1999 (Article 22(2), 2024 review):** Verified `HTTP 200` from official Canadian Transportation Agency page (`https://otc-cta.gc.ca/eng/limits-liability-passengers-and-goods`): **`1,519 SDR`** baggage cap (effective `28 Dec 2024`), **`6,303 SDR`** passenger delay cap (Article 22(1)). Scrubbed raw `"HTTP 403"` text from `flight-rules.ts`.
+- **SBI Multi-Currency Foreign Travel Card:** Verified `HTTP 200` official PDF (`https://www.sbitravelcard.com/media/227771/fees-limits.pdf`, read directly via page image): **`3%`** cross-currency fee (+ GST), per-currency ATM fees (`US$1.75 / £1.25 / €1.50 / SG$2.00 / AU$2.50 / CA$2.50 / AED 6.50`), initial load/cash-out `INR 100`, reload `INR 50`.
+- **ITD TCS 2026 PDF:** Verified `HTTP 200` (`Section 206C(1G)`): `threshold_inr: 1000000`.
+- **Live `/api/fx` (`2026-12-27`):** Verified live cold (`cache_hit: false`) + cached (`cache_hit: true`) responses on production `next start`: all 10 currencies returned incl. **`AED: 25.3088`**, `USD: 92.8936`, `EUR: 99.3542`, attribution `"ECB reference rates via Frankfurter; AED by Exchange Rate API"`.
+- **Server-side `/api/visas`:** Added `GET /api/visas` + SSR initial props + `AbortController` client fetching. **Important root-cause finding for Tanishka:** `src/features/registry.ts:10` imports `visaCheckerFeature` from `./visa-checker` (whose barrel `index.ts` re-exports `visas-official-data.ts`), so Turbopack still ships `259 KB` (`0gpmt2d2-mo2a.js`) to the client via `registry.ts`. Shared file `src/features/registry.ts` was left untouched per boundary rules; moving `visaCheckerFeature` into a tiny `meta.ts` removes ~228 KB from every page in the app.
+
+### Headless Chromium Playwright UAT (Production Build, `1440×900` & `375×812`)
+- **All 10 checks passed:** `HTTP 200`, **0 console errors**, **0 failed requests**, **0 forbidden strings** (`Travelerly`, `CAPTCHA`, `robots.txt`, `HTTP 403`, `NOT OBTAINED`, `Model 3`, `Ridge MAE`), **0 horizontal overflow** at both `1440px` and `375px` (caught & fixed long badge overflow `438px → 375px` on `/features/visa-checker` mobile!).
+- Confirmed live rendering of: `#2` (`104`, `1930`), `#12` (`AED`, `10 lakh`, live rate), `#15` (`Indigo` + 4 active carriers OTP card), `#17` (all 5 insurers named incl. `SBI General` and `Reliance General`).
+
+### Phase 3 Optional ML Package (`ml/` — All Default OFF)
+- Strictly includes **only** the 3 existing reproducible models (all `enabled: false` by default, separate from Next.js):
+  - `airline_trend_forecast`: reproduced `Ridge` MAE **`4.811` pp** vs last-month `5.009` pp & YoY `8.742` pp (`ODbL-1.0`).
+  - `spam_abuse_filter`: reproduced `LinearSVC` macro-F1 **`0.9453`** (`EN 0.9449`, `HI 0.9456`, dummy `0.3359`, `OpenRAIL++`). **English & Hindi Devanagari ONLY — NO Hinglish claim.**
+  - `rule_search`: pretrained `intfloat/multilingual-e5-small` (`MIT`), `PROVISIONAL_AWAITING_HUMAN_QUESTIONS` (`Recall@3: null`).
+- `python -m pytest ml/tests/test_ml.py -q`: **5/5 passed**.
