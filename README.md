@@ -21,7 +21,7 @@ Travelers frequently rely on fragmented apps, unreliable crowd posts, or opaque 
 
 ## Current Implementation Status
 
-> **Phase 0 (Foundation) and Features #1 (Smart Connectivity Finder), #3 (PowerMap), #4 (VerifiedCareFinder), and #5 (MenuLens) are implemented with simulated demo data. Feature #6 (LocalPicks) remains Coming Soon / Planned.**
+> **Phase 0 (Foundation) and all five Safar Go modules — #1 (Smart Connectivity Finder), #3 (PowerMap), #4 (VerifiedCareFinder), #5 (MenuLens), and #6 (LocalPicks) — are implemented with simulated / synthetic demo data.**
 
 | Area                                          | Status                      | Notes                                                                                                             |
 | --------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -35,7 +35,7 @@ Travelers frequently rely on fragmented apps, unreliable crowd posts, or opaque 
 | **Feature #3 — PowerMap**                     | **Implemented (Demo Data)** | `/features/powermap`, `/features/powermap/[id]`, `/api/powermap*`, Leaflet + OSM, Supabase + PostGIS, plug guides |
 | **Feature #4 — VerifiedCareFinder**           | **Implemented (Demo Data)** | `/features/verified-care`, `/features/verified-care/[id]`, `/api/verified-care*`, ranking + itemized fees         |
 | **Feature #5 — MenuLens**                     | **Implemented (Demo Data)** | `/features/menulens`, `/api/menulens*`, Tesseract.js OCR, deterministic rules, IndexedDB cache, staff phrases     |
-| Feature #6 (LocalPicks)                       | **Coming Soon / Planned**   | Stub descriptor and type boundary only under `src/features/localpicks/`                                           |
+| **Feature #6 — LocalPicks**                   | **Implemented (Demo Data)** | `/features/localpicks`, `/api/localpicks*`, 6-factor scoring, Leaflet + OSM, PostGIS, sensitive area redaction    |
 
 ---
 
@@ -45,7 +45,7 @@ Travelers frequently rely on fragmented apps, unreliable crowd posts, or opaque 
 2. **Feature #3 — PowerMap** (`powermap`): Locate fictional Pune demo public charging spots, filter by port type (USB-C, USB-A, AC Socket, Fast Charge), free/paid access, and reported status (`working`, `occupied`, `unknown`), sort nearby via geolocation + PostGIS, submit authenticated community status reports, and check the country plug compatibility guide. _**(Implemented with simulated demo data)**_
 3. **Feature #4 — VerifiedCareFinder** (`verified-care`): Search fictional Pune doctors and facilities by specialty, Pune area preset/radius, max INR budget cap, verification state (`simulated_verified`, `pending`, `unverified`, `expired`), and simulated appointment slots, compare up to 3 profiles side-by-side, inspect itemized costs (`consultation + registration + booking`, flagging incomplete totals), and view explainable prototype ranking (35/25/20/15/5). _**(Implemented with simulated demo data)**_
 4. **Feature #5 — MenuLens** (`menulens`): Inspect fictional regional Demo Menus A/B/C, run consent-gated on-device OCR (`tesseract.js` Web Worker for English/Hindi/Marathi) or optional server Vision extraction, edit and match dishes deterministically, apply dietary/allergen/Jain filters with `stated_on_menu` vs. `typical_recipe` vs. `unknown` evidence breakdowns, view trilingual staff-question cards (awaiting native review), and browse cached records offline via IndexedDB. _**(Implemented with fictional demo data — not food-safety certified)**_
-5. **Feature #6 — LocalPicks** (`localpicks`): Curated neighborhood spots, transit tips, and authentic recommendations separated by source trust. _**(Coming Soon)**_
+5. **Feature #6 — LocalPicks** (`localpicks`): Discover Pune-region neighborhood experiences, workshops, and off-peak community spots ranked deterministically across 6 weighted factors (authenticity, interest match, crowd preference with unknown-crowd renormalization, host credibility, budget, and distance), backed by Supabase PostgreSQL + PostGIS, Leaflet + OSM maps with generalized zones for sensitive spots, user bookmarks, preferences, crowd logs, and host submissions. _**(Implemented with synthetic demo data)**_
 
 See [docs/features.md](docs/features.md) for detailed scope, expected data requirements, and planned integrations for each module.
 
@@ -67,9 +67,9 @@ See [docs/features.md](docs/features.md) for detailed scope, expected data requi
 ## Architecture Overview
 
 - **Feature isolation:** Each module lives in `src/features/<slug>/` with its own `index.ts` and `types.ts`, aggregated exclusively through `src/features/registry.ts` and `src/lib/navigation.ts`.
-- **Server/client separation:** Server Components (`src/app/page.tsx`, `/connectivity`, `/features/powermap`, `/features/verified-care`, `/features/menulens`, `/login`, `/signup`) fetch auth/database data via `getCurrentUser()` and server query helpers, passing plain serializable props to Client Components.
-- **Database & Spatial Search:** Feature #1 queries `public.connectivity_locations` and `public.connectivity_plans` through `src/features/connectivity/lib/connectivity-queries.ts` and `/api/connectivity*`, Feature #3 (PowerMap) queries `public.powermap_locations`, `public.powermap_reports`, and `public.country_plug_guides` through `src/features/powermap/` and `/api/powermap*`, Feature #4 (VerifiedCareFinder) queries the `care_*` tables behind `VerifiedCareDataSource` (`src/features/verified-care/lib/care-repository.ts`) and `/api/verified-care*` (using PostGIS `ST_DWithin`/`ST_Distance` when available with Haversine fallback), and Feature #5 (MenuLens) queries the `menulens_*` tables behind `MenuLensDataSource` (`src/features/menulens/lib/menulens-repository.ts`) and `/api/menulens*` with pure deterministic rule evaluation (`src/features/menulens/lib/menulens-rules.ts`).
-- **Simulated Demo Labelling:** Seeded Pune locations, plans, charging points, seeded community reports, plug guides, VerifiedCareFinder records, and MenuLens dishes/menus/phrases carry explicit `is_demo = true` / `fictional = true` flags and safety/limitation banners—never represented as certified real-world directories or food-safety clearance.
+- **Server/client separation:** Server Components (`src/app/page.tsx`, `/connectivity`, `/features/powermap`, `/features/verified-care`, `/features/menulens`, `/features/localpicks`, `/login`, `/signup`) fetch auth/database data via `getCurrentUser()` and server query helpers, passing plain serializable props to Client Components.
+- **Database & Spatial Search:** Feature #1 queries `public.connectivity_locations` and `public.connectivity_plans` through `src/features/connectivity/lib/connectivity-queries.ts` and `/api/connectivity*`, Feature #3 (PowerMap) queries `public.powermap_locations`, `public.powermap_reports`, and `public.country_plug_guides` through `src/features/powermap/` and `/api/powermap*`, Feature #4 (VerifiedCareFinder) queries the `care_*` tables behind `VerifiedCareDataSource` (`src/features/verified-care/lib/care-repository.ts`) and `/api/verified-care*` (using PostGIS `ST_DWithin`/`ST_Distance` when available with Haversine fallback), Feature #5 (MenuLens) queries the `menulens_*` tables behind `MenuLensDataSource` (`src/features/menulens/lib/menulens-repository.ts`) and `/api/menulens*` with pure deterministic rule evaluation (`src/features/menulens/lib/menulens-rules.ts`), and Feature #6 (LocalPicks) queries the `localpicks_*` tables through `src/features/localpicks/lib/localpicks-repository.ts` and `/api/localpicks*` with deterministic 6-factor scoring (`src/features/localpicks/lib/localpicks-scoring.ts`) and sensitive-coordinate redaction.
+- **Simulated Demo Labelling:** Seeded Pune locations, plans, charging points, seeded community reports, plug guides, VerifiedCareFinder records, MenuLens dishes/menus/phrases, and LocalPicks hosts/experiences/reviews/crowd observations carry explicit `is_demo = true` / `is_synthetic = true` / `fictional = true` flags and safety/limitation banners—never represented as certified real-world directories or food-safety clearance.
 
 For full architectural details and diagrams, see [docs/architecture.md](docs/architecture.md).
 
@@ -81,8 +81,10 @@ For full architectural details and diagrams, see [docs/architecture.md](docs/arc
 travel_planner_helper/
 ├── docs/
 │   ├── features/
-│   │   └── feature-5/
-│   │       └── implementation-plan.md  # Menu Lens analysis & phased architecture plan
+│   │   ├── feature-5/
+│   │   │   └── implementation-plan.md  # Menu Lens analysis & phased architecture plan
+│   │   └── feature-6/
+│   │       └── implementation-plan.md  # Local Picks phased implementation plan
 │   ├── architecture.md                 # System architecture, auth flow & Mermaid diagram
 │   ├── development-guide.md            # Workflow, conventions, verification & git rules
 │   └── features.md                     # Detailed specification for the 5 modules
@@ -98,9 +100,11 @@ travel_planner_helper/
 │   │   ├── 202612250003_connectivity_read_permissions.sql
 │   │   ├── 202612250004_powermap_schema_rls_and_postgis.sql
 │   │   ├── 202612250005_verified_care_schema_and_rls.sql
-│   │   └── 202612250006_menulens_schema_and_rls.sql
+│   │   ├── 202612250006_menulens_schema_and_rls.sql
+│   │   └── 202612250007_localpicks_schema_rls_and_postgis.sql
 │   ├── README.md                       # Database setup & PostGIS verification notes
 │   ├── seed.sql                        # Repeatable Feature #1 Pune demo dataset
+│   ├── seed_localpicks.sql             # Repeatable Local Picks Pune demo dataset
 │   ├── seed_menulens.sql               # Repeatable MenuLens fictional demo dataset
 │   ├── seed_powermap.sql               # Repeatable PowerMap Pune demo dataset
 │   └── seed_verified_care.sql          # Repeatable VerifiedCareFinder demo dataset
@@ -114,6 +118,7 @@ travel_planner_helper/
 │   │   │   ├── auth/logout/route.ts    # Server cookie sign-out endpoint
 │   │   │   ├── connectivity/           # GET /api/connectivity, /[id], /plans
 │   │   │   ├── health/route.ts         # Safe health check endpoint
+│   │   │   ├── localpicks/             # /api/localpicks, /[id], /crowd, /reviews, /preferences, /saved, /submissions
 │   │   │   ├── menulens/               # GET /api/menulens, POST /extract & /translate
 │   │   │   ├── powermap/               # GET /api/powermap, /[id], /plug-guides & POST /[id]/reports
 │   │   │   └── verified-care/          # GET /api/verified-care, /[id]
@@ -121,6 +126,7 @@ travel_planner_helper/
 │   │   │   ├── [id]/page.tsx           # Location details & demo plans view
 │   │   │   └── page.tsx                # Stay Connected — Smart Connectivity Finder
 │   │   ├── features/
+│   │   │   ├── localpicks/             # LocalPicks interactive experience explorer
 │   │   │   ├── menulens/               # MenuLens interactive explorer
 │   │   │   ├── powermap/               # PowerMap explorer & location detail routes
 │   │   │   └── verified-care/          # VerifiedCareFinder explorer & doctor detail routes
@@ -137,7 +143,7 @@ travel_planner_helper/
 │   │   └── ui/                         # Badge, Button, Card, ErrorBoundary, Icons, Input, StateViews
 │   ├── features/
 │   │   ├── connectivity/               # Feature #1 components, queries, validation, offline tips
-│   │   ├── localpicks/                 # Feature #6 boundary (planned)
+│   │   ├── localpicks/                 # Feature #6 scoring, URL controller, repository & UI
 │   │   ├── menulens/                   # Feature #5 rules, Tesseract OCR, vision/translate adapters, IndexedDB & UI
 │   │   ├── powermap/                   # Feature #3 components, queries, validation, plug guides, Leaflet map
 │   │   ├── verified-care/              # Feature #4 pricing, verification, ranking, repository & UI
@@ -198,7 +204,7 @@ travel_planner_helper/
    npm run dev
    ```
 
-7. Open `http://localhost:3000`, `http://localhost:3000/connectivity`, `http://localhost:3000/features/powermap`, `http://localhost:3000/features/verified-care`, and `http://localhost:3000/features/menulens`.
+7. Open `http://localhost:3000`, `http://localhost:3000/connectivity`, `http://localhost:3000/features/powermap`, `http://localhost:3000/features/verified-care`, `http://localhost:3000/features/menulens`, and `http://localhost:3000/features/localpicks`.
 
 ---
 
@@ -303,6 +309,26 @@ After completing Migrations 001–005, run Migration 006 and the MenuLens seed f
 - **API Routes:** `GET /api/menulens`, `POST /api/menulens/extract` (consent required; transient in-memory Vision processing only), and `POST /api/menulens/translate` (curated dish/glossary fallback when no API key is configured).
 - **Safety & Limitations:** AI never decides dietary suitability or allergen status. Results report `Warning`, `Confirm`, `Likely`, or `Unknown` (`never` `"allergen-safe"`/`"allergen-free"`), treat unknown sulphites as `Unknown` (never `< 10 mg/kg`), show Halal certification only when stated on the menu, keep uploaded photos and allergy profiles in memory only, and preserve `Pending native review` status on all 20 staff phrases until native speakers review Hindi/Marathi wording.
 
+## Supabase Database Setup (Feature #6 — Local Picks)
+
+After completing Migrations 001–006, run Migration 007 and the Local Picks seed file in Supabase Dashboard → **SQL Editor**:
+
+1. **`supabase/migrations/202612250007_localpicks_schema_rls_and_postgis.sql`**
+   - Creates 11 `public.localpicks_*` tables: `localpicks_hosts`, `localpicks_host_verifications`, `localpicks_categories`, `localpicks_tags`, `localpicks_experiences`, `localpicks_experience_tags`, `localpicks_reviews`, `localpicks_crowd_observations`, `localpicks_user_preferences`, `localpicks_saved_experiences`, and `localpicks_host_submissions`.
+   - Enforces least-privilege RLS: `anon` and `authenticated` can read only approved published listings (`status = 'approved' and is_published = true`); `localpicks_user_preferences`, `localpicks_saved_experiences`, and `localpicks_host_submissions` deny `anon` access; crowd observation inserts enforce a valid window (`observed_at` within 1 day past to 5 minutes future, `expires_at <= observed_at + 30 days`, `is_published = true`); host submissions/approvals require `app_metadata.role = 'admin'`.
+   - Adds a trigger-maintained `location_geog` (`geography(Point, 4326)`) column + GiST index and the `SECURITY INVOKER` `public.get_nearby_localpicks_experiences` RPC (with clamped Haversine fallback), never exposing pinpoint coordinates for `sensitive = true` entries.
+2. **`supabase/seed_localpicks.sql`**
+   - Repeatable Pune-region synthetic demo dataset: 10 fictional hosts, 10 host verifications (Host 4 expired relative to `2026-12-25T12:00:00Z`), 10 categories, 20 tags, 40 synthetic experiences (39 approved, 1 pending Experience #40 hidden from public discovery, 1 sensitive Baner Experience #5 with `NULL` public coordinates), 200 experience-tag mappings, 100 synthetic reviews, 80 crowd observations (Experience #3 omitted for unknown crowd), 40 demo bookmarks, and 1 pending host submission.
+
+### Feature #6 — Local Picks Routes, Ranking & Verification Notes
+
+- **UI Route:** `/features/localpicks` (responsive desktop map + scrollable ranked cards, mobile `List`/`Map` toggle, URL-first filters with imperative debounce & reset controller, detail modal, crowd/review logs, saved experiences, preference persistence, host submission form, and admin approval queue).
+- **API Routes:** `GET /api/localpicks`, `GET /api/localpicks/[id]`, `POST /api/localpicks/[id]/crowd`, `POST/DELETE /api/localpicks/[id]/reviews`, `GET/PUT /api/localpicks/preferences`, `GET/POST/DELETE /api/localpicks/saved`, `GET/POST /api/localpicks/submissions`, and `PATCH /api/localpicks/submissions/[id]`.
+- **Ranking & Privacy Model:** Filters hard requirements first (`approved`, `is_published`, budget, duration, verification, area, category, query, radius), then ranks deterministically (`25%` authenticity, `25%` interest match, `15%` crowd preference renormalizing to `0.85` when crowd is unknown/expired, `15%` host credibility, `10%` budget match, `10%` distance). Sensitive entries always redact exact public coordinates and exact `distanceKm` (`null`), displaying an approximate generalized area zone only.
+- **Verified Behavior vs. Remaining Unverified Checks:**
+  - _Verified:_ Migration 007 + `seed_localpicks.sql` schema/idempotency/RLS-enabled checks, `GET /api/localpicks` live PostGIS retrieval of all 39 approved experiences, manual acceptance testing of filter reset, experience details, map interactions, saved experiences, and preference persistence, plus automated unit/regression suites (`localpicks-phase1-sql.test.ts`, `localpicks-scoring.test.ts`, `localpicks-phase3.test.ts`, `localpicks-phase5-reset.test.ts`).
+  - _Unverified / Pending:_ Live Supabase SQL Editor role simulations for authenticated non-admin vs. admin JWT RLS enforcement and crowd-spoofing rejection, automated Chrome DevTools responsive UAT at `375px`/`1440px` (unavailable in local DevTools environment), and live end-to-end crowd/review/host-submission write transactions.
+
 ---
 
 ## Available npm Commands
@@ -327,4 +353,4 @@ Defined in `package.json`:
 - **Phase 2 — Feature #3:** PowerMap (Leaflet/OpenStreetMap charging spots, port/access/status filters, nearby PostGIS sorting, authenticated community reporting, country plug compatibility guide, Pune demo seed). _(Complete)_
 - **Phase 3 — Feature #4:** VerifiedCareFinder (100 fictional doctors, 30 fictional clinics, 12 specialties, itemized INR cost transparency, credential evidence state evaluation, 35/25/20/15/5 explainable ranking, side-by-side comparison, Supabase `care_*` schema/RLS/PostGIS). _(Complete)_
 - **Phase 4 — Feature #5:** MenuLens (Fictional Demo Menus A/B/C, consent-gated `tesseract.js` local OCR & optional Vision extraction, editable review, deterministic FSSAI-reference allergen/diet/Jain rules, pending trilingual staff phrases, IndexedDB offline catalog cache). _(Complete)_
-- **Phase 5 — Feature #6:** LocalPicks. _(Planned)_
+- **Phase 5 — Feature #6:** LocalPicks (Pune-region experience explorer, 6-factor scoring with unknown-crowd renormalization, generalized sensitive-location protection, Leaflet + OSM map, bookmarks, preferences, crowd/review/submission workflows, Supabase `localpicks_*` schema/RLS/PostGIS). _(Complete)_

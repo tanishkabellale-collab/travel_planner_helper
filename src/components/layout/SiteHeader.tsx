@@ -76,7 +76,8 @@ export function SiteHeader({
     pathname.startsWith("/connectivity") ||
     pathname.startsWith("/features/powermap") ||
     pathname.startsWith("/features/verified-care") ||
-    pathname.startsWith("/features/menulens");
+    pathname.startsWith("/features/menulens") ||
+    pathname.startsWith("/features/localpicks");
 
   return (
     <header className="sticky top-0 z-30 border-b border-border-subtle bg-surface-elevated/95 backdrop-blur-xs">

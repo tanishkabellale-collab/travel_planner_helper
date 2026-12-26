@@ -20,7 +20,8 @@ export function MobileBottomNav({ userEmail, isConfigured }: MobileBottomNavProp
     pathname.startsWith("/connectivity") ||
     pathname.startsWith("/features/powermap") ||
     pathname.startsWith("/features/verified-care") ||
-    pathname.startsWith("/features/menulens");
+    pathname.startsWith("/features/menulens") ||
+    pathname.startsWith("/features/localpicks");
 
   return (
     <>

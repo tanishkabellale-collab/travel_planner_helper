@@ -6,10 +6,14 @@ export const localPicksFeature: FeatureDefinition = {
   name: "LocalPicks",
   shortLabel: "LocalPicks",
   description:
-    "Curated neighborhood spots, transit tips, and authentic recommendations separated by source trust.",
+    "Explore small-group local experiences, workshops, and off-peak community spots with transparent deterministic ranking.",
   plannedRoute: "/features/localpicks",
-  status: "planned",
-  capabilities: ["Neighborhood discovery", "Category & time filters", "Trust-tagged picks"],
+  status: "active",
+  capabilities: [
+    "6-factor heuristic ranking",
+    "Sensitive area privacy shield",
+    "Crowd logs, saves & host submissions",
+  ],
 };
 
 export type { LocalPickStub } from "./types";

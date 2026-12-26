@@ -30,8 +30,8 @@ export function ModuleGrid() {
             Safar Go Modules
           </h2>
           <p className="text-sm text-text-muted">
-            Smart Connectivity Finder, PowerMap, VerifiedCareFinder, and MenuLens are live with demo
-            data; LocalPicks is queued next.
+            Smart Connectivity Finder, PowerMap, VerifiedCareFinder, MenuLens, and LocalPicks are
+            live with simulated demo data.
           </p>
         </div>
         <Badge variant="navy">{featureItems.length} Modules</Badge>

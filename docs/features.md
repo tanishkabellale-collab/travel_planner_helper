@@ -1,8 +1,6 @@
-# Feature Specifications (Planned Modules)
+# Feature Specifications
 
-All five platform features have modular boundaries registered under `src/features/` and appear in the dashboard navigation registry. **None of the five features are implemented in Phase 0.**
-
-Every future feature must classify its records using the shared `DataProvenance` contract (`verified`, `community-reported`, `simulated`, `unknown`) defined in `src/types/index.ts`.
+All five platform features have modular boundaries registered under `src/features/` and appear in the dashboard navigation registry. Each feature separates verified, community-reported, and simulated demo records using the shared `DataProvenance` contract (`verified`, `community-reported`, `simulated`, `unknown`) defined in `src/types/index.ts`.
 
 ---
 
@@ -85,16 +83,24 @@ Every future feature must classify its records using the shared `DataProvenance`
 ## 5. LocalPicks (Feature #6)
 
 - **Module path:** `src/features/localpicks/`
-- **Planned route:** `/features/localpicks`
-- **Current implementation status:** **Planned** (Phase 0 `index.ts` descriptor and `LocalPickStub` type boundary only; no UI, API, or database tables implemented)
-- **Problem addressed:** Generic tourist rankings crowd travelers into over-commercialized traps while hiding practical neighborhood spots, quiet work cafes, and local transit tips.
-- **Target users:** Independent travelers, weekend explorers, and repeat city visitors looking for neighborhood-level recommendations.
-- **Planned functionality:**
-  - Browse neighborhood recommendations filtered by category, time of day, and travel context.
-  - Separate curated/verified local tips from community-submitted or simulated entries via `DataProvenance`.
-  - Allow authenticated travelers to bookmark or organize picks in future phases.
-- **Expected data requirements:**
-  - Place title, neighborhood/coordinates, category tags, brief local context note, and `ProvenanceMetadata`.
-- **Planned integrations:**
-  - Leaflet + OpenStreetMap for neighborhood exploration.
-  - Supabase PostgreSQL + PostGIS and Supabase Auth for user-scoped bookmarks.
+- **Route:** `/features/localpicks`
+- **API routes:**
+  - `GET /api/localpicks` (query params: `q`, `area`, `category`, `tags`, `maxBudget`, `maxDuration`, `crowd`, `verifiedOnly`, `lat`, `lng`, `radius`, `asOf`)
+  - `GET /api/localpicks/[id]`
+  - `POST /api/localpicks/[id]/crowd`
+  - `POST /api/localpicks/[id]/reviews` & `DELETE /api/localpicks/[id]/reviews`
+  - `GET /api/localpicks/preferences` & `PUT /api/localpicks/preferences`
+  - `GET /api/localpicks/saved`, `POST /api/localpicks/saved`, `DELETE /api/localpicks/saved`
+  - `GET /api/localpicks/submissions`, `POST /api/localpicks/submissions`, & `PATCH /api/localpicks/submissions/[id]`
+- **Current implementation status:** **Implemented (Synthetic Demo Data)** — Interactive Pune-region experience explorer with URL-first filtering, 6-factor deterministic ranking (`25%` authenticity, `25%` interest match, `15%` crowd preference with `0.85` renormalization when crowd is unknown/expired, `15%` host credibility, `10%` budget match, `10%` distance), Leaflet + OpenStreetMap map with generalized area circles for sensitive locations, experience details modal, saved bookmarks, preference persistence, and host submission / admin review workflows.
+- **Problem addressed:** Generic tourist rankings push travelers toward crowded spots while hiding small-group neighborhood experiences, local craft workshops, and off-peak community spaces—or exposing sensitive residential/conservation coordinates.
+- **Target users:** Independent travelers, weekend explorers, and repeat city visitors looking for transparent local picks.
+- **Implemented functionality:**
+  - Responsive desktop (sticky map + scrollable ranked cards) and mobile (`List`/`Map` toggle) explorer with URL-synced search, area, category, tag chips, budget, duration, crowd preference, verified-only toggle, distance radius, geolocation origin, and fixed-demo-clock option.
+  - Imperative debounce controller and sequential request tracking so Filter Reset cleanly returns to `/features/localpicks` (39 approved seeded experiences) without timer or out-of-order response races.
+  - Strict sensitive-location privacy protection (`public_latitude`/`public_longitude` and exact `distanceKm` remain `null`; UI renders an approximate dashed neighborhood zone only).
+  - Account features (when signed in): save/unsave experiences, load/save filter preferences, log 30-day crowd levels, submit community reviews, submit new host listings, and admin approve/reject review queue.
+- **Database tables (Migration 007):** `localpicks_hosts`, `localpicks_host_verifications`, `localpicks_categories`, `localpicks_tags`, `localpicks_experiences`, `localpicks_experience_tags`, `localpicks_reviews`, `localpicks_crowd_observations`, `localpicks_user_preferences`, `localpicks_saved_experiences`, `localpicks_host_submissions` + `get_nearby_localpicks_experiences` PostGIS/Haversine RPC.
+- **Seeded demo dataset (`supabase/seed_localpicks.sql`):** 10 fictional hosts, 10 verifications (Host 4 expired relative to `2026-12-25T12:00:00Z`), 10 categories, 20 tags, 40 synthetic experiences (39 approved, 1 pending Experience #40 hidden from public discovery, 1 sensitive Baner Experience #5), 200 experience-tag mappings, 100 synthetic reviews, 80 crowd observations (Experience #3 omitted for unknown crowd), 40 demo bookmarks, and 1 pending host submission.
+- **Verification & Remaining Unverified Checks:** Manually verified for filter reset, experience details, map interactions, saved experiences, preference persistence, and `GET /api/localpicks` PostGIS retrieval (`39` approved experiences). Authenticated non-admin vs. admin JWT RLS checks in Supabase SQL Editor, crowd-observation timestamp spoofing RLS tests, automated Chrome DevTools mobile/desktop UAT at `375px`/`1440px`, and live end-to-end crowd/review/host-submission write flows have not yet been executed in automated CI/browser tooling.
+- **Implementation Plan:** [docs/features/feature-6/implementation-plan.md](features/feature-6/implementation-plan.md).
