@@ -1,0 +1,5 @@
+id,question,language,expected_doc_id,annotator
+# Target: 100 human-written questions across English, Hindi, Marathi, Hinglish covering #14, #15, #17 (and #12).
+# Example (uncomment / add real team-written questions):
+# q_001,"What is the UK visitor visa fee for Indians?",en,uk-standard-visitor-in,student_1
+# q_002,"Flight cancel ho gayi 4 ghante pehle, refund aur compensation?",hinglish,flight-cancel-lt24h,student_2

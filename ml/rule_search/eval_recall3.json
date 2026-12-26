@@ -1,0 +1,7 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "status": "PROVISIONAL_AWAITING_HUMAN_QUESTIONS",
+  "question_count": 0,
+  "required_human_questions": 100,
+  "recall_at_3": null
+}

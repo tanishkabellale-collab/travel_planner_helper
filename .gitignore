@@ -32,3 +32,8 @@ next-env.d.ts
 /data/raw/*.pdf
 /data/raw/*.html
 /data/raw/extracted/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

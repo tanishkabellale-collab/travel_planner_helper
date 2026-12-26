@@ -1,0 +1,15 @@
+{
+  "model": "tfidf_logreg_baseline",
+  "status": "PROVISIONAL_INSUFFICIENT_DATA",
+  "message": "Not enough labelled rows to train/evaluate. Populate ml/data/to_label.csv with >= 300/class train and >= 40/class human test.",
+  "readiness": {
+    "total_rows": 0,
+    "train_val_rows": 0,
+    "test_rows": 0,
+    "human_test_rows": 0,
+    "train_counts_by_class": {},
+    "human_test_counts_by_class": {},
+    "meets_train_gate": false,
+    "meets_human_test_gate": false
+  }
+}

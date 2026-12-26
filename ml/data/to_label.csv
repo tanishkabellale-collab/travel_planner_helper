@@ -1,0 +1,10 @@
+id,text,language,label,source,is_synthetic,split,annotator,notes
+# Allowed labels: women_safety, payments, visa, flight_baggage, insurance, emergency, other
+# Allowed languages: en, hi, mr, hinglish
+# Allowed splits: train, val, test  (test MUST be human-written, >=40 rows per class, is_synthetic=false)
+# Target: >=300 examples per class in train+val, >=40 human-written examples per class in test
+# Example format (DELETE comment lines before training, or scripts skip lines starting with #):
+# ex_0001,"My flight was cancelled 4 hours before departure, what is DGCA compensation?",en,flight_baggage,human_team,false,train,student_1,""
+# ex_0002,"मेरा पासपोर्ट खो गया तो क्या करूँ?",hi,visa,human_team,false,train,student_2,""
+# ex_0003,"पुण्यात महिलांसाठी हेल्पलाइन नंबर काय आहे?",mr,women_safety,human_team,false,train,student_3,""
+# ex_0004,"Abroad card swipe pe DCC lagta hai kya?",hinglish,payments,human_team,false,train,student_4,""

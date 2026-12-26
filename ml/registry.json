@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-26",
+  "note": "Only models with enabled=true are loaded by ml/service. Models stay disabled until real licensed data, provenance checks, and human test sets confirm they beat baselines.",
+  "models": {
+    "flight_delay_risk": {
+      "number": 1,
+      "feature": "#15",
+      "wave": 2,
+      "type": "ml",
+      "enabled": false,
+      "status": "awaiting_data",
+      "version": "0.1.0",
+      "dir": "ml/flight_delay_risk",
+      "reason": "Kaggle Indian flight delay dataset requires user download/token; provenance not yet verified. Vonter/india-aviation-traffic covers traffic volume only, not delays."
+    },
+    "query_classifier": {
+      "number": 2,
+      "feature": "#2,#12,#14,#15,#17",
+      "wave": 1,
+      "type": "dl",
+      "enabled": false,
+      "status": "awaiting_human_data",
+      "version": "0.1.0",
+      "dir": "ml/query_classifier",
+      "reason": "Requires >=300 examples/class training data and >=40/class human-written test set before enabling. Deterministic emergency keyword override is ALWAYS active."
+    },
+    "airline_trend_forecast": {
+      "number": 3,
+      "feature": "#15",
+      "wave": 2,
+      "type": "ml",
+      "enabled": false,
+      "status": "awaiting_data",
+      "version": "0.1.0",
+      "dir": "ml/airline_trend_forecast",
+      "reason": "Requires multi-year monthly DGCA airline delay/cancellation CSVs (minimum >24 months to evaluate on latest 12 months)."
+    },
+    "policy_clause_classifier": {
+      "number": 4,
+      "feature": "#17",
+      "wave": 2,
+      "type": "dl",
+      "enabled": false,
+      "status": "awaiting_human_data",
+      "version": "0.1.0",
+      "dir": "ml/policy_clause_classifier",
+      "reason": "Only 3 official full policy wording PDFs fetched so far (need >=8 products across unseen test insurers and human-labelled clauses)."
+    },
+    "report_triage": {
+      "number": 5,
+      "feature": "#2",
+      "wave": 3,
+      "type": "ml",
+      "enabled": false,
+      "status": "awaiting_human_data",
+      "version": "0.1.0",
+      "dir": "ml/report_triage",
+      "reason": "No labelled human safety report dataset yet. Human-moderator triage only; never publishes, rejects, or rates areas."
+    },
+    "spam_abuse_filter": {
+      "number": 6,
+      "feature": "#2,shared",
+      "wave": 3,
+      "type": "ml",
+      "enabled": false,
+      "status": "awaiting_data",
+      "version": "0.1.0",
+      "dir": "ml/spam_abuse_filter",
+      "reason": "Requires licensed public multilingual abuse dataset and separate Hindi/Hinglish error audit before enabling. Flag-only."
+    },
+    "currency_note_recognition": {
+      "number": 7,
+      "feature": "#12",
+      "wave": 3,
+      "type": "dl",
+      "enabled": false,
+      "status": "awaiting_data",
+      "version": "0.1.0",
+      "dir": "ml/currency_note_recognition",
+      "reason": "Requires licensed INR note image dataset + team photos split by physical note. Cannot detect counterfeit notes."
+    },
+    "rule_search": {
+      "number": 8,
+      "feature": "#14,#15,#17",
+      "wave": 1,
+      "type": "pretrained_retrieval",
+      "enabled": true,
+      "status": "corpus_ready_eval_pending",
+      "version": "0.1.0",
+      "dir": "ml/rule_search",
+      "reason": "Pretrained intfloat/multilingual-e5-small (MIT) over fetched official Stage 1 corpus (data/clean). Enabled for local rule search; formal 100-question human Recall@3 benchmark pending."
+    },
+    "document_ocr": {
+      "number": 9,
+      "feature": "#14,#15",
+      "wave": 3,
+      "type": "pretrained_on_device",
+      "enabled": false,
+      "status": "client_setup_documented",
+      "version": "0.1.0",
+      "dir": "ml/document_ocr",
+      "reason": "Runs strictly on-device (never uploaded to server); images are never stored and user must confirm every extracted field."
+    }
+  }
+}
