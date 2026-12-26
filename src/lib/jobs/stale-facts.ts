@@ -21,7 +21,43 @@ export const STALE_THRESHOLDS_DAYS: Record<string, number> = {
   accessible_toilet: 180,
   door_width_cm: 180,
   parking: 180,
+  // Stage 2 official travel rules & rates
+  fx_rate: 1,
+  reference_rate: 1,
+  visa_rule: 30,
+  flight_rule: 30,
+  bank_fee: 30,
+  lrs_rule: 30,
+  insurance_wording: 30,
+  crime_stats: 365,
 };
+
+/**
+ * Check whether an official rule/dataset record is older than its refresh window.
+ * Never invents a check date — missing/invalid checked_at is treated as stale.
+ */
+export function isRecordStale(
+  checkedAt: string | null | undefined,
+  thresholdDays: number,
+  nowMs = Date.now()
+): { stale: boolean; ageDays: number | null } {
+  if (!checkedAt) return { stale: true, ageDays: null };
+  const checkedMs = new Date(checkedAt).getTime();
+  if (Number.isNaN(checkedMs)) return { stale: true, ageDays: null };
+  const ageDays = Math.max(0, Math.floor((nowMs - checkedMs) / (1000 * 60 * 60 * 24)));
+  return { stale: ageDays > thresholdDays, ageDays };
+}
+
+export function formatCheckedDate(iso: string | null | undefined): string {
+  if (!iso) return "Unknown";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
 
 export interface StaleFactResult {
   factId: string;
