@@ -11,6 +11,9 @@ from app.schemas.phrasebook import (
     FavoriteOut,
     FavoritesResponse,
     LanguagesResponse,
+    OfflinePackRecordCreate,
+    OfflinePackRecordOut,
+    OfflinePackRecordsResponse,
     PaginatedPhrasesResponse,
     PhraseCategory,
     PhraseOut,
@@ -205,3 +208,39 @@ def record_recent(
         payload.language_code,
         context=payload.context,
     )
+
+
+@router.get("/users/offline-packs", response_model=OfflinePackRecordsResponse)
+def list_offline_packs(
+    current_user: AuthenticatedUser = Depends(get_current_user),
+    service: PhrasebookService = Depends(get_phrasebook_service),
+):
+    return service.list_offline_packs(current_user.id)
+
+
+@router.post(
+    "/users/offline-packs",
+    response_model=OfflinePackRecordOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def upsert_offline_pack(
+    payload: OfflinePackRecordCreate,
+    current_user: AuthenticatedUser = Depends(get_current_user),
+    service: PhrasebookService = Depends(get_phrasebook_service),
+):
+    return service.upsert_offline_pack(
+        current_user.id,
+        payload.language_code,
+        payload.pack_version,
+        payload.phrase_count,
+        payload.checksum,
+    )
+
+
+@router.delete("/users/offline-packs/{language_code}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_offline_pack(
+    language_code: str,
+    current_user: AuthenticatedUser = Depends(get_current_user),
+    service: PhrasebookService = Depends(get_phrasebook_service),
+):
+    service.remove_offline_pack(current_user.id, language_code)

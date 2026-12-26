@@ -14,6 +14,7 @@ import { OfflinePacksPage } from './pages/OfflinePacksPage';
 import { EmergencyPhraseModePage } from './pages/EmergencyPhraseModePage';
 import { useSpeech } from './hooks/useSpeech';
 import { ApiNotConfiguredError, apiRequest } from '../../services/apiClient';
+import { AuthNotConfiguredError, clearSession, getStoredSession, signInWithPassword, signOut } from '../../services/supabaseAuth';
 import * as phrasebookApi from './api';
 
 const SAMPLE_LANGUAGES = [
@@ -304,6 +305,20 @@ describe('Feature 9 – Smart Travel Phrasebook Frontend', () => {
     expect(
       screen.getByText(/Collection name must be at least 2 characters/i)
     ).toBeInTheDocument();
+  });
+
+  it('throws AuthNotConfiguredError when Supabase Auth env vars are unset and supports clean logout', async () => {
+    await expect(
+      signInWithPassword({ email: 'traveler@example.com', password: 'password123' })
+    ).rejects.toBeInstanceOf(AuthNotConfiguredError);
+
+    localStorage.setItem('thp_access_token', 'fake-token-for-unit-test');
+    localStorage.setItem('thp_auth_user', JSON.stringify({ id: 'u1', email: 'traveler@example.com' }));
+    expect(getStoredSession()?.accessToken).toBe('fake-token-for-unit-test');
+
+    await signOut();
+    expect(getStoredSession()).toBeNull();
+    clearSession();
   });
 
   it('renders all 9 Phrasebook routes through React Router without errors', async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Download, Trash2 } from 'lucide-react';
+import { CheckCircle2, Download, RefreshCw, Trash2 } from 'lucide-react';
 import { PageHeader } from '../../../components/ui/PageHeader';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
@@ -7,15 +7,18 @@ import { Alert } from '../../../components/ui/Alert';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { PhrasebookShell } from '../components/PhrasebookShell';
-import { downloadLanguagePack } from '../api';
+import { downloadLanguagePack, upsertOfflinePackRecord, removeOfflinePackRecord } from '../api';
 import {
   deleteOfflinePack,
+  enqueueSyncMutation,
   listOfflinePacks,
   saveOfflinePack,
 } from '../offline/indexedDb';
+import { useAuth } from '../../../contexts/AuthContext';
 import { usePhrasebookState } from '../hooks/usePhrasebookState';
 
 export function OfflinePacksPage() {
+  const { accessToken } = useAuth();
   const state = usePhrasebookState();
   const [packs, setPacks] = useState([]);
   const [busyCode, setBusyCode] = useState('');
@@ -36,6 +39,16 @@ export function OfflinePacksPage() {
     try {
       const pack = await downloadLanguagePack(code);
       await saveOfflinePack(pack);
+      if (accessToken) {
+        const metaPayload = {
+          language_code: pack.language.code,
+          pack_version: pack.pack_version,
+          phrase_count: pack.phrase_count,
+        };
+        await upsertOfflinePackRecord(accessToken, metaPayload).catch(() =>
+          enqueueSyncMutation('pack:upsert', metaPayload)
+        );
+      }
       await refreshPacks();
       setNotice({
         variant: 'success',
@@ -53,8 +66,24 @@ export function OfflinePacksPage() {
 
   async function handleDelete(code) {
     await deleteOfflinePack(code);
+    if (accessToken) {
+      await removeOfflinePackRecord(accessToken, code).catch(() =>
+        enqueueSyncMutation('pack:remove', { languageCode: code })
+      );
+    }
     await refreshPacks();
     setNotice({ variant: 'info', message: `Removed offline pack for ${code}.` });
+  }
+
+  async function handleSyncNow() {
+    const summary = await state.syncNow();
+    await refreshPacks();
+    if (summary) {
+      setNotice({
+        variant: 'success',
+        message: `Sync complete: ${summary.updatedCount} pack(s) updated, ${summary.flushed} queued action(s) synced.`,
+      });
+    }
   }
 
   const downloadedMap = new Map(packs.map((p) => [p.languageCode, p]));
@@ -68,7 +97,19 @@ export function OfflinePacksPage() {
       <PageHeader
         badge={<Badge variant="brand">IndexedDB + Service Worker</Badge>}
         title="Offline Language Packs"
-        description="Download language packs to your browser's IndexedDB so you can search and display phrases without internet access."
+        description="Download language packs to your browser's IndexedDB so you can search and display phrases without internet access. Packs & queued changes sync automatically when connectivity returns."
+        actions={
+          <Button
+            size="sm"
+            variant="secondary"
+            isLoading={state.isSyncing}
+            onClick={handleSyncNow}
+          >
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            Sync now
+            {state.pendingSyncCount > 0 ? ` (${state.pendingSyncCount})` : ''}
+          </Button>
+        }
       />
 
       {notice && <Alert variant={notice.variant}>{notice.message}</Alert>}

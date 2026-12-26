@@ -156,6 +156,34 @@ class PhrasebookService:
     ) -> dict:
         return self.repo.record_recent(user_id, phrase_id, language_code, context=context)
 
+    def list_offline_packs(self, user_id: str) -> dict:
+        packs = self.repo.list_offline_packs(user_id)
+        return {"packs": packs, "total": len(packs)}
+
+    def upsert_offline_pack(
+        self,
+        user_id: str,
+        language_code: str,
+        pack_version: str,
+        phrase_count: int,
+        checksum: str = "",
+    ) -> dict:
+        return self.repo.upsert_offline_pack(
+            user_id,
+            language_code.strip().lower(),
+            pack_version,
+            phrase_count,
+            checksum,
+        )
+
+    def remove_offline_pack(self, user_id: str, language_code: str) -> None:
+        deleted = self.repo.remove_offline_pack(user_id, language_code.strip().lower())
+        if not deleted:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Offline pack record not found for this user.",
+            )
+
 
 def get_phrasebook_service(settings: Settings = Depends(get_settings)) -> PhrasebookService:
     if not settings.is_supabase_configured:

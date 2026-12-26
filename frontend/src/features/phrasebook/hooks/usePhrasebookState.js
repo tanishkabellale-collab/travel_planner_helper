@@ -8,19 +8,24 @@ import {
 } from '../api';
 import {
   addPhraseToLocalCollection,
+  enqueueSyncMutation,
   getOfflinePack,
   listLocalCollections,
   listLocalFavorites,
   listOfflinePacks,
+  listPendingSyncMutations,
   recordLocalRecent,
   removeLocalFavorite,
   saveLocalFavorite,
 } from '../offline/indexedDb';
+import { runFullSync } from '../offline/syncManager';
+import { useAuth } from '../../../contexts/AuthContext';
 import { useSpeech } from './useSpeech';
 
 const LANG_STORAGE_KEY = 'thp_phrasebook_lang';
 
 export function usePhrasebookState() {
+  const { accessToken } = useAuth();
   const [selectedLanguage, setSelectedLanguageState] = useState(() => {
     try {
       return localStorage.getItem(LANG_STORAGE_KEY) || 'ja';
@@ -33,15 +38,26 @@ export function usePhrasebookState() {
   const [collections, setCollections] = useState([]);
   const [showLocalPhrase, setShowLocalPhrase] = useState(null);
   const [apiNotice, setApiNotice] = useState('');
+  const [pendingSyncCount, setPendingSyncCount] = useState(0);
+  const [isSyncing, setIsSyncing] = useState(false);
 
   const { speakingId, speechNotice, setSpeechNotice, speak: rawSpeak, stop } = useSpeech();
 
-  const setSelectedLanguage = useCallback((code) => {
-    setSelectedLanguageState(code);
+  const refreshPendingCount = useCallback(async () => {
     try {
-      localStorage.setItem(LANG_STORAGE_KEY, code);
+      const items = await listPendingSyncMutations();
+      setPendingSyncCount(items.length);
     } catch {
-      // Ignore storage write errors.
+      setPendingSyncCount(0);
+    }
+  }, []);
+
+  const refreshFavorites = useCallback(async () => {
+    try {
+      const rows = await listLocalFavorites();
+      setFavoriteKeys(new Set(rows.map((r) => `${r.phrase_id}:${r.language_code}`)));
+    } catch {
+      // Ignore IndexedDB failures.
     }
   }, []);
 
@@ -51,6 +67,28 @@ export function usePhrasebookState() {
       setCollections(rows);
     } catch {
       setCollections([]);
+    }
+  }, []);
+
+  const syncNow = useCallback(async () => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return null;
+    setIsSyncing(true);
+    try {
+      const summary = await runFullSync(accessToken);
+      await refreshFavorites();
+      await refreshPendingCount();
+      return summary;
+    } finally {
+      setIsSyncing(false);
+    }
+  }, [accessToken, refreshFavorites, refreshPendingCount]);
+
+  const setSelectedLanguage = useCallback((code) => {
+    setSelectedLanguageState(code);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, code);
+    } catch {
+      // Ignore storage write errors.
     }
   }, []);
 
@@ -81,13 +119,22 @@ export function usePhrasebookState() {
   }, []);
 
   useEffect(() => {
-    listLocalFavorites()
-      .then((rows) => {
-        setFavoriteKeys(new Set(rows.map((r) => `${r.phrase_id}:${r.language_code}`)));
-      })
-      .catch(() => {});
+    refreshFavorites();
     refreshCollections();
-  }, [refreshCollections]);
+    refreshPendingCount();
+  }, [refreshFavorites, refreshCollections, refreshPendingCount]);
+
+  // Synchronize pending offline changes & refresh packs when connectivity returns or user signs in.
+  useEffect(() => {
+    function handleReconnect() {
+      syncNow();
+    }
+    window.addEventListener('online', handleReconnect);
+    if (accessToken && (typeof navigator === 'undefined' || navigator.onLine)) {
+      syncNow();
+    }
+    return () => window.removeEventListener('online', handleReconnect);
+  }, [accessToken, syncNow]);
 
   const speak = useCallback(
     (phrase, translation) => {
@@ -112,23 +159,30 @@ export function usePhrasebookState() {
       } catch {
         // Ignore IndexedDB errors.
       }
-      const token = localStorage.getItem('thp_access_token');
-      if (token) {
-        recordRecentPhrase(token, {
-          phrase_id: phrase.id,
-          language_code: selectedLanguage,
-          context,
-        }).catch(() => {});
+      if (accessToken) {
+        try {
+          await recordRecentPhrase(accessToken, {
+            phrase_id: phrase.id,
+            language_code: selectedLanguage,
+            context,
+          });
+        } catch {
+          await enqueueSyncMutation('recent:record', {
+            phraseId: phrase.id,
+            languageCode: selectedLanguage,
+            context,
+          }).catch(() => {});
+          refreshPendingCount();
+        }
       }
     },
-    [selectedLanguage]
+    [accessToken, refreshPendingCount, selectedLanguage]
   );
 
   const toggleFavorite = useCallback(
     async (phrase) => {
       const key = `${phrase.id}:${selectedLanguage}`;
       const isFav = favoriteKeys.has(key);
-      const token = localStorage.getItem('thp_access_token');
 
       setFavoriteKeys((prev) => {
         const next = new Set(prev);
@@ -140,16 +194,30 @@ export function usePhrasebookState() {
       try {
         if (isFav) {
           await removeLocalFavorite(phrase.id, selectedLanguage);
-          if (token) await removeFavorite(token, phrase.id, selectedLanguage).catch(() => {});
         } else {
           await saveLocalFavorite(phrase, selectedLanguage);
-          if (token) await addFavorite(token, phrase.id, selectedLanguage).catch(() => {});
         }
       } catch {
-        // Keep local state consistent.
+        // Keep UI responsive.
+      }
+
+      if (accessToken) {
+        try {
+          if (isFav) {
+            await removeFavorite(accessToken, phrase.id, selectedLanguage);
+          } else {
+            await addFavorite(accessToken, phrase.id, selectedLanguage);
+          }
+        } catch {
+          await enqueueSyncMutation(isFav ? 'favorite:remove' : 'favorite:add', {
+            phraseId: phrase.id,
+            languageCode: selectedLanguage,
+          }).catch(() => {});
+          refreshPendingCount();
+        }
       }
     },
-    [favoriteKeys, selectedLanguage]
+    [accessToken, favoriteKeys, refreshPendingCount, selectedLanguage]
   );
 
   const addToCollection = useCallback(
@@ -158,13 +226,14 @@ export function usePhrasebookState() {
       if (updated) {
         await refreshCollections();
       }
-      const token = localStorage.getItem('thp_access_token');
-      if (token) {
-        addPhraseToCollection(token, collectionId, phrase.id, selectedLanguage).catch(() => {});
+      if (accessToken) {
+        addPhraseToCollection(accessToken, collectionId, phrase.id, selectedLanguage).catch(
+          () => {}
+        );
       }
       return updated;
     },
-    [refreshCollections, selectedLanguage]
+    [accessToken, refreshCollections, selectedLanguage]
   );
 
   const getOfflinePhrasesFallback = useCallback(async () => {
@@ -194,6 +263,9 @@ export function usePhrasebookState() {
     speak,
     stop,
     apiNotice,
+    pendingSyncCount,
+    isSyncing,
+    syncNow,
     getOfflinePhrasesFallback,
   };
 }

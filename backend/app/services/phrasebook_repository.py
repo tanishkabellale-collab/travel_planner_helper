@@ -37,6 +37,9 @@ class PhrasebookRepository(Protocol):
     def delete_collection(self, user_id: str, collection_id: str) -> bool: ...
     def list_recent(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]: ...
     def record_recent(self, user_id: str, phrase_id: str, language_code: str, context: str | None = None) -> dict[str, Any]: ...
+    def list_offline_packs(self, user_id: str) -> list[dict[str, Any]]: ...
+    def upsert_offline_pack(self, user_id: str, language_code: str, pack_version: str, phrase_count: int, checksum: str = "") -> dict[str, Any]: ...
+    def remove_offline_pack(self, user_id: str, language_code: str) -> bool: ...
 
 
 class SupabasePhrasebookRepository:
@@ -201,8 +204,42 @@ class SupabasePhrasebookRepository:
             "phrases": phrases,
         }
 
+    def _hydrate_user_rows(self, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if not rows:
+            return []
+        phrase_ids = list({r["phrase_id"] for r in rows if r.get("phrase_id")})
+        if not phrase_ids:
+            return rows
+        phrases_rows = (
+            self.client.table("phrases")
+            .select("*")
+            .in_("id", phrase_ids)
+            .execute()
+            .data
+            or []
+        )
+        enriched_phrases = self._attach_translations(phrases_rows)
+        by_id = {p["id"]: p for p in enriched_phrases}
+        hydrated = []
+        for row in rows:
+            item = dict(row)
+            phrase = by_id.get(row.get("phrase_id"))
+            if phrase:
+                lang = row.get("language_code")
+                matching_trs = [
+                    tr for tr in phrase.get("translations", []) if tr.get("language_code") == lang
+                ]
+                phrase_copy = dict(phrase)
+                phrase_copy["translations"] = matching_trs or phrase.get("translations", [])
+                phrase_copy["translation"] = matching_trs[0] if matching_trs else phrase.get("translation")
+                item["phrase"] = phrase_copy
+            else:
+                item["phrase"] = None
+            hydrated.append(item)
+        return hydrated
+
     def list_favorites(self, user_id: str) -> list[dict[str, Any]]:
-        return (
+        rows = (
             self.client.table("user_favorites")
             .select("*")
             .eq("user_id", user_id)
@@ -211,6 +248,7 @@ class SupabasePhrasebookRepository:
             .data
             or []
         )
+        return self._hydrate_user_rows(rows)
 
     def add_favorite(self, user_id: str, phrase_id: str, language_code: str) -> dict[str, Any]:
         res = (
@@ -226,6 +264,52 @@ class SupabasePhrasebookRepository:
             .execute()
         )
         return (res.data or [{}])[0]
+
+    def list_offline_packs(self, user_id: str) -> list[dict[str, Any]]:
+        return (
+            self.client.table("offline_phrase_packs")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("downloaded_at", desc=True)
+            .execute()
+            .data
+            or []
+        )
+
+    def upsert_offline_pack(
+        self,
+        user_id: str,
+        language_code: str,
+        pack_version: str,
+        phrase_count: int,
+        checksum: str = "",
+    ) -> dict[str, Any]:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .upsert(
+                {
+                    "user_id": user_id,
+                    "language_code": language_code,
+                    "pack_version": pack_version,
+                    "phrase_count": phrase_count,
+                    "checksum": checksum,
+                    "downloaded_at": datetime.now(timezone.utc).isoformat(),
+                },
+                on_conflict="user_id,language_code",
+            )
+            .execute()
+        )
+        return (res.data or [{}])[0]
+
+    def remove_offline_pack(self, user_id: str, language_code: str) -> bool:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .delete()
+            .eq("user_id", user_id)
+            .eq("language_code", language_code)
+            .execute()
+        )
+        return len(res.data or []) > 0
 
     def remove_favorite(self, user_id: str, phrase_id: str, language_code: str | None = None) -> bool:
         q = (
@@ -319,6 +403,52 @@ class SupabasePhrasebookRepository:
         )
         return (res.data or [{}])[0]
 
+    def list_offline_packs(self, user_id: str) -> list[dict[str, Any]]:
+        return (
+            self.client.table("offline_phrase_packs")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("downloaded_at", desc=True)
+            .execute()
+            .data
+            or []
+        )
+
+    def upsert_offline_pack(
+        self,
+        user_id: str,
+        language_code: str,
+        pack_version: str,
+        phrase_count: int,
+        checksum: str = "",
+    ) -> dict[str, Any]:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .upsert(
+                {
+                    "user_id": user_id,
+                    "language_code": language_code,
+                    "pack_version": pack_version,
+                    "phrase_count": phrase_count,
+                    "checksum": checksum,
+                    "downloaded_at": datetime.now(timezone.utc).isoformat(),
+                },
+                on_conflict="user_id,language_code",
+            )
+            .execute()
+        )
+        return (res.data or [{}])[0]
+
+    def remove_offline_pack(self, user_id: str, language_code: str) -> bool:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .delete()
+            .eq("user_id", user_id)
+            .eq("language_code", language_code)
+            .execute()
+        )
+        return len(res.data or []) > 0
+
     def remove_phrase_from_collection(
         self, user_id: str, collection_id: str, phrase_id: str, language_code: str | None = None
     ) -> bool:
@@ -357,7 +487,7 @@ class SupabasePhrasebookRepository:
         return len(res.data or []) > 0
 
     def list_recent(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]:
-        return (
+        rows = (
             self.client.table("user_recent_phrases")
             .select("*")
             .eq("user_id", user_id)
@@ -367,6 +497,7 @@ class SupabasePhrasebookRepository:
             .data
             or []
         )
+        return self._hydrate_user_rows(rows)
 
     def record_recent(
         self, user_id: str, phrase_id: str, language_code: str, context: str | None = None
@@ -399,6 +530,52 @@ class SupabasePhrasebookRepository:
             )
             return (res.data or [{}])[0]
 
+    def list_offline_packs(self, user_id: str) -> list[dict[str, Any]]:
+        return (
+            self.client.table("offline_phrase_packs")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("downloaded_at", desc=True)
+            .execute()
+            .data
+            or []
+        )
+
+    def upsert_offline_pack(
+        self,
+        user_id: str,
+        language_code: str,
+        pack_version: str,
+        phrase_count: int,
+        checksum: str = "",
+    ) -> dict[str, Any]:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .upsert(
+                {
+                    "user_id": user_id,
+                    "language_code": language_code,
+                    "pack_version": pack_version,
+                    "phrase_count": phrase_count,
+                    "checksum": checksum,
+                    "downloaded_at": datetime.now(timezone.utc).isoformat(),
+                },
+                on_conflict="user_id,language_code",
+            )
+            .execute()
+        )
+        return (res.data or [{}])[0]
+
+    def remove_offline_pack(self, user_id: str, language_code: str) -> bool:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .delete()
+            .eq("user_id", user_id)
+            .eq("language_code", language_code)
+            .execute()
+        )
+        return len(res.data or []) > 0
+
         res = (
             self.client.table("user_recent_phrases")
             .insert(
@@ -414,3 +591,49 @@ class SupabasePhrasebookRepository:
             .execute()
         )
         return (res.data or [{}])[0]
+
+    def list_offline_packs(self, user_id: str) -> list[dict[str, Any]]:
+        return (
+            self.client.table("offline_phrase_packs")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("downloaded_at", desc=True)
+            .execute()
+            .data
+            or []
+        )
+
+    def upsert_offline_pack(
+        self,
+        user_id: str,
+        language_code: str,
+        pack_version: str,
+        phrase_count: int,
+        checksum: str = "",
+    ) -> dict[str, Any]:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .upsert(
+                {
+                    "user_id": user_id,
+                    "language_code": language_code,
+                    "pack_version": pack_version,
+                    "phrase_count": phrase_count,
+                    "checksum": checksum,
+                    "downloaded_at": datetime.now(timezone.utc).isoformat(),
+                },
+                on_conflict="user_id,language_code",
+            )
+            .execute()
+        )
+        return (res.data or [{}])[0]
+
+    def remove_offline_pack(self, user_id: str, language_code: str) -> bool:
+        res = (
+            self.client.table("offline_phrase_packs")
+            .delete()
+            .eq("user_id", user_id)
+            .eq("language_code", language_code)
+            .execute()
+        )
+        return len(res.data or []) > 0

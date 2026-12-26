@@ -120,3 +120,25 @@ export function recordRecentPhrase(token, payload) {
     body: JSON.stringify(payload),
   });
 }
+
+export function fetchOfflinePackRecords(token, signal) {
+  return apiRequest('/v1/users/offline-packs', {
+    signal,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function upsertOfflinePackRecord(token, payload) {
+  return apiRequest('/v1/users/offline-packs', {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify(payload),
+  });
+}
+
+export function removeOfflinePackRecord(token, languageCode) {
+  return apiRequest(`/v1/users/offline-packs/${languageCode}`, {
+    method: 'DELETE',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}

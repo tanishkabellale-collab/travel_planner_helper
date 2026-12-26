@@ -1,6 +1,7 @@
 -- ============================================================================
 -- Feature 9: Smart Travel Phrasebook Schema & Row Level Security (PostgreSQL)
 -- Target: Supabase PostgreSQL (uses auth.users and auth.uid())
+-- Safe to re-run in Supabase SQL Editor (idempotent triggers & policies).
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -33,6 +34,7 @@ CREATE TABLE IF NOT EXISTS public.languages (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+DROP TRIGGER IF EXISTS trg_languages_updated_at ON public.languages;
 CREATE TRIGGER trg_languages_updated_at
   BEFORE UPDATE ON public.languages
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -84,6 +86,7 @@ CREATE INDEX IF NOT EXISTS idx_phrases_severity ON public.phrases (severity);
 CREATE INDEX IF NOT EXISTS idx_phrases_context_tags ON public.phrases USING GIN (context_tags);
 CREATE INDEX IF NOT EXISTS idx_phrases_english_fts ON public.phrases USING GIN (to_tsvector('english', english_text));
 
+DROP TRIGGER IF EXISTS trg_phrases_updated_at ON public.phrases;
 CREATE TRIGGER trg_phrases_updated_at
   BEFORE UPDATE ON public.phrases
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -117,6 +120,7 @@ CREATE INDEX IF NOT EXISTS idx_phrase_translations_phrase ON public.phrase_trans
 CREATE INDEX IF NOT EXISTS idx_phrase_translations_lang ON public.phrase_translations (language_code);
 CREATE INDEX IF NOT EXISTS idx_phrase_translations_review_status ON public.phrase_translations (review_status);
 
+DROP TRIGGER IF EXISTS trg_phrase_translations_updated_at ON public.phrase_translations;
 CREATE TRIGGER trg_phrase_translations_updated_at
   BEFORE UPDATE ON public.phrase_translations
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -137,6 +141,7 @@ CREATE TABLE IF NOT EXISTS public.user_favorites (
 CREATE INDEX IF NOT EXISTS idx_user_favorites_user ON public.user_favorites (user_id);
 CREATE INDEX IF NOT EXISTS idx_user_favorites_phrase ON public.user_favorites (phrase_id);
 
+DROP TRIGGER IF EXISTS trg_user_favorites_updated_at ON public.user_favorites;
 CREATE TRIGGER trg_user_favorites_updated_at
   BEFORE UPDATE ON public.user_favorites
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -157,6 +162,7 @@ CREATE TABLE IF NOT EXISTS public.user_phrase_collections (
 
 CREATE INDEX IF NOT EXISTS idx_user_collections_user ON public.user_phrase_collections (user_id);
 
+DROP TRIGGER IF EXISTS trg_user_collections_updated_at ON public.user_phrase_collections;
 CREATE TRIGGER trg_user_collections_updated_at
   BEFORE UPDATE ON public.user_phrase_collections
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -178,6 +184,7 @@ CREATE TABLE IF NOT EXISTS public.collection_phrases (
 CREATE INDEX IF NOT EXISTS idx_collection_phrases_collection ON public.collection_phrases (collection_id);
 CREATE INDEX IF NOT EXISTS idx_collection_phrases_phrase ON public.collection_phrases (phrase_id);
 
+DROP TRIGGER IF EXISTS trg_collection_phrases_updated_at ON public.collection_phrases;
 CREATE TRIGGER trg_collection_phrases_updated_at
   BEFORE UPDATE ON public.collection_phrases
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -200,6 +207,7 @@ CREATE TABLE IF NOT EXISTS public.offline_phrase_packs (
 
 CREATE INDEX IF NOT EXISTS idx_offline_packs_user ON public.offline_phrase_packs (user_id);
 
+DROP TRIGGER IF EXISTS trg_offline_packs_updated_at ON public.offline_phrase_packs;
 CREATE TRIGGER trg_offline_packs_updated_at
   BEFORE UPDATE ON public.offline_phrase_packs
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -222,6 +230,7 @@ CREATE TABLE IF NOT EXISTS public.user_recent_phrases (
 
 CREATE INDEX IF NOT EXISTS idx_user_recent_user_used ON public.user_recent_phrases (user_id, used_at DESC);
 
+DROP TRIGGER IF EXISTS trg_user_recent_updated_at ON public.user_recent_phrases;
 CREATE TRIGGER trg_user_recent_updated_at
   BEFORE UPDATE ON public.user_recent_phrases
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -240,66 +249,78 @@ ALTER TABLE public.offline_phrase_packs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_recent_phrases ENABLE ROW LEVEL SECURITY;
 
 -- Public read-only access for reference/catalog tables (writes require service role / admin).
+DROP POLICY IF EXISTS "Public read languages" ON public.languages;
 CREATE POLICY "Public read languages"
   ON public.languages FOR SELECT
   TO anon, authenticated
   USING (is_active = TRUE);
 
+DROP POLICY IF EXISTS "Public read phrases" ON public.phrases;
 CREATE POLICY "Public read phrases"
   ON public.phrases FOR SELECT
   TO anon, authenticated
   USING (is_active = TRUE);
 
+DROP POLICY IF EXISTS "Public read phrase translations" ON public.phrase_translations;
 CREATE POLICY "Public read phrase translations"
   ON public.phrase_translations FOR SELECT
   TO anon, authenticated
   USING (TRUE);
 
 -- Strict per-user isolation on user_favorites
+DROP POLICY IF EXISTS "Users select own favorites" ON public.user_favorites;
 CREATE POLICY "Users select own favorites"
   ON public.user_favorites FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users insert own favorites" ON public.user_favorites;
 CREATE POLICY "Users insert own favorites"
   ON public.user_favorites FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users update own favorites" ON public.user_favorites;
 CREATE POLICY "Users update own favorites"
   ON public.user_favorites FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users delete own favorites" ON public.user_favorites;
 CREATE POLICY "Users delete own favorites"
   ON public.user_favorites FOR DELETE
   TO authenticated
   USING (auth.uid() = user_id);
 
 -- Strict per-user isolation on user_phrase_collections
+DROP POLICY IF EXISTS "Users select own collections" ON public.user_phrase_collections;
 CREATE POLICY "Users select own collections"
   ON public.user_phrase_collections FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users insert own collections" ON public.user_phrase_collections;
 CREATE POLICY "Users insert own collections"
   ON public.user_phrase_collections FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users update own collections" ON public.user_phrase_collections;
 CREATE POLICY "Users update own collections"
   ON public.user_phrase_collections FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users delete own collections" ON public.user_phrase_collections;
 CREATE POLICY "Users delete own collections"
   ON public.user_phrase_collections FOR DELETE
   TO authenticated
   USING (auth.uid() = user_id);
 
 -- Strict per-user isolation on collection_phrases via parent collection ownership
+DROP POLICY IF EXISTS "Users select own collection phrases" ON public.collection_phrases;
 CREATE POLICY "Users select own collection phrases"
   ON public.collection_phrases FOR SELECT
   TO authenticated
@@ -310,6 +331,7 @@ CREATE POLICY "Users select own collection phrases"
     )
   );
 
+DROP POLICY IF EXISTS "Users insert own collection phrases" ON public.collection_phrases;
 CREATE POLICY "Users insert own collection phrases"
   ON public.collection_phrases FOR INSERT
   TO authenticated
@@ -320,6 +342,7 @@ CREATE POLICY "Users insert own collection phrases"
     )
   );
 
+DROP POLICY IF EXISTS "Users update own collection phrases" ON public.collection_phrases;
 CREATE POLICY "Users update own collection phrases"
   ON public.collection_phrases FOR UPDATE
   TO authenticated
@@ -336,6 +359,7 @@ CREATE POLICY "Users update own collection phrases"
     )
   );
 
+DROP POLICY IF EXISTS "Users delete own collection phrases" ON public.collection_phrases;
 CREATE POLICY "Users delete own collection phrases"
   ON public.collection_phrases FOR DELETE
   TO authenticated
@@ -347,44 +371,52 @@ CREATE POLICY "Users delete own collection phrases"
   );
 
 -- Strict per-user isolation on offline_phrase_packs
+DROP POLICY IF EXISTS "Users select own offline packs" ON public.offline_phrase_packs;
 CREATE POLICY "Users select own offline packs"
   ON public.offline_phrase_packs FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users insert own offline packs" ON public.offline_phrase_packs;
 CREATE POLICY "Users insert own offline packs"
   ON public.offline_phrase_packs FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users update own offline packs" ON public.offline_phrase_packs;
 CREATE POLICY "Users update own offline packs"
   ON public.offline_phrase_packs FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users delete own offline packs" ON public.offline_phrase_packs;
 CREATE POLICY "Users delete own offline packs"
   ON public.offline_phrase_packs FOR DELETE
   TO authenticated
   USING (auth.uid() = user_id);
 
 -- Strict per-user isolation on user_recent_phrases
+DROP POLICY IF EXISTS "Users select own recent phrases" ON public.user_recent_phrases;
 CREATE POLICY "Users select own recent phrases"
   ON public.user_recent_phrases FOR SELECT
   TO authenticated
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users insert own recent phrases" ON public.user_recent_phrases;
 CREATE POLICY "Users insert own recent phrases"
   ON public.user_recent_phrases FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users update own recent phrases" ON public.user_recent_phrases;
 CREATE POLICY "Users update own recent phrases"
   ON public.user_recent_phrases FOR UPDATE
   TO authenticated
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users delete own recent phrases" ON public.user_recent_phrases;
 CREATE POLICY "Users delete own recent phrases"
   ON public.user_recent_phrases FOR DELETE
   TO authenticated

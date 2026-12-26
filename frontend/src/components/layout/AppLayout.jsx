@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
   LayoutDashboard,
+  LogIn,
+  LogOut,
   Menu,
   Settings,
   User,
@@ -13,6 +15,7 @@ import { Badge } from '../ui/Badge';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { TRAVEL_MODULES } from '../../features/registry';
+import { useAuth } from '../../contexts/AuthContext';
 import { config } from '../../services/config';
 import { cn } from '../../utils/cn';
 
@@ -145,6 +148,7 @@ function SidebarContent({ onNavigate }) {
 export function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
+  const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -209,9 +213,36 @@ export function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <Badge variant="warning" className="hidden sm:inline-flex">
-              Preview shell
-            </Badge>
+            {isAuthenticated ? (
+              <>
+                <span className="hidden text-xs font-medium text-slate-600 sm:inline dark:text-slate-300">
+                  {user?.email || 'Signed in'}
+                </span>
+                <button
+                  type="button"
+                  onClick={logout}
+                  aria-label="Log out"
+                  title="Log out"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Log out</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <Badge variant="warning" className="hidden sm:inline-flex">
+                  Guest mode
+                </Badge>
+                <Link
+                  to="/login"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                >
+                  <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Log in</span>
+                </Link>
+              </>
+            )}
             <ThemeToggle />
             <Link
               to="/profile"

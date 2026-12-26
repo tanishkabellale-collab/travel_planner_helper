@@ -151,3 +151,25 @@ class RecentPhraseOut(BaseModel):
 class RecentPhrasesResponse(BaseModel):
     recent: list[RecentPhraseOut]
     total: int
+
+
+class OfflinePackRecordCreate(BaseModel):
+    language_code: str = Field(..., min_length=2, max_length=10)
+    pack_version: str = Field(..., min_length=1, max_length=40)
+    phrase_count: int = Field(..., ge=0)
+    checksum: str = Field(default="", max_length=128)
+
+
+class OfflinePackRecordOut(BaseModel):
+    id: str
+    language_code: str
+    pack_version: str
+    phrase_count: int
+    checksum: str = ""
+    downloaded_at: datetime
+
+
+class OfflinePackRecordsResponse(BaseModel):
+    packs: list[OfflinePackRecordOut]
+    total: int
+

@@ -1,11 +1,12 @@
 const DB_NAME = 'thp_phrasebook_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 const STORES = {
   PACKS: 'packs',
   FAVORITES: 'favorites',
   COLLECTIONS: 'collections',
   RECENT: 'recent',
+  SYNC_QUEUE: 'syncQueue',
 };
 
 function openDatabase() {
@@ -28,6 +29,9 @@ function openDatabase() {
       }
       if (!db.objectStoreNames.contains(STORES.RECENT)) {
         db.createObjectStore(STORES.RECENT, { keyPath: 'key' });
+      }
+      if (!db.objectStoreNames.contains(STORES.SYNC_QUEUE)) {
+        db.createObjectStore(STORES.SYNC_QUEUE, { keyPath: 'id', autoIncrement: true });
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -162,4 +166,22 @@ export async function recordLocalRecent(phrase, languageCode, context = null) {
   };
   await withStore(STORES.RECENT, 'readwrite', (store) => store.put(record));
   return record;
+}
+
+export async function enqueueSyncMutation(type, payload) {
+  const entry = {
+    type,
+    payload,
+    createdAt: new Date().toISOString(),
+  };
+  return withStore(STORES.SYNC_QUEUE, 'readwrite', (store) => store.add(entry));
+}
+
+export async function listPendingSyncMutations() {
+  const all = await withStore(STORES.SYNC_QUEUE, 'readonly', (store) => store.getAll());
+  return all.sort((a, b) => a.id - b.id);
+}
+
+export async function removeSyncMutation(id) {
+  return withStore(STORES.SYNC_QUEUE, 'readwrite', (store) => store.delete(id));
 }

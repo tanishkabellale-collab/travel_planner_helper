@@ -1,7 +1,10 @@
 const env = import.meta.env;
 const apiBaseUrl = env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '') || '';
 const supabaseUrl = env.VITE_SUPABASE_URL?.trim().replace(/\/+$/, '') || '';
-const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY?.trim() || '';
+const supabaseAnonKey =
+  env.VITE_SUPABASE_ANON_KEY?.trim() ||
+  env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+  '';
 
 export const config = Object.freeze({
   appName: env.VITE_APP_NAME?.trim() || 'Traveler Helper Platform',

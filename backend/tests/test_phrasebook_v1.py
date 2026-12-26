@@ -112,6 +112,7 @@ class InMemoryPhrasebookRepository:
         self.collections: list[dict] = []
         self.collection_phrases: list[dict] = []
         self.recent: list[dict] = []
+        self.offline_packs: list[dict] = []
 
     def _attach(self, phrases, language_code=None):
         result = []
@@ -320,6 +321,38 @@ class InMemoryPhrasebookRepository:
         self.recent.append(row)
         return row
 
+    def list_offline_packs(self, user_id):
+        return [p for p in self.offline_packs if p["user_id"] == user_id]
+
+    def upsert_offline_pack(self, user_id, language_code, pack_version, phrase_count, checksum=""):
+        for p in self.offline_packs:
+            if p["user_id"] == user_id and p["language_code"] == language_code:
+                p["pack_version"] = pack_version
+                p["phrase_count"] = phrase_count
+                p["checksum"] = checksum
+                p["downloaded_at"] = datetime.now(timezone.utc)
+                return p
+        row = {
+            "id": str(uuid4()),
+            "user_id": user_id,
+            "language_code": language_code,
+            "pack_version": pack_version,
+            "phrase_count": phrase_count,
+            "checksum": checksum,
+            "downloaded_at": datetime.now(timezone.utc),
+        }
+        self.offline_packs.append(row)
+        return row
+
+    def remove_offline_pack(self, user_id, language_code):
+        before = len(self.offline_packs)
+        self.offline_packs = [
+            p
+            for p in self.offline_packs
+            if not (p["user_id"] == user_id and p["language_code"] == language_code)
+        ]
+        return len(self.offline_packs) < before
+
 
 def _build_client(user_id="user-a"):
     repo = InMemoryPhrasebookRepository()
@@ -452,6 +485,28 @@ def test_pagination_and_transliteration_search():
     tr_search = client.get("/api/v1/phrases/search?q=alergia&language=es").json()
     assert tr_search["total"] == 1
     assert tr_search["phrases"][0]["id"] == "p-1"
+
+
+def test_offline_pack_sync_and_user_isolation():
+    client, _, app = _build_client(user_id="user-a")
+
+    up = client.post(
+        "/api/v1/users/offline-packs",
+        json={"language_code": "ja", "pack_version": "2026.12.25", "phrase_count": 27},
+    )
+    assert up.status_code == 201
+    assert up.json()["language_code"] == "ja"
+    assert client.get("/api/v1/users/offline-packs").json()["total"] == 1
+
+    # User B cannot see or delete User A's offline pack records
+    app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(id="user-b")
+    assert client.get("/api/v1/users/offline-packs").json()["total"] == 0
+    assert client.delete("/api/v1/users/offline-packs/ja").status_code == 404
+
+    # User A deletes own offline pack record
+    app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(id="user-a")
+    assert client.delete("/api/v1/users/offline-packs/ja").status_code == 204
+    assert client.get("/api/v1/users/offline-packs").json()["total"] == 0
 
 
 def test_invalid_inputs_and_unconfigured_supabase_503():
