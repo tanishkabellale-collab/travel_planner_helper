@@ -54,10 +54,10 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
     label: "Essentials",
     items: [
       { label: "Emergency SOS", href: "/emergency", icon: "phone", built: true, badge: "112" },
-      { label: "Doctors & Clinics", href: "/doctors", icon: "stethoscope" },
+      { label: "Doctors & Clinics", href: "/doctors", icon: "stethoscope", built: true },
       { label: "Safety Guide", href: "/safety", icon: "shieldAlert" },
-      { label: "WiFi Spots", href: "/wifi", icon: "wifi" },
-      { label: "Charging Points", href: "/charging", icon: "zap" },
+      { label: "WiFi Spots", href: "/wifi", icon: "wifi", built: true },
+      { label: "Charging Points", href: "/charging", icon: "zap", built: true },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
       { label: "Feedback", href: "/feedback", icon: "heart" },
       { label: "Assistant", href: "/assistant", icon: "bot" },
       { label: "Report Issue", href: "/report", icon: "flag", built: true },
-      { label: "Helplines", href: "/helplines", icon: "help" },
+      { label: "Helplines", href: "/helplines", icon: "help", built: true },
       { label: "Admin Queue", href: "/admin", icon: "clipboardCheck", built: true },
     ],
   },

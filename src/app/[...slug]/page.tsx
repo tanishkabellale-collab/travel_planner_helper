@@ -107,27 +107,6 @@ const PLANNED_ROUTES: Record<string, RouteMeta> = {
     description:
       "Verified late-evening transport info, lighting checks, safe hubs, and trusted contact tools.",
   },
-  doctors: {
-    title: "Doctors & Clinics",
-    section: "Safety & Health",
-    phase: "Phase 3",
-    description:
-      "Dedicated doctor directory with speciality, spoken languages, fee ranges, cashless status, and open-data imports (data.gov.in).",
-  },
-  wifi: {
-    title: "WiFi Spots",
-    section: "WiFi & Charging",
-    phase: "Phase 3",
-    description:
-      "Cafes, libraries, and transit spaces with checked download speeds, sign-in method, and free/paid status.",
-  },
-  charging: {
-    title: "Charging Points",
-    section: "WiFi & Charging",
-    phase: "Phase 3",
-    description:
-      "Working plug counts and socket types checked by travellers and verified by admins.",
-  },
   reviews: {
     title: "Community Reviews",
     section: "Community",
@@ -155,13 +134,6 @@ const PLANNED_ROUTES: Record<string, RouteMeta> = {
     phase: "Phase 5",
     description:
       "Citation-only assistant that answers strictly from verified Travelerly facts — never guesses.",
-  },
-  helplines: {
-    title: "All Helplines",
-    section: "Help",
-    phase: "Phase 3",
-    description:
-      "State-by-state verified helplines alongside 112, 181, 1363, and 139. For immediate help, visit /emergency.",
   },
 };
 

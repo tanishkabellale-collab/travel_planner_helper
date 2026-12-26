@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "public/maplibre/**",
+    "public/sw.js",
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",

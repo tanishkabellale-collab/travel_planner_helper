@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Mukta } from "next/font/google";
 import { AppShell } from "@/components/app-shell";
+import { ServiceWorkerRegister } from "@/components/sw-register";
 import { TravelerlyThemeProvider } from "@/components/theme-provider";
 import { getSessionUser } from "@/lib/auth/session";
 import { isDemoMode } from "@/lib/db/env";
@@ -54,6 +55,7 @@ export default async function RootLayout({
         >
           Skip to main content
         </a>
+        <ServiceWorkerRegister />
         <TravelerlyThemeProvider>
           <AppShell user={user} isDemoMode={demoMode}>
             {children}

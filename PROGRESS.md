@@ -1,7 +1,17 @@
 # Travelerly — PROGRESS.md
 
-**Phase:** Phase 2 complete — starting Phase 3  
+**Phase:** Phase 3 complete — starting Phase 4  
 **Date:** 26 December 2026
+
+## Phase 3 Done
+- Added `supabase/migrations/0002_phase3_essentials.sql` (`external_ids`, `media`, `import_runs` with RLS).
+- Built Doctor Finder (`/doctors`), WiFi Finder (`/wifi`), Charging Points (`/charging`), and offline-ready Helplines (`/helplines`).
+- Built admin EXIF/GPS-stripping image upload handler (`POST /api/admin/upload`) using `sharp` (JPEG/PNG/WebP, max 5 MB, strips EXIF/IPTC/XMP/GPS).
+- Built OpenStreetMap Pune Overpass importer (`scripts/import/import-osm-pune.mjs` + `.d.mts` types) from real saved Overpass sample: idempotent (run 1: 10 added / 2 rejected; run 2: 0 added / 10 duplicates), excludes EV `amenity=charging_station`, leaves ramp/lift/door_width `unknown` when only `wheelchair=yes`, never auto-verifies facts.
+- Added `data.gov.in` hospital importer placeholder (`scripts/import/import-datagov-hospitals.mjs`) without inventing a resource ID.
+- Built stale-fact job (`src/lib/jobs/stale-facts.ts`, `scripts/mark-stale-facts.mjs`): WiFi/charging 30d, doctors 90d, accessibility 180d.
+- Added minimal Turbopack-safe offline Service Worker (`public/sw.js` + `ServiceWorkerRegister`) caching `/emergency`, `/helplines`, and `/language`.
+- Verified: `typecheck` 0 errors, `lint` 0 errors, `test` 13/13 passed, `build` passed.
 
 ## Phase 2 Done
 - Installed `animejs@4.5.0` (MIT) and `sharp@0.35.6` (Apache-2.0) after checking versions, exports, and licences.
