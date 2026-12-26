@@ -1,0 +1,56 @@
+# Travelerly — PROGRESS.md
+
+**Phase:** Phase 1 — Foundation and Working Flow  
+**Date:** 26 December 2026
+
+## Done
+- Initialized Git repository and Next.js 16 (App Router, TypeScript strict) project with Tailwind v4, Radix Dialog/Slot, Lucide, Motion, Zod v4, MapLibre GL, `@supabase/supabase-js`, `@supabase/ssr`, Vitest, and Playwright.
+- Added design tokens (`#6B1420`, `#E2B04A`, `#FBF1DC`, `#FFF8EA`, `#1F4D3A`, `#2B1A14`, `#F6D38B`, `#DDC08A`), Cormorant Garamond headings, Mukta body (16px+), 8pt spacing, 8px controls / 16px cards / full chips, and visible `:focus-visible` outlines.
+- Built responsive Heritage App Shell:
+  - Desktop (1024px+): 240px arched maroon sidebar with compass logo, grouped menu, gold active pill, palace line art, profile link, and top-right city selector/notifications/avatar.
+  - Tablet (768–1023px): collapsed 72px icon sidebar, detail panel as bottom sheet.
+  - Phone (<768px): bottom bar (`Home`, `Explore`, `My Trips`, `Emergency`, `More` drawer), list/map toggle, bottom sheet details, verified no horizontal overflow at 360px.
+- Built repository architecture (`src/lib/db/interface.ts`) with:
+  - `DemoRepository` (in-memory invented Pune seed data, `is_demo: true`, Demo mode banner, localhost-only admin access).
+  - `SupabaseRepository` (separate browser/server/admin clients, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`, server-only `SUPABASE_SERVICE_ROLE_KEY`).
+  - Future provider interfaces (`data.gov.in`, `Bhashini`, AI assistant) stubbed in `src/lib/providers/interfaces.ts`.
+- Added SQL migration (`supabase/migrations/0001_initial_schema.sql`) with PostGIS, spatial GIST index, all 8 required tables, role-self-change protection trigger, strict RLS policies, `search_places` RPC, and atomic `review_report` RPC, plus `supabase/seed.sql`.
+- Implemented Zod-validated API route handlers with `{"error":{"code","message"}}` envelopes and sliding-window rate limiting on `POST /api/reports`:
+  - `GET /api/places`, `GET /api/places/:id`
+  - `POST /api/reports`, `GET /api/me/reports`
+  - `GET /api/admin/reports`, `PATCH /api/admin/reports/:id`
+  - `GET /api/me/saved`, `PUT /api/me/saved/:placeId`, `DELETE /api/me/saved/:placeId`
+  - `GET /auth/callback`, `POST /api/auth/signout`
+- Built Phase 1 screens: `/`, `/explore` (3-column layout, OpenFreeMap Liberty map with graceful error fallback, keyboard pin list alternative, known-fact filters excluding `unknown`), `/places/[id]`, `/report`, `/admin`, `/emergency` (static tap-to-call 112/181/1363/139, no login/map/animation), `/login`, `/profile`, plus styled "Coming soon" pages for all remaining navigation routes.
+- Added Vitest unit tests (`tests/unit/repository.test.ts`), Playwright E2E test (`tests/e2e/phase1.spec.ts`), `.env.example`, and beginner-friendly `README.md`.
+
+## Demo only
+- Seed data: 8 invented Pune places (`is_demo: true`) with mixed `verified`, `needs_verification`, and `unknown` facts, plus 1 sample pending report.
+- Rate limiter uses in-memory storage (sufficient for single-node dev; replace with distributed store before multi-region production).
+- Demo mode stores changes in server memory (`globalThis`) and allows `/admin` access on `localhost` only.
+- Place card artwork uses original inline SVG illustrations instead of third-party stock photos.
+
+## Not done (Planned for Phases 2–5)
+- Phase 2: 6-stop Home scroll journey with moving vehicle, full SVG state themes (Rajasthan, Maharashtra, Kerala, Himachal Pradesh) with animation-off switch, dedicated accessibility explorer.
+- Phase 3: Real Pune open data imports (`OpenStreetMap`, `data.gov.in` hospitals), doctors/WiFi/charging dedicated pages, offline service worker for `/emergency`.
+- Phase 4: Trips, calendar, documents, insurance, food/menu translator (`Bhashini`), phrases, money tools, transport/flights.
+- Phase 5: Reviews, companions (post legal review), citation-only AI assistant, account deletion endpoint, full security audit, production Vercel deployment.
+
+## Decisions made
+- No screenshot file was attached to the prompt; UI faithfully implements the exact specification from section 2 and `05_UI_UX_Specification.pdf`.
+- Pinned `typescript` to `5.9.3` and `eslint` to `9.39.5` because `eslint-config-next@16.5.3` requires `typescript < 6.1.0`.
+- Added `.nvmrc` (`22`) and `"engines": { "node": ">=22 <26" }` because Node `v26.7.0`'s bundled `npm@11.19.0` throws an upstream `minipass-sized` error.
+- Used `src/app/[...slug]/page.tsx` with an explicit allowlist of the 23 planned routes to avoid duplicating 23 identical placeholder files.
+- OpenFreeMap requires visible attribution (`OpenFreeMap © OpenMapTiles · Data © OpenStreetMap`) and provides no SLA; the map gracefully falls back to the list view and direct coordinate links.
+
+## Setup needed
+- To enable persistent database & auth, create a Supabase project, run `supabase/migrations/0001_initial_schema.sql` and `supabase/seed.sql`, copy `.env.example` to `.env.local`, fill in your Supabase keys, and promote your admin email via SQL.
+- Live Supabase persistence and RLS permissions could **not** be executed in this environment because no Supabase project credentials were supplied; Demo mode and SQL schema syntax were reviewed carefully.
+
+- Verified live render at `1440×900` and `360×740` with zero console errors after serving MapLibre GL v6 worker (`public/maplibre/maplibre-gl-worker.mjs` via `setWorkerUrl`).
+- Fixed 360px mobile header wrap so the `Travelerly` wordmark never truncates.
+- Passed: `npm run typecheck` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run test` (9/9 Vitest unit tests), `npm run build` (Next.js 16 Turbopack), and `npm run test:e2e` (3/3 Playwright tests).
+
+## Known problems
+- In-memory Demo mode resets when the server restarts (by design until Supabase keys are added).
+- `npm` on the host machine's default Node `v26.7.0` fails inside `minipass-sized`; use `fnm use 22` / Node 22 LTS.

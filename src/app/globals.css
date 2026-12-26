@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --maroon: #6B1420;
+  --maroon-deep: #4E0D16;
+  --gold: #E2B04A;
+  --cream: #FBF1DC;
+  --card: #FFF8EA;
+  --green: #1F4D3A;
+  --green-hover: #173B2C;
+  --ink: #2B1A14;
+  --ink-muted: #624B41;
+  --amber: #F6D38B;
+  --border: #DDC08A;
+  --border-subtle: #E8D5AE;
+  --danger: #9B1C1C;
+  --danger-bg: #FDECEB;
+  --success-bg: #E7F2EC;
+  --unknown-bg: #EFE9DF;
+  --unknown-ink: #52483F;
+  --radius-control: 8px;
+  --radius-card: 16px;
+}
+
+@theme inline {
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-card: var(--card);
+  --color-green: var(--green);
+  --color-green-hover: var(--green-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-amber: var(--amber);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-danger: var(--danger);
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-mukta), "Mukta", system-ui, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-serif);
+}
+
+/* Visible, high-contrast keyboard focus ring across all interactive elements */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Ensure contrast inside dark maroon sidebar */
+.sidebar-surface :where(a, button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Subtle heritage ornament border */
+.gold-ornament-border {
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px rgba(226, 176, 74, 0.25);
+}
+
+/* Ensure MapLibre attribution stays clearly visible and readable */
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  background: rgba(255, 248, 234, 0.92) !important;
+  color: var(--ink) !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--maroon) !important;
+  text-decoration: underline;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars cleanly where used on chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
