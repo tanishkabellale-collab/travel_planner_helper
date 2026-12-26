@@ -1,24 +1,37 @@
-// Travelerly Offline Service Worker (minimal, dependency-free, Turbopack-safe)
-// Caches emergency page, helplines, offline phrase cards, and static shell assets.
-const CACHE_NAME = "travelerly-offline-v1";
+// Travelerly Offline Service Worker
+// Precaches /emergency, /helplines, and /language and immediately claims open clients.
+const CACHE_NAME = "travelerly-offline-v2";
 const PRECACHE_URLS = ["/emergency", "/helplines", "/language"];
+const OFFLINE_PRIORITY_PATHS = new Set(["/emergency", "/helplines", "/language", "/profile"]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => undefined))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.all(
+        PRECACHE_URLS.map(async (url) => {
+          try {
+            const res = await fetch(url, { cache: "reload" });
+            if (res.ok) await cache.put(url, res.clone());
+          } catch {
+            // Best-effort precache; individual failures must not block activation.
+          }
+        })
+      );
+      await self.skipWaiting();
+    })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-      )
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      );
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -26,46 +39,47 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Never cache authenticated API mutations or external map tiles beyond provider terms.
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
     return;
   }
 
-  const isOfflinePriority =
-    url.pathname === "/emergency" ||
-    url.pathname === "/helplines" ||
-    url.pathname === "/language" ||
-    url.pathname === "/profile";
-
-  if (req.mode === "navigate" && isOfflinePriority) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          return res;
-        })
-        .catch(async () => {
-          const cached = await caches.match(req);
-          return cached || caches.match("/emergency");
-        })
-    );
-    return;
+  if (req.mode === "navigate") {
+    const isPriority = OFFLINE_PRIORITY_PATHS.has(url.pathname);
+    if (isPriority) {
+      event.respondWith(
+        (async () => {
+          const cache = await caches.open(CACHE_NAME);
+          try {
+            const netRes = await fetch(req);
+            if (netRes.ok) {
+              await cache.put(url.pathname, netRes.clone());
+            }
+            return netRes;
+          } catch {
+            const cachedExact = await cache.match(url.pathname);
+            if (cachedExact) return cachedExact;
+            const cachedFallback = await cache.match("/emergency");
+            if (cachedFallback) return cachedFallback;
+            return new Response(
+              "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Emergency — Offline</title></head><body style='font-family:sans-serif;padding:24px;background:#0E1116;color:#F4EFE6'><h1>Emergency Helplines (India)</h1><p><a style='color:#E2A83B;font-size:24px' href='tel:112'>112 — Police, Ambulance &amp; Fire</a></p><p><a style='color:#E2A83B;font-size:24px' href='tel:181'>181 — Women Helpline</a></p><p><a style='color:#E2A83B;font-size:24px' href='tel:1363'>1363 — Tourist Helpline</a></p><p><a style='color:#E2A83B;font-size:24px' href='tel:139'>139 — Railway Helpline</a></p></body></html>",
+              { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+            );
+          }
+        })()
+      );
+      return;
+    }
   }
 
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/images/")) {
     event.respondWith(
-      caches.match(req).then(
-        (cached) =>
-          cached ||
-          fetch(req).then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-            }
-            return res;
-          })
-      )
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res.ok) await cache.put(req, res.clone());
+        return res;
+      })
     );
   }
 });
