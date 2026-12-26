@@ -55,7 +55,7 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
     items: [
       { label: "Emergency SOS", href: "/emergency", icon: "phone", built: true, badge: "112" },
       { label: "Doctors & Clinics", href: "/doctors", icon: "stethoscope", built: true },
-      { label: "Safety Guide", href: "/safety", icon: "shieldAlert" },
+      { label: "Safety Guide", href: "/safety", icon: "shieldAlert", built: true },
       { label: "WiFi Spots", href: "/wifi", icon: "wifi", built: true },
       { label: "Charging Points", href: "/charging", icon: "zap", built: true },
     ],
@@ -74,8 +74,8 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
     items: [
       { label: "Transport", href: "/transport", icon: "bus" },
       { label: "Flights & Baggage", href: "/transport/flights", icon: "plane" },
-      { label: "Menu Guide", href: "/food/menu", icon: "utensils" },
-      { label: "Phrases", href: "/language", icon: "languages" },
+      { label: "Menu Guide", href: "/food/menu", icon: "utensils", built: true },
+      { label: "Phrases", href: "/language", icon: "languages", built: true },
       { label: "Trip Cost", href: "/money/trip-cost", icon: "wallet" },
       { label: "Fair Prices", href: "/money/fair-prices", icon: "scale" },
       { label: "Fees & Forex", href: "/money/fees", icon: "receipt" },

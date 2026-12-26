@@ -65,20 +65,6 @@ const PLANNED_ROUTES: Record<string, RouteMeta> = {
     description:
       "Baggage checklists, terminal transfer guides, and verified airport desk info.",
   },
-  "food/menu": {
-    title: "Menu Guide & Translator",
-    section: "Food & Language",
-    phase: "Phase 4",
-    description:
-      "Plain-English dish explanations, allergen notes, and future Bhashini translation support.",
-  },
-  language: {
-    title: "Local Phrases",
-    section: "Food & Language",
-    phase: "Phase 4",
-    description:
-      "Offline-ready Marathi, Hindi, and regional phrase cards for everyday travel and safety.",
-  },
   "money/trip-cost": {
     title: "Trip Cost Estimator",
     section: "Money",
@@ -99,13 +85,6 @@ const PLANNED_ROUTES: Record<string, RouteMeta> = {
     phase: "Phase 4",
     description:
       "ATM, UPI, card acceptance, and foreign exchange fee notes with no hidden sponsors.",
-  },
-  safety: {
-    title: "Women & Solo Safety",
-    section: "Safety & Health",
-    phase: "Phase 3",
-    description:
-      "Verified late-evening transport info, lighting checks, safe hubs, and trusted contact tools.",
   },
   reviews: {
     title: "Community Reviews",

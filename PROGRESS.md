@@ -1,7 +1,13 @@
 # Travelerly — PROGRESS.md
 
-**Phase:** Phase 3 complete — starting Phase 4  
+**Phase:** Phase 4 complete — starting Phase 5  
 **Date:** 26 December 2026
+
+## Phase 4 Done
+- Built Women & Solo Safety (`/safety`): states websites cannot track location in the background, never labels areas safe/unsafe without sourced data, explicit user-pressed one-time location share, quick 112/181 dial buttons, and local trusted contacts.
+- Built Menu Lens (`/food/menu` + `POST /api/translate` + `src/lib/providers/translation.ts`): clearly labelled demo dictionary fallback, dish explanations, veg/Jain/halal/spice/allergen notes, restaurant-confirmation reminder, menu photos kept strictly client-side (never uploaded or stored).
+- Built Offline Phrase Cards (`/language`): English/Marathi/Hindi cards marked for human review, large "Show to a local" display dialog, cached offline via `public/sw.js`.
+- Verified: `typecheck` 0 errors, `lint` 0 errors, `test` 14/14 passed, `build` passed.
 
 ## Phase 3 Done
 - Added `supabase/migrations/0002_phase3_essentials.sql` (`external_ids`, `media`, `import_runs` with RLS).
