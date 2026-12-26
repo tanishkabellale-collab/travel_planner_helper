@@ -27,3 +27,8 @@ yarn-error.log*
 Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
+
+# Large fetched raw binaries/snapshots (manifest + data/clean are tracked)
+/data/raw/*.pdf
+/data/raw/*.html
+/data/raw/extracted/

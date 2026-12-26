@@ -1,0 +1,22 @@
+[
+  { "slug": "uk-visitor-visa", "url": "https://www.gov.uk/standard-visitor" },
+  { "slug": "uk-visitor-fees", "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" },
+  { "slug": "uk-visa-fees-list", "url": "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-9-april-2025" },
+  { "slug": "ica-singapore-india-visa", "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements/visa-detail-page/india" },
+  { "slug": "mofa-japan-india-visa", "url": "https://www.mofa.go.jp/j_info/visit/visa/short/india.html" },
+  { "slug": "uae-icp-home", "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/visit-visas/tourist-visa" },
+  { "slug": "wcd-pune-osc", "url": "https://pune.gov.in/en/one-stop-centre-sakhi/" },
+  { "slug": "pune-gov-helplines", "url": "https://pune.gov.in/en/helpline/" },
+  { "slug": "maharashtra-wcd-home", "url": "https://womenchild.maharashtra.gov.in/" },
+  { "slug": "erss-112", "url": "https://112.gov.in/" },
+  { "slug": "pib-upi-global", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2115926" },
+  { "slug": "rbi-terms", "url": "https://www.rbi.org.in/Scripts/bs_disclaimer.aspx" },
+  { "slug": "hdfc-debit-charges", "url": "https://www.hdfcbank.com/personal/pay/cards/debit-cards/fees-and-charges" },
+  { "slug": "icici-debit-charges", "url": "https://www.icicibank.com/personal-banking/cards/debit-card/debit-card-fees-and-charges" },
+  { "slug": "sbi-travel-card", "url": "https://www.sbitravelcard.com/fees-charges" },
+  { "slug": "incometax-home", "url": "https://incometaxindia.gov.in/Pages/default.aspx" },
+  { "slug": "opensky-docs", "url": "https://openskynetwork.github.io/opensky-api/rest.html" },
+  { "slug": "cbic-baggage-rules", "url": "https://www.cbic.gov.in/" },
+  { "slug": "datagov-home", "url": "https://data.gov.in/" },
+  { "slug": "ncrb-home", "url": "https://www.ncrb.gov.in/" }
+]

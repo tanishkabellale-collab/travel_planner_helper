@@ -1,0 +1,72 @@
+{
+  "source_meta": {
+    "dgca_m4": {
+      "citation": "DGCA CAR Section 3, Series M, Part IV (Issue I, 6 Aug 2010; Rev. 4, 25 Jan 2023; Effective 15 Feb 2023)",
+      "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+      "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+      "licence": "Government of India regulatory document",
+      "published_date": "2023-01-25",
+      "effective_date": "2023-02-15",
+      "fetched_at": "2026-12-26T14:05:31.001Z",
+      "status": "verified_official"
+    },
+    "dgca_m2": {
+      "citation": "DGCA CAR Section 3, Series M, Part II (Ticket Refunds; header shows 22 May 2008 / Feb 2019; signed by Faiz Ahmed Kidwai)",
+      "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=NEYrfyUarqXt9W7QigEe3Q%3D%3D&baseLocale=en_US",
+      "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+      "licence": "Government of India regulatory document",
+      "published_date": "2019-02",
+      "fetched_at": "2026-12-26T14:05:51.701Z",
+      "status": "verified_official",
+      "note": "PDF page 1 states 22 May 2008, pages 2-3 header states Feb 2019, and text contains the 48-hour look-in option and 24-hour name correction clauses signed by DG Faiz Ahmed Kidwai."
+    },
+    "airsewa": {
+      "citation": "AirSewa Portal (Ministry of Civil Aviation grievance portal)",
+      "source_url": "https://airsewa.gov.in/",
+      "publisher": "Ministry of Civil Aviation, Government of India",
+      "licence": "Government of India public portal",
+      "published_date": null,
+      "fetched_at": "2026-12-26T14:03:19.289Z",
+      "status": "verified_official"
+    },
+    "montreal_convention": {
+      "citation": "Montreal Convention 1999, Article 22(2) (2024 ICAO review effective 28 Dec 2024)",
+      "source_url": "https://www.icao.int/secretariat/legal/Pages/2024-Review-of-Limits-of-Liability.aspx",
+      "publisher": "International Civil Aviation Organization (ICAO)",
+      "licence": "UN/ICAO treaty publication",
+      "published_date": "2024-12-28",
+      "fetched_at": null,
+      "status": "needs_verification",
+      "note": "Direct ICAO page fetch returned HTTP 403 Forbidden (NOT OBTAINED as raw file). Secondary search references cite 1,519 SDR baggage limit effective 28 Dec 2024; verify directly on ICAO or airline Conditions of Carriage."
+    }
+  },
+  "api_comparison": [
+    {
+      "provider": "FlightAware AeroAPI",
+      "url": "https://www.flightaware.com/commercial/aeroapi/",
+      "free_tier": "Personal tier: per-query usage fees with up to $5 free/month ($10/month for ADS-B feeders)",
+      "paid_tiers": "Standard and Premium tiers use per-query usage fees subject to monthly minimum (exact minimum not shown in scraped static text)",
+      "terms_note": "Commercial use supported on Standard/Premium; storage/distribution rules apply by tier.",
+      "fetched_at": "2026-12-26T14:03:29.799Z",
+      "status": "verified_official"
+    },
+    {
+      "provider": "AviationStack",
+      "url": "https://aviationstack.com/pricing",
+      "free_tier": "$0/month — 100 requests/month, non-commercial personal use only, no support",
+      "paid_tiers": "Basic $49.99/mo (10,000 req, $44.99 yearly); Professional $149.99/mo (50,000 req, $131.99 yearly); Business $499.99/mo (250,000 req, $424.99 yearly)",
+      "terms_note": "Commercial use requires paid plan; overage billed per request (e.g. +$0.019996/req on Basic).",
+      "fetched_at": "2026-12-26T14:03:30.511Z",
+      "status": "verified_official"
+    },
+    {
+      "provider": "OpenSky Network REST API",
+      "url": "https://openskynetwork.github.io/opensky-api/rest.html",
+      "free_tier": "Anonymous users get most recent state vectors only (10s time resolution, bucketed by IP). Exact daily credit numbers require checking current account docs.",
+      "paid_tiers": "Not publicly listed in REST docs; terms-of-use page returned HTTP 403.",
+      "terms_note": "Verify commercial licence restrictions before production use (terms URL returned 403).",
+      "fetched_at": "2026-12-26T00:00:00.000Z",
+      "status": "needs_verification"
+    }
+  ]
+}

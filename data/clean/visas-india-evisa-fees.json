@@ -1,0 +1,3953 @@
+[
+  {
+    "id": "india-evisa-albania",
+    "passport": "Albania",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-andorra",
+    "passport": "Andorra",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-angola",
+    "passport": "Angola",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-anguilla",
+    "passport": "Anguilla",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-antigua-barbuda",
+    "passport": "Antigua & Barbuda",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-argentina",
+    "passport": "Argentina",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-armenia",
+    "passport": "Armenia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-aruba",
+    "passport": "Aruba",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-australia",
+    "passport": "Australia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 215,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-austria",
+    "passport": "Austria",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-azerbaijan",
+    "passport": "Azerbaijan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-bahamas",
+    "passport": "Bahamas",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-bahrain",
+    "passport": "Bahrain",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-bangladesh",
+    "passport": "Bangladesh",
+    "destination": "India",
+    "e_tourist": null,
+    "e_business_medical": {
+      "fee_business_usd": null,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-barbados",
+    "passport": "Barbados",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-belarus",
+    "passport": "Belarus",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-belgium",
+    "passport": "Belgium",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-belize",
+    "passport": "Belize",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-benin",
+    "passport": "Benin",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-bolivia",
+    "passport": "Bolivia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-bosnia-herzegovina",
+    "passport": "Bosnia & Herzegovina",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-botswana",
+    "passport": "Botswana",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-brazil",
+    "passport": "Brazil",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-brunei",
+    "passport": "Brunei",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-bulgaria",
+    "passport": "Bulgaria",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-burundi",
+    "passport": "Burundi",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cambodia",
+    "passport": "Cambodia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cameroon-republic",
+    "passport": "Cameroon Republic",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-canada",
+    "passport": "Canada",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cape-verde",
+    "passport": "Cape Verde",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cayman-island",
+    "passport": "Cayman Island",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-chile",
+    "passport": "Chile",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-colombia",
+    "passport": "Colombia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-comoros",
+    "passport": "Comoros",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cook-islands",
+    "passport": "Cook Islands",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-costa-rica",
+    "passport": "Costa Rica",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cote-d-ivoire",
+    "passport": "Cote D'Ivoire",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-croatia",
+    "passport": "Croatia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cuba",
+    "passport": "Cuba",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-cyprus",
+    "passport": "Cyprus",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-czech-republic",
+    "passport": "Czech Republic",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 190,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-denmark",
+    "passport": "Denmark",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-djibouti",
+    "passport": "Djibouti",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-dominica",
+    "passport": "Dominica",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-dominican-republic",
+    "passport": "Dominican Republic",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-east-timor",
+    "passport": "East Timor",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-ecuador",
+    "passport": "Ecuador",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 240,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-el-salvador",
+    "passport": "El Salvador",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-equatorial-guinea",
+    "passport": "Equatorial Guinea",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-eritrea",
+    "passport": "Eritrea",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-estonia",
+    "passport": "Estonia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-fiji",
+    "passport": "Fiji",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-finland",
+    "passport": "Finland",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-france",
+    "passport": "France",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 165,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-gabon",
+    "passport": "Gabon",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-gambia",
+    "passport": "Gambia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-georgia",
+    "passport": "Georgia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-germany",
+    "passport": "Germany",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-ghana",
+    "passport": "Ghana",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-gibraltar",
+    "passport": "Gibraltar",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 484
+    },
+    "e_business_medical": {
+      "fee_business_usd": 242,
+      "fee_medical_usd": 129,
+      "fee_medical_attendant_usd": 129
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-greece",
+    "passport": "Greece",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-grenada",
+    "passport": "Grenada",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-guatemala",
+    "passport": "Guatemala",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-guernsey",
+    "passport": "Guernsey",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 484
+    },
+    "e_business_medical": {
+      "fee_business_usd": 242,
+      "fee_medical_usd": 129,
+      "fee_medical_attendant_usd": 129
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-guinea",
+    "passport": "Guinea",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-guyana",
+    "passport": "Guyana",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-haiti",
+    "passport": "Haiti",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-honduras",
+    "passport": "Honduras",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-hungary",
+    "passport": "Hungary",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-iceland",
+    "passport": "Iceland",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-indonesia",
+    "passport": "Indonesia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-ireland",
+    "passport": "Ireland",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 200,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-isle-of-man",
+    "passport": "Isle of Man",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 484
+    },
+    "e_business_medical": {
+      "fee_business_usd": 242,
+      "fee_medical_usd": 129,
+      "fee_medical_attendant_usd": 129
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-israel",
+    "passport": "Israel",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-italy",
+    "passport": "Italy",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-jamaica",
+    "passport": "Jamaica",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-japan",
+    "passport": "Japan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 25,
+      "fee_5y_usd": 25
+    },
+    "e_business_medical": {
+      "fee_business_usd": 25,
+      "fee_medical_usd": 25,
+      "fee_medical_attendant_usd": 25
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-jersey",
+    "passport": "Jersey",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 484
+    },
+    "e_business_medical": {
+      "fee_business_usd": 242,
+      "fee_medical_usd": 129,
+      "fee_medical_attendant_usd": 129
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-jordan",
+    "passport": "Jordan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-kazakhstan",
+    "passport": "Kazakhstan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-kenya",
+    "passport": "Kenya",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-kiribati",
+    "passport": "Kiribati",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-kuwait",
+    "passport": "Kuwait",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-kyrgyzstan",
+    "passport": "Kyrgyzstan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-laos",
+    "passport": "Laos",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-latvia",
+    "passport": "Latvia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-lesotho",
+    "passport": "Lesotho",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-liberia",
+    "passport": "Liberia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-liechtenstein",
+    "passport": "Liechtenstein",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-lithuania",
+    "passport": "Lithuania",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-luxembourg",
+    "passport": "Luxembourg",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-macedonia",
+    "passport": "Macedonia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-madagascar",
+    "passport": "Madagascar",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-malawi",
+    "passport": "Malawi",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-malaysia",
+    "passport": "Malaysia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-mali",
+    "passport": "Mali",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-malta",
+    "passport": "Malta",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-marshall-islands",
+    "passport": "Marshall Islands",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-mauritania",
+    "passport": "Mauritania",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-mauritius",
+    "passport": "Mauritius",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-mexico",
+    "passport": "Mexico",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-micronesia",
+    "passport": "Micronesia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-moldova",
+    "passport": "Moldova",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-monaco",
+    "passport": "Monaco",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-mongolia",
+    "passport": "Mongolia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-montenegro",
+    "passport": "Montenegro",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-montserrat",
+    "passport": "Montserrat",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-morocco",
+    "passport": "Morocco",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-mozambique",
+    "passport": "Mozambique",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 220
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-myanmar",
+    "passport": "Myanmar",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-namibia",
+    "passport": "Namibia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-nauru",
+    "passport": "Nauru",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-netherlands",
+    "passport": "Netherlands",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-new-zealand",
+    "passport": "New Zealand",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 130,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-nicaragua",
+    "passport": "Nicaragua",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-niger-republic",
+    "passport": "Niger Republic",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-niue-island",
+    "passport": "Niue Island",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-norway",
+    "passport": "Norway",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-oman",
+    "passport": "Oman",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-palau",
+    "passport": "Palau",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-palestine",
+    "passport": "Palestine",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-panama",
+    "passport": "Panama",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-papua-new-guinea",
+    "passport": "Papua New Guinea",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-paraguay",
+    "passport": "Paraguay",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-peru",
+    "passport": "Peru",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-philippines",
+    "passport": "Philippines",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 220,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-poland",
+    "passport": "Poland",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 145,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-portugal",
+    "passport": "Portugal",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-qatar",
+    "passport": "Qatar",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-republic-of-korea",
+    "passport": "Republic Of Korea",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-romania",
+    "passport": "Romania",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-russia",
+    "passport": "Russia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 120
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 120,
+      "fee_medical_attendant_usd": 120
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-rwanda",
+    "passport": "Rwanda",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-saint-lucia",
+    "passport": "Saint Lucia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-samoa",
+    "passport": "Samoa",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-san-marino",
+    "passport": "San Marino",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-saudi-arabia",
+    "passport": "Saudi Arabia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 215,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-senegal",
+    "passport": "Senegal",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-serbia",
+    "passport": "Serbia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-seychelles",
+    "passport": "Seychelles",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-sierra-leone",
+    "passport": "Sierra Leone",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-singapore",
+    "passport": "Singapore",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 25,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-slovakia",
+    "passport": "Slovakia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-slovenia",
+    "passport": "Slovenia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-solomon-islands",
+    "passport": "Solomon Islands",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-south-africa",
+    "passport": "South Africa",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 25,
+      "fee_5y_usd": 25
+    },
+    "e_business_medical": {
+      "fee_business_usd": 25,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-spain",
+    "passport": "Spain",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-sri-lanka",
+    "passport": "Sri Lanka",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 25,
+      "fee_5y_usd": 25
+    },
+    "e_business_medical": {
+      "fee_business_usd": 80,
+      "fee_medical_usd": 25,
+      "fee_medical_attendant_usd": 25
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-suriname",
+    "passport": "Suriname",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-swaziland",
+    "passport": "Swaziland",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-sweden",
+    "passport": "Sweden",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-switzerland",
+    "passport": "Switzerland",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-taiwan",
+    "passport": "Taiwan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-tajikistan",
+    "passport": "Tajikistan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-tanzania",
+    "passport": "Tanzania",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-thailand",
+    "passport": "Thailand",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 200,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-togo",
+    "passport": "Togo",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-tonga",
+    "passport": "Tonga",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-trinidad-and-tobago",
+    "passport": "Trinidad And Tobago",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-turks-and-caicos",
+    "passport": "Turks And Caicos",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-tuvalu",
+    "passport": "Tuvalu",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-uganda",
+    "passport": "Uganda",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-ukraine",
+    "passport": "Ukraine",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 130,
+      "fee_medical_usd": 85,
+      "fee_medical_attendant_usd": 85
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-united-arab-emirates",
+    "passport": "United Arab Emirates",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 415,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-united-kingdom-uk-",
+    "passport": "United Kingdom (UK)",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 484
+    },
+    "e_business_medical": {
+      "fee_business_usd": 242,
+      "fee_medical_usd": 129,
+      "fee_medical_attendant_usd": 129
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-uruguay",
+    "passport": "Uruguay",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-uzbekistan",
+    "passport": "Uzbekistan",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-vanuatu",
+    "passport": "Vanuatu",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 0,
+      "fee_30d_jul_mar_usd": 0,
+      "fee_1y_usd": 0,
+      "fee_5y_usd": 0
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 0,
+      "fee_medical_attendant_usd": 0
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-venezuela",
+    "passport": "Venezuela",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-vietnam",
+    "passport": "Vietnam",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-zambia",
+    "passport": "Zambia",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 0,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "india-evisa-zimbabwe",
+    "passport": "Zimbabwe",
+    "destination": "India",
+    "e_tourist": {
+      "fee_30d_apr_jun_usd": 10,
+      "fee_30d_jul_mar_usd": 25,
+      "fee_1y_usd": 40,
+      "fee_5y_usd": 200
+    },
+    "e_business_medical": {
+      "fee_business_usd": 120,
+      "fee_medical_usd": 80,
+      "fee_medical_attendant_usd": 80
+    },
+    "source_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "secondary_source_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "publisher": "Ministry of Home Affairs, Government of India (indianvisaonline.gov.in)",
+    "licence": "Government of India public information",
+    "published_date": null,
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "status": "verified_official"
+  }
+]

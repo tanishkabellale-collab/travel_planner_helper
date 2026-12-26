@@ -1,0 +1,1069 @@
+{
+  "ncrb-crime-in-india": {
+    "slug": "ncrb-crime-in-india",
+    "requested_url": "https://www.ncrb.gov.in/crime-in-india.html",
+    "fetched_at": "2026-12-26T14:03:01.550Z",
+    "robots": {
+      "robots_status": "error:fetch failed",
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "ok": false,
+    "reason": "fetch failed"
+  },
+  "wcd-osc-scheme": {
+    "slug": "wcd-osc-scheme",
+    "requested_url": "https://wcd.gov.in/en/schemes-and-services/one-stop-centre-scheme",
+    "fetched_at": "2026-12-26T14:03:02.246Z",
+    "robots": {
+      "robots_status": "error:fetch failed",
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "ok": false,
+    "reason": "fetch failed"
+  },
+  "wcd-whl-181": {
+    "slug": "wcd-whl-181",
+    "requested_url": "https://wcd.gov.in/offerings/whl-universalization-of-women-helpline",
+    "fetched_at": "2026-12-26T14:03:02.853Z",
+    "robots": {
+      "robots_status": "error:fetch failed",
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "ok": false,
+    "reason": "fetch failed"
+  },
+  "missionshakti-portal": {
+    "slug": "missionshakti-portal",
+    "requested_url": "https://missionshakti.wcd.gov.in/",
+    "fetched_at": "2026-12-26T14:03:02.937Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://missionshakti.wcd.gov.in/",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 118,
+    "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+    "file": "data/raw/missionshakti-portal.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "rbi-lrs-master-dir": {
+    "slug": "rbi-lrs-master-dir",
+    "requested_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10158",
+    "fetched_at": "2026-12-26T14:03:03.071Z",
+    "robots": {
+      "robots_status": 418,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10158",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 81084,
+    "sha256": "bcc4bad60d198429e9717587207579043c361b09ff33633dac3cc3f0fcb25060",
+    "file": "data/raw/rbi-lrs-master-dir.html",
+    "ok": true
+  },
+  "rbi-ref-rate-archive": {
+    "slug": "rbi-ref-rate-archive",
+    "requested_url": "https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx",
+    "fetched_at": "2026-12-26T14:03:04.147Z",
+    "robots": {
+      "robots_status": 418,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 79605,
+    "sha256": "993918188ac792819b715a5af13440cb59ab9bc0dd3f47b48483edfa4cbd3d26",
+    "file": "data/raw/rbi-ref-rate-archive.html",
+    "ok": true
+  },
+  "fbil-home": {
+    "slug": "fbil-home",
+    "requested_url": "https://www.fbil.org.in/",
+    "fetched_at": "2026-12-26T14:03:04.335Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.fbil.org.in/",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 1519,
+    "sha256": "33f3cef1c98c119f6fa835ff39a9656d858a35137df93099d29565bb42b8f288",
+    "file": "data/raw/fbil-home.html",
+    "ok": false,
+    "reason": "Possible CAPTCHA / bot challenge detected"
+  },
+  "npci-home": {
+    "slug": "npci-home",
+    "requested_url": "https://www.npci.org.in/",
+    "fetched_at": "2026-12-26T14:03:04.420Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": "/",
+      "allowed": false
+    },
+    "ok": false,
+    "reason": "Disallowed by robots.txt rule: /"
+  },
+  "mea-vffin": {
+    "slug": "mea-vffin",
+    "requested_url": "https://www.mea.gov.in/vffin",
+    "fetched_at": "2026-12-26T14:03:04.460Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.mea.gov.in/vffin",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 103455,
+    "sha256": "a3801d125c9e8c28f873f15e6e26756f4ee90896f93fe59186c99934163017f2",
+    "file": "data/raw/mea-vffin.html",
+    "ok": true
+  },
+  "indianvisaonline-home": {
+    "slug": "indianvisaonline-home",
+    "requested_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+    "fetched_at": "2026-12-26T14:03:05.700Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+    "content_type": "text/html",
+    "last_modified": "Thu, 24 Dec 2026 12:01:03 GMT",
+    "bytes": 211027,
+    "sha256": "c29ae62637172c73553b5e73b6f324e22b0c2c597146f90da5ee25ce9e096dfd",
+    "file": "data/raw/indianvisaonline-home.html",
+    "ok": true
+  },
+  "boi-home": {
+    "slug": "boi-home",
+    "requested_url": "https://boi.gov.in/",
+    "fetched_at": "2026-12-26T14:03:07.041Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 404,
+    "final_url": "https://boi.gov.in/",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 719,
+    "sha256": "fc73340eda6feb568541db47e9cfeadcded5f32771ca2cbee4e64b6188498860",
+    "file": "data/raw/boi-home.html",
+    "ok": false,
+    "reason": "HTTP 404 Not Found"
+  },
+  "ilp-nagaland": {
+    "slug": "ilp-nagaland",
+    "requested_url": "https://ilp.nagaland.gov.in/",
+    "fetched_at": "2026-12-26T14:03:07.267Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://ilp.nagaland.gov.in/",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 66591,
+    "sha256": "2227c7f186ff5c6753573d628be6a80a02871977224436ec48eb909e618d06fe",
+    "file": "data/raw/ilp-nagaland.html",
+    "ok": true
+  },
+  "ilp-mizoram": {
+    "slug": "ilp-mizoram",
+    "requested_url": "https://ilp.mizoram.gov.in/",
+    "fetched_at": "2026-12-26T14:03:07.867Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://ilp.mizoram.gov.in/",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 1709,
+    "sha256": "4e26eba1f2d9a03a757d67634a3fc2b09e24b2d96282698fcc7f0c33f8132c3c",
+    "file": "data/raw/ilp-mizoram.html",
+    "ok": true
+  },
+  "eilp-arunachal": {
+    "slug": "eilp-arunachal",
+    "requested_url": "https://www.eilp.arunachal.gov.in/",
+    "fetched_at": "2026-12-26T14:03:08.001Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.eilp.arunachal.gov.in/",
+    "content_type": "text/html;charset=UTF-8",
+    "last_modified": null,
+    "bytes": 66724,
+    "sha256": "204b612d8bfb49bd8cfa4357ebfd46a4939152f4bc5f6495d71de5acea721a4e",
+    "file": "data/raw/eilp-arunachal.html",
+    "ok": true
+  },
+  "uk-visitor-visa": {
+    "slug": "uk-visitor-visa",
+    "requested_url": "https://www.gov.uk/standard-visitor",
+    "fetched_at": "2026-12-26T14:03:08.495Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": "/*/print$",
+      "allowed": false
+    },
+    "ok": false,
+    "reason": "Disallowed by robots.txt rule: /*/print$"
+  },
+  "uk-visitor-fees": {
+    "slug": "uk-visitor-fees",
+    "requested_url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+    "fetched_at": "2026-12-26T14:03:08.527Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": "/*/print$",
+      "allowed": false
+    },
+    "ok": false,
+    "reason": "Disallowed by robots.txt rule: /*/print$"
+  },
+  "ica-singapore-vftf": {
+    "slug": "ica-singapore-vftf",
+    "requested_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+    "fetched_at": "2026-12-26T14:03:08.527Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements/visa-free-transit-facility",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": "Sat, 26 Dec 2026 03:09:25 GMT",
+    "bytes": 310172,
+    "sha256": "687136f6cac10fde654fb892eaa14392992d79191b558ae3ea0f0ee3534ef438",
+    "file": "data/raw/ica-singapore-vftf.html",
+    "ok": true
+  },
+  "france-visas-home": {
+    "slug": "france-visas-home",
+    "requested_url": "https://france-visas.gouv.fr/en/web/france-visas/tourist-or-private-visit",
+    "fetched_at": "2026-12-26T14:03:08.852Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://france-visas.gouv.fr/en/web/france-visas/tourist-or-private-visit",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 21764,
+    "sha256": "339b22c2c4772b0e9529fee93e6566d4680a4e667f338972380d0a666646198a",
+    "file": "data/raw/france-visas-home.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "thaievisa-home": {
+    "slug": "thaievisa-home",
+    "requested_url": "https://www.thaievisa.go.th/",
+    "fetched_at": "2026-12-26T14:03:10.145Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "http://www.thaievisa.go.th/website_maintenance",
+    "content_type": "text/html",
+    "last_modified": "Fri, 25 Dec 2026 16:35:31 GMT",
+    "bytes": 3701,
+    "sha256": "27dda88b4a7b8b36be97130764fe734e3c0baee809d7e9647d74b36bb9d83b3c",
+    "file": "data/raw/thaievisa-home.html",
+    "ok": true
+  },
+  "uae-tourist-visa": {
+    "slug": "uae-tourist-visa",
+    "requested_url": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/tourist-visa",
+    "fetched_at": "2026-12-26T14:03:11.015Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 404,
+    "final_url": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/tourist-visa",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 8850,
+    "sha256": "2926b13ee828f7baec6be33f48aafc743a3a31c5c1cab12414a612f7e6af424e",
+    "file": "data/raw/uae-tourist-visa.html",
+    "ok": false,
+    "reason": "HTTP 404 Not Found"
+  },
+  "moca-passenger-charter": {
+    "slug": "moca-passenger-charter",
+    "requested_url": "https://www.civilaviation.gov.in/en/passenger-charter-rights",
+    "fetched_at": "2026-12-26T14:03:19.185Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://www.civilaviation.gov.in/en/passenger-charter-rights",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 419,
+    "sha256": "d3762eedee20cccc5d618b8247573eb6a456efaa75937c65c9b423ee1cfe4faa",
+    "file": "data/raw/moca-passenger-charter.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "airsewa-home": {
+    "slug": "airsewa-home",
+    "requested_url": "https://airsewa.gov.in/",
+    "fetched_at": "2026-12-26T14:03:19.289Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://airsewa.gov.in/",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": "Thu, 02 Jul 2026 09:50:30 GMT",
+    "bytes": 4022,
+    "sha256": "1ffee23a4828d0179da7173306e95e0aff4cc0135d8267be6341ebefeb0b100b",
+    "file": "data/raw/airsewa-home.html",
+    "ok": true
+  },
+  "icao-montreal-2024": {
+    "slug": "icao-montreal-2024",
+    "requested_url": "https://www.icao.int/secretariat/legal/Pages/2024-Review-of-Limits-of-Liability.aspx",
+    "fetched_at": "2026-12-26T14:03:19.497Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://www.icao.int/secretariat/legal/Pages/2024-Review-of-Limits-of-Liability.aspx",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 5779,
+    "sha256": "c2a3bfe06588dc554800fcad4d8e6462b560e80b674434268792d3514a3455b3",
+    "file": "data/raw/icao-montreal-2024.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "dgca-home": {
+    "slug": "dgca-home",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/",
+    "fetched_at": "2026-12-26T14:03:19.628Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/",
+    "content_type": "text/html;charset=utf-8",
+    "last_modified": null,
+    "bytes": 433246,
+    "sha256": "189e44112fc83d4d2b6a1567bd6f4520b772e4b7064111d8c01cab13530438c4",
+    "file": "data/raw/dgca-home.html",
+    "ok": true
+  },
+  "flightaware-pricing": {
+    "slug": "flightaware-pricing",
+    "requested_url": "https://www.flightaware.com/commercial/aeroapi/",
+    "fetched_at": "2026-12-26T14:03:29.799Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.flightaware.com/commercial/aeroapi/",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 727893,
+    "sha256": "faf59baa34b8f7913bacefee9a56238853e8a5ed951431854d3298727f21fefc",
+    "file": "data/raw/flightaware-pricing.html",
+    "ok": true
+  },
+  "aviationstack-pricing": {
+    "slug": "aviationstack-pricing",
+    "requested_url": "https://aviationstack.com/pricing",
+    "fetched_at": "2026-12-26T14:03:30.511Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://aviationstack.com/pricing",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": "Sat, 26 Dec 2026 14:03:32 GMT",
+    "bytes": 193202,
+    "sha256": "a05c550a9200a128c5d7b57a466da6480908162a11be90f5aa629a3e46d2b8ea",
+    "file": "data/raw/aviationstack-pricing.html",
+    "ok": true
+  },
+  "opensky-api-terms": {
+    "slug": "opensky-api-terms",
+    "requested_url": "https://opensky-network.org/about/terms-of-use",
+    "fetched_at": "2026-12-26T14:03:32.301Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://opensky-network.org/about/terms-of-use",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 146,
+    "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+    "file": "data/raw/opensky-api-terms.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "irdai-home": {
+    "slug": "irdai-home",
+    "requested_url": "https://irdai.gov.in/",
+    "fetched_at": "2026-12-26T14:03:33.015Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": "/",
+      "allowed": false
+    },
+    "ok": false,
+    "reason": "Disallowed by robots.txt rule: /"
+  },
+  "bima-bharosa": {
+    "slug": "bima-bharosa",
+    "requested_url": "https://bimabharosa.irdai.gov.in/",
+    "fetched_at": "2026-12-26T14:03:33.099Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://bimabharosa.irdai.gov.in/",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 69770,
+    "sha256": "ca039845cccb783a80ae037d342cb4b56dd7559acc7a6c28da828cb944508054",
+    "file": "data/raw/bima-bharosa.html",
+    "ok": true
+  },
+  "indianvisa-etourist-fee-pdf": {
+    "slug": "indianvisa-etourist-fee-pdf",
+    "requested_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "fetched_at": "2026-12-26T14:04:29.708Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Tue, 15 Dec 2026 05:50:16 GMT",
+    "bytes": 561734,
+    "sha256": "9d421607c20f6a810113a982625170f720bc20bc08b2c8c793a6303e66cbe9f5",
+    "file": "data/raw/indianvisa-etourist-fee-pdf.pdf",
+    "ok": true
+  },
+  "indianvisa-etv-revised-fee-pdf": {
+    "slug": "indianvisa-etv-revised-fee-pdf",
+    "requested_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "fetched_at": "2026-12-26T14:04:31.400Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://indianvisaonline.gov.in/evisa/images/eTV_revised_fee_final.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Tue, 15 Dec 2026 05:50:16 GMT",
+    "bytes": 542280,
+    "sha256": "bba19619ec91a5a0accb14a94edadb29a664791f22ebf5e2c521a6bc240e8260",
+    "file": "data/raw/indianvisa-etv-revised-fee-pdf.pdf",
+    "ok": true
+  },
+  "rbi-lrs-md-10192": {
+    "slug": "rbi-lrs-md-10192",
+    "requested_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10192",
+    "fetched_at": "2026-12-26T14:04:31.620Z",
+    "robots": {
+      "robots_status": 418,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10192",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 176638,
+    "sha256": "384d96a79d1e3344ca5abd52a6f7cf138f9de87fa09be0834868b38f4ea7c2be",
+    "file": "data/raw/rbi-lrs-md-10192.html",
+    "ok": true
+  },
+  "rbi-lrs-md-10193": {
+    "slug": "rbi-lrs-md-10193",
+    "requested_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10193",
+    "fetched_at": "2026-12-26T14:04:32.438Z",
+    "robots": {
+      "robots_status": 418,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10193",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 269235,
+    "sha256": "f9b1aebb4328590f4bc2c86062353c774d6d41fc4194d98abd35f0248abaf8b2",
+    "file": "data/raw/rbi-lrs-md-10193.html",
+    "ok": true
+  },
+  "rbi-faq-lrs": {
+    "slug": "rbi-faq-lrs",
+    "requested_url": "https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx?Id=1834",
+    "fetched_at": "2026-12-26T14:04:33.343Z",
+    "robots": {
+      "robots_status": 418,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx?Id=1834",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 90885,
+    "sha256": "9f577761aa66c995ec546e2df9c1d33bc1c69c021908c7f9e33897f06171ef83",
+    "file": "data/raw/rbi-faq-lrs.html",
+    "ok": true
+  },
+  "rbi-faq-forex": {
+    "slug": "rbi-faq-forex",
+    "requested_url": "https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx?Id=1287",
+    "fetched_at": "2026-12-26T14:04:33.499Z",
+    "robots": {
+      "robots_status": 418,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.rbi.org.in/commonman/English/Scripts/FAQs.aspx?Id=1287",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 61965,
+    "sha256": "428eb3c23e8601383b00609c4c99798705bc175bf279e6b6674e3a1c20d029ad",
+    "file": "data/raw/rbi-faq-forex.html",
+    "ok": true
+  },
+  "wcdcommpune-home": {
+    "slug": "wcdcommpune-home",
+    "requested_url": "https://www.wcdcommpune.com/",
+    "fetched_at": "2026-12-26T14:04:33.670Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.wcdcommpune.com/",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 27704,
+    "sha256": "25f072fa7ae4aa9cecebff4dedff0b1df34e8abe4e80f4c30ecebac6c00a7345",
+    "file": "data/raw/wcdcommpune-home.html",
+    "ok": true
+  },
+  "pmc-home": {
+    "slug": "pmc-home",
+    "requested_url": "https://www.pmc.gov.in/en/women-child-welfare",
+    "fetched_at": "2026-12-26T14:04:34.126Z",
+    "robots": {
+      "robots_status": "error:fetch failed",
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "ok": false,
+    "reason": "fetch failed"
+  },
+  "myscheme-whl": {
+    "slug": "myscheme-whl",
+    "requested_url": "https://www.myscheme.gov.in/schemes/whl",
+    "fetched_at": "2026-12-26T14:04:34.351Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.myscheme.gov.in/schemes/whl",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 41106,
+    "sha256": "5998731978caf8bef00b462635dcecaa9f98b70a023a9276fb516cd66d570d06",
+    "file": "data/raw/myscheme-whl.html",
+    "ok": true
+  },
+  "dgca-car-list": {
+    "slug": "dgca-car-list",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/?page=4236/4206/servicename",
+    "fetched_at": "2026-12-26T14:04:34.417Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/?page=4236/4206/servicename",
+    "content_type": "text/html;charset=utf-8",
+    "last_modified": null,
+    "bytes": 433246,
+    "sha256": "1afe0df99d0d962e286e3649eb3ce473d6d467fa46f1bd690c9037b5c7a33d41",
+    "file": "data/raw/dgca-car-list.html",
+    "ok": true
+  },
+  "dgca-car-d3m-m4": {
+    "slug": "dgca-car-d3m-m4",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/?page=jsp/dgca/InventoryList/dataReports/aviationDataStatistics/car/D3M-M4.pdf",
+    "fetched_at": "2026-12-26T14:04:44.671Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/?page=jsp/dgca/InventoryList/dataReports/aviationDataStatistics/car/D3M-M4.pdf",
+    "content_type": "text/html;charset=utf-8",
+    "last_modified": null,
+    "bytes": 433246,
+    "sha256": "46d7fec2b61c432520b2ccf34f37147404851b9664da371fb343f19f4b46e01f",
+    "file": "data/raw/dgca-car-d3m-m4.pdf",
+    "ok": true
+  },
+  "dgca-car-m4-direct": {
+    "slug": "dgca-car-m4-direct",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/jsp/dgca/homePage/viewPDF.jsp?page=InventoryList/headerblock/d3m/D3M-M4.pdf",
+    "fetched_at": "2026-12-26T14:04:54.950Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/jsp/dgca/homePage/viewPDF.jsp?page=InventoryList/headerblock/d3m/D3M-M4.pdf",
+    "content_type": "text/html;charset=UTF-8",
+    "last_modified": null,
+    "bytes": 13335,
+    "sha256": "34ab7bebf9997b762290456005465b20226e8e61ead09db22a9445144623a463",
+    "file": "data/raw/dgca-car-m4-direct.pdf",
+    "ok": true
+  },
+  "hdfc-bank-in-debit": {
+    "slug": "hdfc-bank-in-debit",
+    "requested_url": "https://www.hdfc.bank.in/debit-cards/fees-and-charges",
+    "fetched_at": "2026-12-26T14:04:54.989Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 404,
+    "final_url": "https://www.hdfc.bank.in/debit-cards/fees-and-charges",
+    "content_type": "text/html",
+    "last_modified": "Tue, 12 May 2026 12:06:04 GMT",
+    "bytes": 23642,
+    "sha256": "9f567e94b6b82a90e03c3ee5c1d680d9e04c6cd32ad3f5e5ee904a57e84a2aca",
+    "file": "data/raw/hdfc-bank-in-debit.html",
+    "ok": false,
+    "reason": "HTTP 404 Not Found"
+  },
+  "icici-bank-in-debit": {
+    "slug": "icici-bank-in-debit",
+    "requested_url": "https://www.icici.bank.in/personal-banking/cards/debit-card/fees-and-charges",
+    "fetched_at": "2026-12-26T14:04:55.099Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 404,
+    "final_url": "https://www.icici.bank.in/personal-banking/cards/debit-card/fees-and-charges",
+    "content_type": "text/html;charset=utf-8",
+    "last_modified": null,
+    "bytes": 317017,
+    "sha256": "15a3da785b62ebdeac5b355d557f0fa61cdbabf4ee96b7943b1d9d1fe8537e3d",
+    "file": "data/raw/icici-bank-in-debit.html",
+    "ok": false,
+    "reason": "HTTP 404 Not Found"
+  },
+  "sbi-travelcard-fees": {
+    "slug": "sbi-travelcard-fees",
+    "requested_url": "https://www.sbitravelcard.com/images/Schedule%20of%20Charges.pdf",
+    "fetched_at": "2026-12-26T14:04:55.427Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 404,
+    "final_url": "https://www.sbitravelcard.com/images/Schedule%20of%20Charges.pdf",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 3210,
+    "sha256": "dceaf2acb1591843684d53dd264f059ce989362d9bd6de71a4118d7177eb63dc",
+    "file": "data/raw/sbi-travelcard-fees.pdf",
+    "ok": false,
+    "reason": "HTTP 404 Not Found"
+  },
+  "hdfcergo-travel-wording": {
+    "slug": "hdfcergo-travel-wording",
+    "requested_url": "https://www.hdfcergo.com/docs/default-source/downloads/policy-wordings/travel/travel-insurance-policy-wording.pdf",
+    "fetched_at": "2026-12-26T14:04:57.275Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": "/docs/",
+      "allowed": false
+    },
+    "ok": false,
+    "reason": "Disallowed by robots.txt rule: /docs/"
+  },
+  "icicilombard-travel-wording": {
+    "slug": "icicilombard-travel-wording",
+    "requested_url": "https://www.icicilombard.com/docs/default-source/policy-wordings/international-travel-insurance-policy-wording.pdf",
+    "fetched_at": "2026-12-26T14:04:57.373Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://www.icicilombard.com/docs/default-source/policy-wordings/international-travel-insurance-policy-wording.pdf",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 497,
+    "sha256": "97e395fcb4e1a6e8921e025ed6d4d82083a5c0fda5b0355944b616f1fd3662a0",
+    "file": "data/raw/icicilombard-travel-wording.pdf",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "tataaig-travel-wording": {
+    "slug": "tataaig-travel-wording",
+    "requested_url": "https://www.tataaig.com/s3/Travel_Guard_Policy_Wording_8b9f2c7f19.pdf",
+    "fetched_at": "2026-12-26T14:04:57.478Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://www.tataaig.com/s3/Travel_Guard_Policy_Wording_8b9f2c7f19.pdf",
+    "content_type": "application/xml",
+    "last_modified": null,
+    "bytes": 263,
+    "sha256": "5c9653012ee2cba88050890f5613e629c6e9d9a73323fab2b772e755453884eb",
+    "file": "data/raw/tataaig-travel-wording.pdf",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "dgca-car-m4-official": {
+    "slug": "dgca-car-m4-official",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "fetched_at": "2026-12-26T14:05:31.001Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "content_type": "application/pdf",
+    "last_modified": null,
+    "bytes": 285108,
+    "sha256": "3b4b50844edc6a46099cce3b94626d29b03f90ccc61318aa1aa2db6d0fa3ff4a",
+    "file": "data/raw/dgca-car-m4-official.pdf",
+    "ok": true
+  },
+  "dgca-zero-bag-official": {
+    "slug": "dgca-zero-bag-official",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=8edr%2BHRFSO4nHa2BHB3poQ%3D%3D",
+    "fetched_at": "2026-12-26T14:05:31.505Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=8edr%2BHRFSO4nHa2BHB3poQ%3D%3D",
+    "content_type": "application/pdf",
+    "last_modified": null,
+    "bytes": 1514365,
+    "sha256": "d79d89f6c29362844ddd61779af0564e7a2c16e94cecc60fcc2db43c8c472791",
+    "file": "data/raw/dgca-zero-bag-official.pdf",
+    "ok": true
+  },
+  "hdfcergo-travel-pdf": {
+    "slug": "hdfcergo-travel-pdf",
+    "requested_url": "https://www.hdfcergo.com/documents/downloads/policywordings/TravelInsurance.pdf",
+    "fetched_at": "2026-12-26T14:05:31.859Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.hdfcergo.com/documents/downloads/policywordings/TravelInsurance.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Tue, 05 Sep 2017 05:20:22 GMT",
+    "bytes": 233233,
+    "sha256": "acc021a837db48c098cf218d3f2e01cbb6e90e12be69d52ce54da87919f38222",
+    "file": "data/raw/hdfcergo-travel-pdf.pdf",
+    "ok": true
+  },
+  "icicilombard-travel-pdf": {
+    "slug": "icicilombard-travel-pdf",
+    "requested_url": "https://www.icicilombard.com/docs/default-source/policy-wordings-product-brochure/international-travel-insurance-policy-wording.pdf",
+    "fetched_at": "2026-12-26T14:05:32.153Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://www.icicilombard.com/docs/default-source/policy-wordings-product-brochure/international-travel-insurance-policy-wording.pdf",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 522,
+    "sha256": "c6541ee163bf9a81833921385ca39330901ccd0d943e878507e7e9eed02fc81d",
+    "file": "data/raw/icicilombard-travel-pdf.pdf",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "tataaig-travel-pdf": {
+    "slug": "tataaig-travel-pdf",
+    "requested_url": "https://www.tataaig.com/s3/tata_aig_travel_insurance_international_policy_wording_v5_6_3_2026_compressed_6624bca1ef.pdf",
+    "fetched_at": "2026-12-26T14:05:32.484Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.tataaig.com/s3/tata_aig_travel_insurance_international_policy_wording_v5_6_3_2026_compressed_6624bca1ef.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Thu, 16 Apr 2026 12:50:16 GMT",
+    "bytes": 5552560,
+    "sha256": "e31cc290df2b8aeda28ed034e2149d900df148535dfcc17c8537026e2137b342",
+    "file": "data/raw/tataaig-travel-pdf.pdf",
+    "ok": true
+  },
+  "bajaj-travel-ace-pdf": {
+    "slug": "bajaj-travel-ace-pdf",
+    "requested_url": "https://www.bajajallianz.com/download-documents/travel-insurance/Travel-Ace/Travel-Ace-Policy-Wordings.pdf",
+    "fetched_at": "2026-12-26T14:05:33.799Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.bajajgeneralinsurance.com/download-documents/travel-insurance/Travel-Ace/Travel-Ace-Policy-Wordings.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Mon, 13 Oct 2025 04:31:08 GMT",
+    "bytes": 4989160,
+    "sha256": "455b86bf35d7fc61d47ae38c4c6e9caa86a4fdab52646eed5498f39fc75daedb",
+    "file": "data/raw/bajaj-travel-ace-pdf.pdf",
+    "ok": true
+  },
+  "hdfc-moneyback-fees-pdf": {
+    "slug": "hdfc-moneyback-fees-pdf",
+    "requested_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/debit-cards/moneyback-debit-card/pdfs/15march-fees-charges.pdf",
+    "fetched_at": "2026-12-26T14:05:34.371Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/debit-cards/moneyback-debit-card/pdfs/15march-fees-charges.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Wed, 16 Apr 2025 17:36:10 GMT",
+    "bytes": 145803,
+    "sha256": "6a5c5e436522b98446735071130295b21f22a0fca476e660f71eef9d6a0698b8",
+    "file": "data/raw/hdfc-moneyback-fees-pdf.pdf",
+    "ok": true
+  },
+  "icici-schedule-charges": {
+    "slug": "icici-schedule-charges",
+    "requested_url": "https://www.icici.bank.in/personal-banking/cards/debit-card/schedule-charges",
+    "fetched_at": "2026-12-26T14:05:34.471Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.icici.bank.in/personal-banking/cards/debit-card/schedule-charges",
+    "content_type": "text/html;charset=utf-8",
+    "last_modified": null,
+    "bytes": 1051845,
+    "sha256": "8719e75c40856abca4ed2644e4364cb88285336cc1377927f45bc926e1a6b496",
+    "file": "data/raw/icici-schedule-charges.html",
+    "ok": true
+  },
+  "sbi-travelcard-limits": {
+    "slug": "sbi-travelcard-limits",
+    "requested_url": "https://sbitravelcard.com/fees-and-limits",
+    "fetched_at": "2026-12-26T14:05:34.544Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://sbitravelcard.com/fees-and-limits",
+    "content_type": "text/html; charset=utf-8",
+    "last_modified": null,
+    "bytes": 20546,
+    "sha256": "678054e34850a1db7dc5ff92915dc2c5ce6189817d74c88931275f0e306bd5cf",
+    "file": "data/raw/sbi-travelcard-limits.html",
+    "ok": false,
+    "reason": "Possible CAPTCHA / bot challenge detected"
+  },
+  "mh-wcd-women-hub-pdf": {
+    "slug": "mh-wcd-women-hub-pdf",
+    "requested_url": "https://womenchild.maharashtra.gov.in/sites/default/files/inline-files/Women_Hub_Contact_details.pdf",
+    "fetched_at": "2026-12-26T14:05:37.800Z",
+    "robots": {
+      "robots_status": "error:fetch failed",
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "ok": false,
+    "reason": "fetch failed"
+  },
+  "dgca-car-m2-official": {
+    "slug": "dgca-car-m2-official",
+    "requested_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=NEYrfyUarqXt9W7QigEe3Q%3D%3D&baseLocale=en_US",
+    "fetched_at": "2026-12-26T14:05:51.701Z",
+    "robots": {
+      "robots_status": 404,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=NEYrfyUarqXt9W7QigEe3Q%3D%3D&baseLocale=en_US",
+    "content_type": "application/pdf",
+    "last_modified": null,
+    "bytes": 228335,
+    "sha256": "6d4bb7211e89fadb96e8a9baa9f319c6907acff43aa76fc7a3107370024171eb",
+    "file": "data/raw/dgca-car-m2-official.pdf",
+    "ok": true
+  },
+  "incometax-tcs-2026-pdf": {
+    "slug": "incometax-tcs-2026-pdf",
+    "requested_url": "https://www.incometaxindia.gov.in/documents/20117/42998/Tax-Collection-at-Source-TCS_2026-01-19_06-07-07_032f98_en.pdf/559b833b-b571-7608-835e-62b913d4c3a6",
+    "fetched_at": "2026-12-26T14:05:52.347Z",
+    "robots": {
+      "robots_status": 403,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://www.incometaxindia.gov.in/documents/20117/42998/Tax-Collection-at-Source-TCS_2026-01-19_06-07-07_032f98_en.pdf/559b833b-b571-7608-835e-62b913d4c3a6",
+    "content_type": "text/html",
+    "last_modified": null,
+    "bytes": 588,
+    "sha256": "7127ec8d6e00df996ed817591eb546f9f50b357baba29cf22bd4e302b612d1c9",
+    "file": "data/raw/incometax-tcs-2026-pdf.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "uk-homeoffice-inr-fees": {
+    "slug": "uk-homeoffice-inr-fees",
+    "requested_url": "https://visa-fees.homeoffice.gov.uk/y/india/inr/visit/all",
+    "fetched_at": "2026-12-26T14:05:52.459Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 403,
+    "final_url": "https://visa-fees.homeoffice.gov.uk/y/india/inr/visit/all",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified": null,
+    "bytes": 5678,
+    "sha256": "f7d9ab586f9f38eebe90cb3d93610ba070f9a0e1fad20515225e9e177e6d8fda",
+    "file": "data/raw/uk-homeoffice-inr-fees.html",
+    "ok": false,
+    "reason": "HTTP 403 Forbidden"
+  },
+  "npci-circular-177a": {
+    "slug": "npci-circular-177a",
+    "requested_url": "https://www.npci.org.in/uploads/Circular_177_A_Addendum_to_UPI_Global_Acceptance_Limits_and_Country_Code_Enablement_7b0176ab5c.pdf",
+    "fetched_at": "2026-12-26T14:05:53.098Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": "/",
+      "allowed": false
+    },
+    "ok": false,
+    "reason": "Disallowed by robots.txt rule: /"
+  },
+  "godigit-happy-traveller-pdf": {
+    "slug": "godigit-happy-traveller-pdf",
+    "requested_url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/travel/policy-wordings-digit-happy-traveller-plan.pdf",
+    "fetched_at": "2026-12-26T14:06:33.430Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/travel/policy-wordings-digit-happy-traveller-plan.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Wed, 23 Dec 2026 14:41:28 GMT",
+    "bytes": 5280413,
+    "sha256": "346d116ffcfe0a76e114404027ac5123a04cc6d7dc94efefb2414bd53442601d",
+    "file": "data/raw/godigit-happy-traveller-pdf.pdf",
+    "ok": true
+  }
+}
