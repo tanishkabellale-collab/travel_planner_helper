@@ -1,0 +1,962 @@
+[
+  {
+    "id": "flight-dgca_m4",
+    "feature": "#15",
+    "title": "DGCA CAR Section 3, Series M, Part IV (Issue I, 6 Aug 2010; Rev. 4, 25 Jan 2023; Effective 15 Feb 2023)",
+    "text": "DGCA CAR Section 3, Series M, Part IV (Issue I, 6 Aug 2010; Rev. 4, 25 Jan 2023; Effective 15 Feb 2023). ",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:31.001Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-dgca_m2",
+    "feature": "#15",
+    "title": "DGCA CAR Section 3, Series M, Part II (Ticket Refunds; header shows 22 May 2008 / Feb 2019; signed by Faiz Ahmed Kidwai)",
+    "text": "DGCA CAR Section 3, Series M, Part II (Ticket Refunds; header shows 22 May 2008 / Feb 2019; signed by Faiz Ahmed Kidwai). PDF page 1 states 22 May 2008, pages 2-3 header states Feb 2019, and text contains the 48-hour look-in option and 24-hour name correction clauses signed by DG Faiz Ahmed Kidwai.",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=NEYrfyUarqXt9W7QigEe3Q%3D%3D&baseLocale=en_US",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:51.701Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-airsewa",
+    "feature": "#15",
+    "title": "AirSewa Portal (Ministry of Civil Aviation grievance portal)",
+    "text": "AirSewa Portal (Ministry of Civil Aviation grievance portal). ",
+    "source_url": "https://airsewa.gov.in/",
+    "publisher": "Ministry of Civil Aviation, Government of India",
+    "checked_at": "2026-12-26T14:03:19.289Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-montreal_convention",
+    "feature": "#15",
+    "title": "Montreal Convention 1999, Article 22(2) (2024 ICAO review effective 28 Dec 2024)",
+    "text": "Montreal Convention 1999, Article 22(2) (2024 ICAO review effective 28 Dec 2024). Direct ICAO page fetch returned HTTP 403 Forbidden (NOT OBTAINED as raw file). Secondary search references cite 1,519 SDR baggage limit effective 28 Dec 2024; verify directly on ICAO or airline Conditions of Carriage.",
+    "source_url": "https://www.icao.int/secretariat/legal/Pages/2024-Review-of-Limits-of-Liability.aspx",
+    "publisher": "International Civil Aviation Organization (ICAO)",
+    "checked_at": null,
+    "status": "needs_verification"
+  },
+  {
+    "id": "flight-denied-boarding-1h-24h",
+    "feature": "#15",
+    "title": "Denied boarding compensation (1-24h alternate flight)",
+    "text": "DGCA CAR M4 Para 3.2.2(a): If boarding is denied involuntarily and alternate flight departs within 24 hours (but after 1 hour), airline must pay 200% of booked one-way basic fare plus airline fuel charge, capped at INR 10,000.",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:31.001Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-denied-boarding-gt24h",
+    "feature": "#15",
+    "title": "Denied boarding compensation (>24h or passenger declines)",
+    "text": "DGCA CAR M4 Para 3.2.2(b)-(c): Alternate flight >24 hours later or passenger declines alternate flight entitles full refund (if declined) plus 400% of booked one-way basic fare plus fuel charge, capped at INR 20,000.",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:31.001Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-cancel-lt24h",
+    "feature": "#15",
+    "title": "Cancellation <24h notice compensation",
+    "text": "DGCA CAR M4 Para 3.3.2: Less than 24 hours notice (or missed same-ticket connection) entitles alternate flight or full refund plus INR 5,000 (<=1h block), INR 7,500 (>1-2h), or INR 10,000 (>2h) or basic+fuel whichever is less, except force majeure (Para 3.3.4) or missing contact details (Para 3.3.3).",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:31.001Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-delay-meals-hotel",
+    "feature": "#15",
+    "title": "Flight delay meals and hotel rules",
+    "text": "DGCA CAR M4 Para 3.4.1-3.4.3: Meals/refreshments at 2h (<=2.5h block), 3h (2.5-5h), or 4h (>5h). Domestic >6h delay offers alternate flight within 6h or full refund. >24h delay or >6h between 20:00 and 03:00 requires free hotel accommodation with transfers.",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:31.001Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-downgrade",
+    "feature": "#15",
+    "title": "Involuntary class downgrade reimbursement",
+    "text": "DGCA CAR M4 Para 3.5.1: Domestic 75% of ticket cost including taxes; international 30% (<=1500 km), 50% (1500-3500 km), 75% (>3500 km).",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:31.001Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-refund-timelines",
+    "feature": "#15",
+    "title": "Airline ticket refund timelines",
+    "text": "DGCA CAR M2 Para 3(a)-(c): Credit card refund within 7 days; cash refund immediately at office; travel agent/portal refund completed within 21 working days. Statutory taxes and UDF/ADF/PSF are always refundable even on non-refundable fares (Para 3(d)).",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=NEYrfyUarqXt9W7QigEe3Q%3D%3D&baseLocale=en_US",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:51.701Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "flight-lookin-48h",
+    "feature": "#15",
+    "title": "48-hour look-in option and 24-hour name correction",
+    "text": "DGCA CAR M2 Para 3(e) & 3(l): Free cancel/amend within 48 hours of direct airline website booking (not if departure <5d domestic or <15d international). Same-person spelling error fix free within 24 hours on direct bookings.",
+    "source_url": "https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&attachId=NEYrfyUarqXt9W7QigEe3Q%3D%3D&baseLocale=en_US",
+    "publisher": "Directorate General of Civil Aviation (DGCA), Government of India",
+    "checked_at": "2026-12-26T14:05:51.701Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "uk-standard-visitor-in",
+    "feature": "#14",
+    "title": "Visa/Permit: India to United Kingdom (tourism)",
+    "text": "India to United Kingdom: Stay limit: Up to 6 months. Fee: GBP 135 (6-month Standard Visitor). Documents: Valid passport for the whole stay; Online Standard Visitor visa application; Proof of permitted activities and supporting documents (check GOV.UK guidance). Notes: Applies to tourism, visiting family/friends, and permitted short activities.",
+    "source_url": "https://www.gov.uk/standard-visitor",
+    "publisher": "UK Government (GOV.UK)",
+    "checked_at": "2026-12-26T14:03:08.495Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "sg-entry-india",
+    "feature": "#14",
+    "title": "Visa/Permit: India to Singapore (tourism)",
+    "text": "India to Singapore: Stay limit: Determined on arrival (Short-Term Visit Pass); apply for entry visa within 30 days prior to arrival. Fee: Unknown (not confirmed in fetched HTML; verify via ICA portal or authorised agent). Documents: Valid passport; Entry visa submitted through Singapore Overseas Mission or authorised visa agent; SG Arrival Card with Electronic Health Declaration. Notes: 96-hour Visa Free Transit Facility (VFTF) may apply if holding a valid visa/long-term pass from Australia, Canada, Germany, Japan, New Zealand, Switzerland, UK, or USA and departing within 96 hours by air or sea.",
+    "source_url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements/visa-detail-page/india",
+    "publisher": "Immigration & Checkpoints Authority (ICA), Singapore",
+    "checked_at": "2026-12-26T00:00:00.000Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "in-ilp-nagaland",
+    "feature": "#14",
+    "title": "Visa/Permit: India (Domestic) to Nagaland (tourism)",
+    "text": "India (Domestic) to Nagaland: Stay limit: Unknown (depends on permit category selected on portal). Fee: Unknown (login/application flow required on official portal). Documents: Valid government photo ID; Passport-size photograph; Online ILP application on official portal. Notes: Official Nagaland ILP portal fetched HTTP 200. Exact fee table requires live form selection.",
+    "source_url": "https://ilp.nagaland.gov.in/",
+    "publisher": "Government of Nagaland",
+    "checked_at": "2026-12-26T14:03:07.267Z",
+    "status": "needs_verification"
+  },
+  {
+    "id": "in-ilp-arunachal",
+    "feature": "#14",
+    "title": "Visa/Permit: India (Domestic) to Arunachal Pradesh (tourism)",
+    "text": "India (Domestic) to Arunachal Pradesh: Stay limit: Unknown (depends on permit category selected on portal). Fee: Unknown (check official e-ILP portal during application). Documents: Valid government photo ID; Passport-size photograph; Online e-ILP application. Notes: Official Arunachal Pradesh e-ILP portal fetched HTTP 200.",
+    "source_url": "https://www.eilp.arunachal.gov.in/",
+    "publisher": "Government of Arunachal Pradesh",
+    "checked_at": "2026-12-26T14:03:08.001Z",
+    "status": "needs_verification"
+  },
+  {
+    "id": "in-ilp-mizoram",
+    "feature": "#14",
+    "title": "Visa/Permit: India (Domestic) to Mizoram (tourism)",
+    "text": "India (Domestic) to Mizoram: Stay limit: Unknown (JS-rendered portal; exact limits not extracted). Fee: Unknown. Documents: Valid government photo ID; Online application on official Mizoram ILP portal. Notes: Portal returned HTTP 200 shell (client-rendered HTML, 1.7 KB).",
+    "source_url": "https://ilp.mizoram.gov.in/",
+    "publisher": "Government of Mizoram",
+    "checked_at": "2026-12-26T14:03:07.867Z",
+    "status": "needs_verification"
+  },
+  {
+    "id": "mea-angola",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Angola",
+    "text": "Indian ordinary passport travelling to Angola (visa_on_arrival): Visa issued for 30 days on arrival.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-antigua-barbuda",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Antigua & Barbuda",
+    "text": "Indian ordinary passport travelling to Antigua & Barbuda (e_visa): E-Visa for 30 days (single entry) is issued for USD 100 for tourism purpose to Indian nationals (ordinary passports).",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-armenia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Armenia",
+    "text": "Indian ordinary passport travelling to Armenia (e_visa): Indian nationals holding ordinary passports can obtain visas to Republic of Armenia through the e- visa system, if they have the following mandatory documents: (i) Travel (Medical) Insurance (ii) A valid residence permit or valid visa issued by the EU and Schengen member states, the USA, Australia, New Zealand, the Republic of Korea, the UK, Canada, the RF, or Japan, or a valid residence permit issued by the United Arab Emirates, Saudi Arabia, Kuwait, Qatar, Bahrain or Oman. or (i) Travel (Medical) Insurance (ii) Air ticket reservation (with return**) Invitation provided by a party interested in the applicant&rsquo;s visit to the Republic of Armenia (local tourist agency, university, employer, other local companies, and entities). (iii) Proof of financial means (bank statement for the last 3 months, certificate of employment with salary, work contract, other proofs) N.B:- ** A one-way air ticket is sufficient for individuals arriving for educational or work purposes or under other justified cases ** The passport must be valid for the entire period of stay in Armenia.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-belarus",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Belarus",
+    "text": "Indian ordinary passport travelling to Belarus (e_visa): E-visa, single-entry, for a period not exceeding 30 days. Depending on the purpose of travel to Belarus, entry e-visas are issued for a business trip; participation in sporting, cultural, scientific, educational events and internships; private affairs; tourism.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-brazil",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Brazil",
+    "text": "Indian ordinary passport travelling to Brazil (embassy_visa): Brazil currently provides the e-Business Visa facility exclusively for business-related travel. Indian nationals intending to apply for an e-Business Visa are required to first complete the regular online visa application process. Thereafter, they must save the completed Online Visa Application Form in PDF format and digitally sign (e-Sign) the document through the DigiLocker application. Upon completion of the above-mentioned formalities, the signed application must be submitted to the Consulate General of Brazil in Mumbai through the e-Consular platform for further processing.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-burundi",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Burundi",
+    "text": "Indian ordinary passport travelling to Burundi (visa_on_arrival): eVisa application link: https://migration.gov.bi/Apply/step1/3 (Requisite Visa Fee collected on arrival at airport in Burundi)",
+    "source_url": "https://migration.gov.bi/Apply/step1/3",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-cambodia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Cambodia",
+    "text": "Indian ordinary passport travelling to Cambodia (unknown): Tourist Visa and Business Visa.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-cuba",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Cuba",
+    "text": "Indian ordinary passport travelling to Cuba (e_visa): Tourist e-visa is valid for a single entry to Cuba, for a stay of 90 days, extendable for 90 days. Apply at https://www.consular.cu",
+    "source_url": "https://www.consular.cu",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-djibouti",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Djibouti",
+    "text": "Indian ordinary passport travelling to Djibouti (e_visa): The eVisa application for tourism or business visa is open to everyone and can be applied on https://www.evisa.gouv.dj/applicant-api/#/home . For stays with a purpose other than tourism or business, it is imperative to apply for a visa at the nearest Djibouti embassy or consulate.",
+    "source_url": "https://www.evisa.gouv.dj/applicant-api/#/home",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-ecuador",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Ecuador",
+    "text": "Indian ordinary passport travelling to Ecuador (visa_free): Indian ordinary passport holders require a prior visa to enter Ecuador (Visa-Free and Visa-on-Arrival facilities are not available). Applicants must apply online for an e-Visa prior to travel through the official portal of the Ministry of Foreign Affairs and Human Mobility of Ecuador: https://serviciosdigitales.cancilleria.gob.ec/",
+    "source_url": "https://serviciosdigitales.cancilleria.gob.ec/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-egypt",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Egypt",
+    "text": "Indian ordinary passport travelling to Egypt (e_visa): Indian Citizens can apply for e-Visa to Egypt through the official e-Visa portal visa2egypt.gov.eg Purpose of Travel: Tourism only Application Process & Mandatory Documents: Complete and submit the e-Visa application form online. Upload a scanned copy of a valid passport along with a confirmed round-trip flight ticket. Upload a mandatory Guarantee Letter issued by an authorized Egyptian Tourism Company certifying that it is arranging the applicant&rsquo;s tour, accommodation, local transportation, etc.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-equatorial-guinea",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Equatorial Guinea",
+    "text": "Indian ordinary passport travelling to Equatorial Guinea (visa_free): Equatorial Guinea primarily offers a Standard e-Visa for Indian ordinary passport holders. This visa is valid for up to 90 days and permits a single entry. It covers both tourist and business travel purpose and Indian passport holders can apply at https://equatorialguinea-evisa.com. Visa free entry/Visa on Arrival facility is not provided by Equatorial Guinea",
+    "source_url": "https://equatorialguinea-evisa.com",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-eswatini",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Eswatini",
+    "text": "Indian ordinary passport travelling to Eswatini (e_visa): Eswatini has recently rolled-out their Online Visa Portal (https://evisa.gov.sz/) for issuing eVisas. The current eVisa provisions are as follows: Types of eVisa available: Tourist eVisa and Business eVisa eVisa validity: Single Entry within 90 days from the Date of Issuance; Stay of up to 30 days; Non-extendable",
+    "source_url": "https://evisa.gov.sz/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-ethiopia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Ethiopia",
+    "text": "Indian ordinary passport travelling to Ethiopia (visa_on_arrival): Ethiopia offers both an e-Tourist Visa and a Visa on Arrival (valid for 30 days) facility to Indian nationals (holding ordinary passport). For e-Tourist visa, Indian passport holders can apply at https://www.evisa.gov.et/ , it generally takes 3 working days for processing. Alternatively, Indian citizens (holding ordinary passport) may also obtain a Visa on Arrival at the Addis Ababa Bole International Airport by presenting a valid passport with at least six months' validity and paying the applicable visa fee.",
+    "source_url": "https://www.evisa.gov.et/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-georgia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Georgia",
+    "text": "Indian ordinary passport travelling to Georgia (e_visa): E-visa facility is available for Indian ordinary passport holders for short term visits of less than 90 days. They need to apply at www.evisa.gov.ge . Georgian e-Visa processing takes at least 5 working days.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-hong-kong",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Hong Kong",
+    "text": "Indian ordinary passport travelling to Hong Kong (e_visa): e-Visa facility is available for Indian nationals. They need to apply for Pre Arrival Registration (PAR). Upon successful PAR, a six-months duration, multiple visits, valid for 14 days is granted.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-kenya",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Kenya",
+    "text": "Indian ordinary passport travelling to Kenya (unknown): Regarding Kenya&rsquo;s Electronic Travel Authorisation (eTA) requirements for Indian nationals, effective 5 October 2026, the Government of Kenya mandates all non-Kenyan travellers staying in Kenya for less than 12 months (including minors) to hold an Inbound Travel Health Insurance issued through Kenya's approved system. Since Foreign travel health insurance policies are not accepted, travellers may get the mandatory local cover through official eCitizen/eTA platforms at www.etakenya.go.ke or www.insurance.ecitizen.go.ke.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-kuwait",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Kuwait",
+    "text": "Indian ordinary passport travelling to Kuwait (e_visa): e-Visa: Available for following categories E-Tourist Visa: with eligibility conditions for E-Tourist Visa E-Family Visa: with eligibility conditions for E-Family Visa E-Business Visa: with eligibility conditions for E-Business Visa E-Government Visa: with eligibility conditions for E-Government Visa",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-kyrgyzstan",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Kyrgyzstan",
+    "text": "Indian ordinary passport travelling to Kyrgyzstan (visa_free): e-Visa facility is available for Indian Ordinary Passport holders for visiting Kyrgyzstan, in the following Categories viz.: E-Visas Facility & Categories: Diplomatic Visa (type \"D\") is issued to a foreign national holding a diplomatic passport who enters the Kyrgyz Republic on official business. The Diplomatic Visa is issued to:- heads of foreign states and governments, members of their families travelling with them, as well as members of foreign official delegations &mdash; with a validity of up to 90 days, unless otherwise provided for by an international treaty of the Kyrgyz Republic, or on the basis of the principle of reciprocity;- persons holding diplomatic or consular positions in diplomatic missions and consular offices of foreign states, as well as officials of representative offices of international organizations in the Kyrgyz Republic enjoying diplomatic privileges and immunities, and members of their families (spouse, children and dependent parents) &mdash; for a period of up to 1 year, unless otherwise provided for by an international treaty of the Kyrgyz Republic or on the basis of the principle of reciprocity;- foreign diplomatic couriers &mdash; with a validity of up to 90 calendar days, unless otherwise provided for by an international treaty of the Kyrgyz Republic, or on the basis of the principle of reciprocity. Official Visa (type \"O\") is issued to a foreign national holding a service (official) passport who enters the Kyrgyz Republic on official business. The Service Visa is issued to:- foreign nationals invited by state authorities of the Kyrgyz Republic &mdash; with a validity of up to 90 calendar days;- members of the administrative-technical and service personnel of diplomatic missions and consular offices of foreign states in the Kyrgyz Republic, as well as employees of representative offices of international organizations in the Kyrgyz Republic, and members of their families (spouse, children and dependent parents) &mdash; for a period of up to 1 year, unless otherwise provided for by an international treaty of the Kyrgyz Republic or on the basis of the principle of reciprocity;- foreign couriers transporting diplomatic mail who do not hold a diplomatic passport &mdash; with a validity of up to 90 calendar days, unless otherwise provided for by an international treaty of the Kyrgyz Republic, or on the basis of the principle of reciprocity;- dependent children over 18 years of age and parents (close relatives of the spouse) of staff of diplomatic missions or consular offices of foreign states accredited with the Ministry of Foreign Affairs &mdash; for a period of up to 1 year, on a parity basis subject to payment of the visa fee, upon request of the diplomatic mission or consular office of the foreign state. Investment Visa (type \"I\") is issued to investors or heads of foreign investment companies carrying out investment activities in the Kyrgyz Republic and providing the necessary supporting documents certifying their contribution to the economy of the Kyrgyz Republic in the form of monetary and material assets intended for industrial, manufacturing, agricultural, banking, energy, educational, medical and engineering-construction purposes, as well as information and communication technologies:- with a validity of up to 5 years, where the applicant has contributed to the country's economy monetary and material assets equivalent to at least 10,000,000 (ten million) soms;- with a validity of up to 10 years, where the applicant has contributed to the country's economy monetary and material assets equivalent to at least 20,000,000 (twenty million) soms. Special Work Visa (types \"SW1\" and \"SW2\") is issued to an applicant in respect of whom, in accordance with the legislation on external labour migration, a different procedure for carrying out labour activity is established. - Type \"SW1\" &mdash; for seconded employees sent by foreign legal entities within the framework of agreements (contracts) being implemented on the territory of the Kyrgyz Republic for the installation (supervised installation) and repair of technological equipment supplied by them &mdash; with a validity of up to 60 calendar days, with the possibility of extension up to 1 year. The visa fee is determined in accordance with Annex 5 to this Interim Regulation, unless otherwise provided for by international treaties to which the Kyrgyz Republic is a party and which have entered into force in accordance with the established procedure. - Type \"SW2\" &mdash; for journalists, correspondents and employees of charitable foundations, subject to the petition of the relevant state authority &mdash; with a validity of up to 60 calendar days, with the possibility of extension up to 1 year. Student Visa (type \"S\") is issued for the purpose of undertaking studies &mdash; with a validity of up to 90 calendar days. Driver Visa (type \"T\") is issued to foreign nationals entering the Kyrgyz Republic by freight motor transport for the purpose of carrying out international freight transportation. The Driver Visa is issued for a period of up to 6 months, on condition that the applicant's stay on the territory of the Kyrgyz Republic does not exceed 30 days per single trip, unless otherwise established by an international treaty of the Kyrgyz Republic or on the basis of the principle of reciprocity. Relatives visa (type \"RL\") is issued for the purpose of visiting close relatives or family reunification &mdash; with a validity of up to 90 calendar days. - Where necessary, a person recognized as a refugee may, subject to supporting documents and in coordination with the national security authorities, be issued a single-entry exit/re-entry \"Tuugandar\" visa with a validity of up to 60 calendar days. Visa to ethnic kyrgyz \"Meken\" (type \"M\") is issued to ethnic Kyrgyz, with the possibility of subsequently obtaining \"kayrylman\" status, as well as to persons born on the territory of the Kyrgyz Republic or the Kirghiz SSR, for visiting or returning to the Kyrgyz Republic &mdash; with a validity of up to 1 year. - Where necessary, a person holding \"kayrylman\" status may, in coordination with the authorized state body in the field of national security, be issued an exit/re-entry \"Meken\" visa &mdash; with a validity of up to 1 year. Religion Visa (type \"R\") is issued to a missionary intending to visit the Kyrgyz Republic for the purpose of cooperation with religious organizations, subject to a permit issued by the authorized state body for religious affairs &mdash; with a validity of up to 60 calendar days. Foreigner's family visa (type \"FF\") is issued to family members (spouse, children under 18 years of age, parents of underage children, as well as children with disabilities and dependent parents) of an applicant residing on the territory of the Kyrgyz Republic on the basis of visas of the categories Service (\"O\"), Investment (\"I\"), Special Work (\"SW1\", \"SW2\"), Family Visit \"Tuugandar\" (\"RL\"), Student (\"S\"), Digital Nomad (\"DN\"), as well as on the basis of a Unified Permit, a resident card, a residence permit or registration at the place of stay (with respect to citizens of states covered by the visa-free regime for stay on the territory of the Kyrgyz Republic), or \"kayrylman\" status &mdash; with a validity of up to 90 calendar days, without the right to engage in employment or individual entrepreneurial activity, or any other activities associated with the generation of profit on the territory of the Kyrgyz Republic.- A family member of an applicant residing on the basis of an Investment Visa (type \"I\") shall be issued a Visa for Family Members of a Foreigner (type \"FF\") for the validity period of the Investment Visa (type \"I\"), free of consular service charges. Transit Visa (type \"TR\") is issued for transit through the territory of the Kyrgyz Republic to third countries &mdash; with a validity of up to 3 calendar days. Leave Visa (type \"L\") is issued to an applicant for the purpose of departing from the Kyrgyz Republic, taking into account the regularization of the overstayed period of stay &mdash; with a validity of up to 10 days, in the following cases: - violation of the period and rules of stay defined by the visa or visa-free regime, in accordance with the legislation of the Kyrgyz Republic;- refusal to issue, or annulment of, visas, the Unified Permit, or a resident card;- refusal to issue or extend, or annulment of, a temporary or permanent residence permit; - termination of studies or expulsion from an educational institution registered on the territory of the Kyrgyz Republic, or completion of studies; - termination of investment activity confirmed by the authorized body in the field of investment policy implementation;- a request from an asylum seeker, a person holding \"kayrylman\" status, or a person recognized as a refugee, where they voluntarily wish to leave the territory of the Kyrgyz Republic, following coordination with the authorized body in the field of national security. Emergency Leave Visa (type \"E\") is issued free of charge in cases of severe illness or critical health condition preventing the applicant from leaving (relocating) independently, subject to a medical opinion and a petition from the head of the authorized state body in the field of healthcare &mdash; with a validity of up to 10 days. Digital Nomad Visa (type \"DN\") is issued to foreign nationals or stateless persons upon the petition of the authorized state body in the field of digitalization and electronic governance, or to holders of \"Digital Nomad\" status engaged in information and communication technologies and the development of software products &mdash; with a validity of up to 1 year. Business Visa (type \"B\") is issued for short-term stays of up to 90 calendar days for purposes not associated with the generation of profit, including participation in business events such as negotiations, conferences and meetings, sports events, and the receipt of medical services upon invitation from legal entities, irrespective of their form of ownership, or from international organizations. The Business Visa does not grant the right to engage in employment or individual entrepreneurial activity, or any other activities associated with the generation of profit on the territory of the Kyrgyz Republic. Tourist Visa (type \"TS\") is issued for short-term stays for the purpose of tourism &mdash; with a validity of up to 30 calendar days. Sapar Visa (type \"J\") is issued to an applicant intending to visit the Kyrgyz Republic upon a substantiated petition of state authorities and local self-government bodies of the Kyrgyz Republic &mdash; with a validity of up to 1 year, with the possibility of extension, for the purpose of participating in business events such as negotiations, conferences and meetings, and in sports events organized by state authorities and local self-government bodies. The \"Sapar\" visa does not grant the right to engage in employment or individual entrepreneurial activity, or any other activities associated with the generation of profit on the territory of the Kyrgyz Republic. Unified Permit &mdash; a document containing information on the work visa, the permit to attract foreign labour, and the work permit, issued in electronic form by the authorized state body in the field of foreign affairs to a foreign worker, and bearing a special readable QR code. The Consular Division of MFA, Kyrgyz Republic has re-designated the e-Visa Categories in June 2026 and revised the Fees.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-mauritania",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Mauritania",
+    "text": "Indian ordinary passport travelling to Mauritania (unknown): w.e.f 05.01.2025",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-mongolia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Mongolia",
+    "text": "Indian ordinary passport travelling to Mongolia (e_visa): Mongolia offers e-visa facilities to Indian Nationals. Details about the same can be obtained on the website www.evisa.mn",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-new-zealand",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to New Zealand",
+    "text": "Indian ordinary passport travelling to New Zealand (e_visa): New Zealand government gives E-Visa to certain categories of Indian nationals for visit, study, work or live in New Zealand as per conditions specified on E-Visa issued to them",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-nigeria",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Nigeria",
+    "text": "Indian ordinary passport travelling to Nigeria (e_visa): e-visa is applicable for short term visitors only and long-term visitors or expatriates going for work may apply for regular visa.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-oman",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Oman",
+    "text": "Indian ordinary passport travelling to Oman (unknown): a) 10 days single entry(tourist) visit visa, first time extendable for 10 days by the applicant and 2nd time extendable for another 10 days by DGPCS office b). 3 months, 1 months-can be extended for one month Employment visa/Investor Visa: 2 years Golden visa: 10 years for investors Family joining visa: 2 years Business visit visa: 1 month, 3 month, 6 months",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-philippines",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Philippines",
+    "text": "Indian ordinary passport travelling to Philippines (unknown): Came into force on 28.10.2024",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-russia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Russia",
+    "text": "Indian ordinary passport travelling to Russia (e_visa): The unified e-visa entitles you to enter the Russian Federation and stay in the Russian Federation for private or business visit, tourism, as well as for participating in scientific, cultural, socio-political, economic, sporting events and carrying out relevant communications and contacts. If the purpose of your trip to the Russian Federation is none of the above, you have to apply to a diplomatic mission or consular post of the Russian Federation for a regular (not electronic) visa. The unified e-visa is a single entry visa. The validity period of a unified electronic visa is 120 days from the date of issue. The permitted period of stay in the Russian Federation on the basis of a unified e-visa within its validity period shall not exceed 30 days from the date of entry. ATTENTION! The permitted period of stay in the Russian Federation on the basis of a unified e-visa of up to 30 days DOES NOT IMPLY the possibility of staying for 720 hours net time (24 hours x 30). The day of arrival and the day of departure are counted as two days. For further information Indian citizens can visit https://evisa.kdmid.ru/",
+    "source_url": "https://evisa.kdmid.ru/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-sao-tome-and-principe",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Sao Tome and Principe",
+    "text": "Indian ordinary passport travelling to Sao Tome and Principe (e_visa): A Valid Visa is required to enter Sao Tome and Principe (STP). All the visa application are to be filled in online (https://www.smf.st/evisa) Presently, Sao Tome and Principe is offering four visa categories as per following details: (i) Tourist Visa: (single Entry/30 days only/Fees Euro 45/-) (ii) Business Visa: (single Entry/30 days only/Fees Euro 45/-) (iii) Transit Visa: (single Entry/30 days only/Fees Euro 45/-) (iv) Temporary Visa: (single Entry/30 days only/Fees Euro 60/-) Applicants who want to stay longer than 30 days must apply for a STP residence permit, after reaching in STP.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-sierra-leone",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Sierra Leone",
+    "text": "Indian ordinary passport travelling to Sierra Leone (visa_on_arrival): Indian passport holders require a visa to enter Sierra Leone and can apply through the Government of Sierra Leone's official e-Visa portal. Tourist and business travellers may also obtain a visa on arrival, subject to applicable immigration procedures. A single-entry visa is valid for 90 days from the date of issue, permitting a stay of up to 30 days, while a multiple-entry visa may be valid for up to 365 days. The visa fee is generally US$80 for non-African Union nationals. Indian nationals are advised to obtain their visa online before travelling through the official Sierra Leone e-Visa Portal.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-south-sudan",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to South Sudan",
+    "text": "Indian ordinary passport travelling to South Sudan (e_visa): One month e-visa is issued for Business, Entry, Employment & Tourism purposes. The validity of e-visa can be extended for further period of 1 to 12 months",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-sri-lanka",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Sri Lanka",
+    "text": "Indian ordinary passport travelling to Sri Lanka (unknown): Indian Nationals are required to obtain an Electronic Travel Authorization (ETA) from https://eta.gov.lk/ prior to arrival in Sri Lanka. For updated fees, please refer https://eta.gov.lk/ &bull; Tourist purpose with double entry for 30 days, (with valid return ticket) visa extendable up to 6 months(on payment basis). &bull; Business purpose with double entry for 30 days, (with valid return ticket), visa extendable up to 6 months(on payment basis). &bull; For Transit up to 02 days Free of Charge basis.",
+    "source_url": "https://eta.gov.lk/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-suriname",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Suriname",
+    "text": "Indian ordinary passport travelling to Suriname (e_visa): Tourist, Business and Transit e-visas are provided by Government of Suriname through https://suriname.vfsevisa.com/suriname/online/home/index.",
+    "source_url": "https://suriname.vfsevisa.com/suriname/online/home/index",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-taiwan",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Taiwan",
+    "text": "Indian ordinary passport travelling to Taiwan (e_visa): Indian ordinary passport holders can obtain an e-Visa under two specific conditions: (i) if traveling with designated travel agencies approved by the Tourism Administration, Ministry of Transportation and Communications for high-end group tours, and (ii) if visiting for business purposes with a recommendation from overseas offices of the Taiwan External Trade Development Council.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-thailand",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Thailand",
+    "text": "Indian ordinary passport travelling to Thailand (unknown): All nationals need to register mandatorily on https://tdac.immigration.go.th preferably 3 days prior their arrival in Thailand.",
+    "source_url": "https://tdac.immigration.go.th",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-togo",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Togo",
+    "text": "Indian ordinary passport travelling to Togo (unknown): Indian nationals traveling to Togo are mandatorily required to register on the portal https://voyage.gouv.tg/ preferably five days prior to their arrival in Togo, as per local regulations.",
+    "source_url": "https://voyage.gouv.tg/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-trinidad-and-tobago",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Trinidad and Tobago",
+    "text": "Indian ordinary passport travelling to Trinidad and Tobago (unknown): For the purpose of Employment and education",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-turkey",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Turkey",
+    "text": "Indian ordinary passport travelling to Turkey (e_visa): Turkish e-Visa is being provided to Indian ordinary passport holders provided one has valid visa OR valid residence permit from one of the Schengen Countries, USA, UK or Ireland) Validity of visa is 180 days (Stay cannot exceed 30 days)",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-uganda",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Uganda",
+    "text": "Indian ordinary passport travelling to Uganda (e_visa): eVisa application Link: https://visas.immigration.go.ug/",
+    "source_url": "https://visas.immigration.go.ug/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-uzbekistan",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Uzbekistan",
+    "text": "Indian ordinary passport travelling to Uzbekistan (e_visa): Uzbekistan issues electronic tourist visa (E-visa) to Indian citizens. To receive the e-visa, applicants should apply at least 3 working days before the planned date of travel to Uzbekistan. If application is accepted, applicants will receive electronic visa via email. Please print it out and keep it with you all the time when visiting Uzbekistan.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-zambia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Zambia",
+    "text": "Indian ordinary passport travelling to Zambia (e_visa): Persons below the age of 16 cannot apply for an e-Visa. If travelling with an adult, they must be included to the adult&rsquo;s application during the application process.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-barbados",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Barbados",
+    "text": "Indian ordinary passport travelling to Barbados (unknown): 90 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-bhutan",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Bhutan",
+    "text": "Indian ordinary passport travelling to Bhutan (unknown): No limit",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-commonwealth-of-dominica",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Commonwealth of Dominica",
+    "text": "Indian ordinary passport travelling to Commonwealth of Dominica (unknown): 180 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-cook-islands",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Cook Islands",
+    "text": "Indian ordinary passport travelling to Cook Islands (unknown): 31 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-grenada",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Grenada",
+    "text": "Indian ordinary passport travelling to Grenada (unknown): 90 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-haiti",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Haiti",
+    "text": "Indian ordinary passport travelling to Haiti (unknown): 90 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-jamaica",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Jamaica",
+    "text": "Indian ordinary passport travelling to Jamaica (unknown): 30 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-maldives",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Maldives",
+    "text": "Indian ordinary passport travelling to Maldives (unknown): 90 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-montserrat",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Montserrat",
+    "text": "Indian ordinary passport travelling to Montserrat (unknown): 180 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-nepal",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Nepal",
+    "text": "Indian ordinary passport travelling to Nepal (unknown): No limit",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-niue-island",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Niue Island",
+    "text": "Indian ordinary passport travelling to Niue Island (unknown): 30 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-peru",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Peru",
+    "text": "Indian ordinary passport travelling to Peru (unknown): 180 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-rwanda",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Rwanda",
+    "text": "Indian ordinary passport travelling to Rwanda (unknown): 30 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-saint-lucia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Saint Lucia",
+    "text": "Indian ordinary passport travelling to Saint Lucia (unknown): 6 Weeks",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-saint-vincent-and-grenadines",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Saint Vincent and Grenadines",
+    "text": "Indian ordinary passport travelling to Saint Vincent and Grenadines (unknown): 30 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-samoa",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Samoa",
+    "text": "Indian ordinary passport travelling to Samoa (unknown): 60 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-senegal",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Senegal",
+    "text": "Indian ordinary passport travelling to Senegal (unknown): 90 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-seychelles",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Seychelles",
+    "text": "Indian ordinary passport travelling to Seychelles (unknown): 90 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-vanuatu",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Vanuatu",
+    "text": "Indian ordinary passport travelling to Vanuatu (unknown): 30 Days",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-cabo-verde",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Cabo Verde",
+    "text": "Indian ordinary passport travelling to Cabo Verde (unknown): 30-day tourist visa is granted at the time of entry into Cabo Verde, subject to pre-registration on the online platform EASE [Efficient, Automatic and Safe Entry of Travellers https://www.ease.gov.cv/ ] and payment of the applicable fee.",
+    "source_url": "https://www.ease.gov.cv/",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-comoros",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Comoros",
+    "text": "Indian ordinary passport travelling to Comoros (visa_on_arrival): Visa on Arrival facility if provided for 45 days, subject to payment of Euro 30. Proof of accommodation and return air ticket are also required.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-cooks-island",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Cooks Island",
+    "text": "Indian ordinary passport travelling to Cooks Island (unknown): In terms of Cook Islands Regulations 2023 Schedule 5 Pg 60-61, international visa permit is available to all nationals including Indian for no longer than 31 days. This can be obtained onshore after arriving Cook Islands at no fee.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-eritrea",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Eritrea",
+    "text": "Indian ordinary passport travelling to Eritrea (unknown): For a group of 4 to 5 persons, individual case not entertained",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-guinea-bissau",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Guinea Bissau",
+    "text": "Indian ordinary passport travelling to Guinea Bissau (visa_on_arrival): For Indian Nationals, Guinea Bissau has visa on arrival facility, which is valid for 90 days, at a fee of 100 US $. However it is always advisable to get an authorisation to enter Guinea Bissau, issued by the Ministry of Interior, issued on the request / application of the Host or Employer.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-macau",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Macau",
+    "text": "Indian ordinary passport travelling to Macau (visa_on_arrival): Visa upon arrival at the Immigration checkpoint valid for 30 days.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-madagascar",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Madagascar",
+    "text": "Indian ordinary passport travelling to Madagascar (visa_on_arrival): Visa on Arrival facility is provided for 60 days, subject to payment of US$ 37. Proof of accommodation and return air ticket are also required.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-paraguay",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Paraguay",
+    "text": "Indian ordinary passport travelling to Paraguay (visa_on_arrival): Visa on Arrival facility is available for Indian nationals, however, only in exceptional cases. The process is to be initiated online by the applicant at least 30 days in advance and also includes online submission of invitation letter & other requirements by the inviting host in Paraguay. The Visa on Arrival applications are processed on case-to-case basis by the Paraguayan authorities. The traveler has to travel along with the authorization issued by Paraguay&rsquo;s Foreign Ministry for the grant of Visa on Arrival.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-qatar",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Qatar",
+    "text": "Indian ordinary passport travelling to Qatar (unknown): Tourist Visa-on-arrival period depends upon the hotel booking through Discover Qatar website visa fee gratis.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-saint-denis-reunion-islands-",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Saint Denis (Reunion Islands)",
+    "text": "Indian ordinary passport travelling to Saint Denis (Reunion Islands) (unknown): An Indian national travelling on ordinary passport to Reunion Island for tourism is eligible for visa-on-arrival for stays of up to 15 (fifteen) days, provided that their trip is organised through a tour operator in Reunion Island authorised by the French Government. This facility is subject to strict regulations by the French Border Police.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-saudi-arabia",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Saudi Arabia",
+    "text": "Indian ordinary passport travelling to Saudi Arabia (unknown): Indian nationals holding valid US, Schengen and UK visas (either Business or Tourist visa) and having travelled on such a visa at least once are eligible for visa-on-arrival. The visa stamp should be clearly visible. Digital stamp will not be accepted.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-st-kitts-nevis",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to St. Kitts & Nevis",
+    "text": "Indian ordinary passport travelling to St. Kitts & Nevis (unknown): Visitor Visa, Extension with reason",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-timor-leste",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to Timor Leste",
+    "text": "Indian ordinary passport travelling to Timor Leste (visa_on_arrival): One month visa is issued on arrival for tourism purpose. It is valid for a single entry, 30 days stay and may be extended once for the same period. The fee for one month tourist visa is USD 30.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "mea-united-arab-emirates",
+    "feature": "#14",
+    "title": "MEA Visa Note: India to United Arab Emirates",
+    "text": "Indian ordinary passport travelling to United Arab Emirates (visa_on_arrival): UAE extends Visa on Arrival facility to Indian passport holders at all UAE international airports and other official entry points, who has valid and unexpired visa or residence permit from one of the countries/regions viz. United States, United Kingdom, European Union/Schengen area, Canada, Australia, New Zealand, Japan, Singapore, or South Korea and must hold passport with at least six months&rsquo; validity at the time of entering UAE.",
+    "source_url": "https://www.mea.gov.in/vffin",
+    "publisher": "Ministry of External Affairs, Government of India",
+    "checked_at": "2026-12-26T14:03:04.460Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "pay-rbi-lrs",
+    "feature": "#12",
+    "title": "RBI Liberalised Remittance Scheme (LRS) Limit",
+    "text": "USD 250000 per financial year (April-March). Other than Nepal and Bhutan, resident individuals may obtain foreign exchange up to USD 2,50,000 aggregate per financial year for private visits (and other permitted Schedule III purposes such as medical treatment, studies abroad, business trips).",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10192",
+    "publisher": "Reserve Bank of India",
+    "checked_at": "2026-12-26T14:04:31.620Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "pay-hdfc-debit-standard",
+    "feature": "#12",
+    "title": "HDFC Bank — Standard Debit Cards (Non-Managed segment) forex & ATM fees",
+    "text": "HDFC Bank Standard Debit Cards (Non-Managed segment): Forex markup 3.5%. 3.5% + applicable taxes (0.99% preferential on Infiniti Debit Card). Exchange rate: VISA/MasterCard wholesale rate at settlement. Intl ATM withdrawal: ₹125 + taxes + 3.5% cross-currency markup (Managed segment: ₹110 + taxes + 3.5%). DCC markup: 1% + taxes on INR transactions at international locations or overseas-registered merchants (w.e.f. February 2025).",
+    "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/debit-cards/moneyback-debit-card/pdfs/15march-fees-charges.pdf",
+    "publisher": "HDFC Bank",
+    "checked_at": "2026-12-26T14:05:34.371Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "pay-icici-debit-standard",
+    "feature": "#12",
+    "title": "ICICI Bank — Debit Cards (Standard Schedule of Charges) forex & ATM fees",
+    "text": "ICICI Bank Debit Cards (Standard Schedule of Charges): Forex markup 3.5%. 3.5% of transaction amount (+ applicable GST). Intl ATM withdrawal: ₹125 + 3.5% Currency Conversion Charges per withdrawal outside India. DCC markup: 3.50% + GST on DCC transactions effective June 21, 2026 (international locations or India-located overseas-registered merchants).",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/debit-card/schedule-charges",
+    "publisher": "ICICI Bank",
+    "checked_at": "2026-12-26T14:05:34.471Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "pay-sbi-travelcard",
+    "feature": "#12",
+    "title": "State Bank of India (SBI) — Multi-Currency Foreign Travel Card forex & ATM fees",
+    "text": "State Bank of India (SBI) Multi-Currency Foreign Travel Card: Forex markup None%. NOT OBTAINED — sbitravelcard.com/fees-and-limits triggered a CAPTCHA/bot challenge. Intl ATM withdrawal: Unknown (not fetched due to bot challenge). DCC markup: Unknown",
+    "source_url": "https://sbitravelcard.com/fees-and-limits",
+    "publisher": "State Bank of India",
+    "checked_at": null,
+    "status": "unknown"
+  },
+  {
+    "id": "ins-bima-bharosa",
+    "feature": "#17",
+    "title": "IRDAI Bima Bharosa Grievance Portal",
+    "text": "IRDAI Bima Bharosa Grievance Redressal Portal (HTTP 200 fetched). Escalate here after insurer GRO response.",
+    "source_url": "https://bimabharosa.irdai.gov.in/",
+    "publisher": "IRDAI",
+    "checked_at": "2026-12-26T14:03:33.099Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "ins-tata-aig-international",
+    "feature": "#17",
+    "title": "Tata AIG General Insurance Company Limited — TATA AIG Travel Insurance – International (UIN TATTIOP25040V042425)",
+    "text": "TATA AIG Travel Insurance – International (UIN TATTIOP25040V042425): PED lookback: 36 months prior to commencement of policy. Free-look: Single Trip: Not applicable. Annual Multi-Trip: 30 days from receipt of policy document.. Covered: Medical Expenses & Evacuation (subject to schedule limits & deductible); Loss of Passport; Flight Delay; Trip Cancellation; Baggage cover (per policy schedule); Immediate Dental Treatment (within 24 hours of hazard/accident, 30 days window per wording). Exclusions: Pre-existing diseases diagnosed or treated within 36 months prior to policy start (unless specifically covered by plan); Loss/injury whilst under the influence of intoxicating liquor, drugs, or intoxicants (except where insured is not directly responsible); Participation in felony, riot, crime, misdemeanor, or civil commotion. Grievance: Toll-free 1800 266 7780 / customersupport@tataaig.com. Escalation: Insurance Ombudsman or Bima Bharosa (https://bimabharosa.irdai.gov.in/).",
+    "source_url": "https://www.tataaig.com/s3/tata_aig_travel_insurance_international_policy_wording_v5_6_3_2026_compressed_6624bca1ef.pdf",
+    "publisher": "Tata AIG General Insurance",
+    "checked_at": "2026-12-26T14:05:32.484Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "ins-bajaj-travel-ace",
+    "feature": "#17",
+    "title": "Bajaj General Insurance Limited (formerly Bajaj Allianz General Insurance Co. Ltd.) — Travel Ace (International) (UIN BAJTIOP24008V022324)",
+    "text": "Travel Ace (International) (UIN BAJTIOP24008V022324): PED lookback: Optional Pre-Existing Illness & Injury cover available with sub-limits (e.g. above age 50); verify schedule.. Free-look: Single Trip: Not applicable. Annual Multi-Trip: 15 days from receipt of policy document (provided no trip has commenced) — older wording prior to 30-day revision; verify current endorsement.. Covered: Medical Expenses & Evacuation; Baggage cover; Loss of Passport; Flight Delay / Trip Delay Delight (optional all-risk cover section); All Risk Trip and Event Cancellation (Section 42); Adventure Sports (subject to plan/section conditions). Exclusions: Alcohol and substance abuse (see Section 36 wording); Sub-limits and deductibles specified in Policy Schedule. Grievance: Sales 1800 209 0144 / Service 1800 209 5858 (Toll Free). Escalation: Insurance Ombudsman (Rules 2017).",
+    "source_url": "https://www.bajajallianz.com/download-documents/travel-insurance/Travel-Ace/Travel-Ace-Policy-Wordings.pdf",
+    "publisher": "Bajaj General Insurance Limited",
+    "checked_at": "2026-12-26T14:05:33.799Z",
+    "status": "verified_official"
+  },
+  {
+    "id": "ins-godigit-happy-traveller",
+    "feature": "#17",
+    "title": "Go Digit General Insurance Ltd. — Digit Happy Traveller Plan (UIN GODTIOP24172V012324)",
+    "text": "Digit Happy Traveller Plan (UIN GODTIOP24172V012324): PED lookback: 36 months prior to effective date of policy or reinstatement. Free-look: 30 days from receipt of first policy document for policy term of 1 year or more (prior to start of trip).. Covered: Medical Treatment & Evacuation Exigencies (Section 1); Accidental Treatment & Evacuation Exigencies (Section 2); Personal Accident & Common Carrier cover (Sections 3–4); Home to Home Cover (Section 5); Trip Cancellation & Baggage covers; Loss of Passport; Hazardous or Adventure Sports (Section 29, check opt-in/schedule). Exclusions: Pre-existing ailment/disease diagnosed or treated within 36 months prior to policy effective date; Consumption of alcohol or drugs (other than prescribed under medical supervision and not for treating addiction); Claims falling within deductible and/or time excess shown in Policy Schedule. Grievance: For hospitalization medical treatment, inform insurer/assistance provider within 7 days of beginning of treatment (Section 32). Escalation: Insurance Ombudsman (Rules 2017) or IRDAI IGMS.",
+    "source_url": "https://www.godigit.com/content/dam/godigit/directportal/en/downloads/travel/policy-wordings-digit-happy-traveller-plan.pdf",
+    "publisher": "Go Digit General Insurance Ltd.",
+    "checked_at": "2026-12-26T14:06:33.430Z",
+    "status": "verified_official"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "model": "airline_trend_forecast",
+  "source": "Vonter/india-aviation-traffic aggregated/daily.csv (ODbL-1.0, DGCA India)",
+  "data_period": [
+    "2021-07-29",
+    "2026-09-20"
+  ],
+  "daily_observations": 7768,
+  "monthly_rows_total": 360,
+  "train_rows": 204,
+  "test_rows": 60,
+  "test_months": [
+    "2025-09-01",
+    "2025-10-01",
+    "2025-11-01",
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-09-01"
+  ],
+  "target": "monthly_mean_otp_pct",
+  "metric": "MAE (percentage points)",
+  "baselines": {
+    "last_month_lag1_mae": 5.009,
+    "same_month_last_year_lag12_mae": 8.742
+  },
+  "candidates": {
+    "seasonal_blend_mae": 5.452,
+    "ridge_mae": 4.811,
+    "lightgbm_mae": 5.269
+  },
+  "best_baseline_mae": 5.009,
+  "best_candidate": "ridge",
+  "best_candidate_mae": 4.811,
+  "beats_baselines": true,
+  "note": "Historical DGCA daily OTP averaged by month; reflects past performance only, never a guarantee for a specific flight."
+}
