@@ -72,7 +72,7 @@ export function TravelInsuranceExplorer({ evaluatedAtIso }: TravelInsuranceExplo
                 rankings, recommendations, or policy sales.
               </CardDescription>
             </div>
-            <Badge variant="neutral">3 Full UIN Policy Wordings</Badge>
+            <Badge variant="neutral">5 Policy Wordings (verify older PDFs)</Badge>
           </div>
         </CardHeader>
 
