@@ -1,31 +1,32 @@
-import { ExploreSearchHero } from "@/components/dashboard/ExploreSearchHero";
-import { ModuleGrid } from "@/components/dashboard/ModuleGrid";
-import { NearbyMapPreview } from "@/components/dashboard/NearbyMapPreview";
+import { AssamHero } from "@/components/landing/AssamHero";
+import { AssamRiverStorySection } from "@/components/landing/AssamRiverStorySection";
+import { CategoryExplorerSection } from "@/components/landing/CategoryExplorerSection";
+import { DiscoverMaharashtraSection } from "@/components/landing/DiscoverMaharashtraSection";
+import { HelpNowSection } from "@/components/landing/HelpNowSection";
+import { MaharashtraHero } from "@/components/landing/MaharashtraHero";
+import { SahyadriFortsSection } from "@/components/landing/SahyadriFortsSection";
+import { TrustPhilosophySection } from "@/components/landing/TrustPhilosophySection";
 import { AppShell } from "@/components/layout/AppShell";
-import { PageContainer } from "@/components/layout/PageContainer";
 import { LinkButton } from "@/components/ui/Button";
-import { fetchConnectivityLocations } from "@/features/connectivity/lib/connectivity-queries";
-import { getSafeClientErrorMessage } from "@/lib/errors";
+import { resolveSupportedState } from "@/lib/state-theme";
 import { getCurrentUser } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
-  const [{ isConfigured, user, sessionExpired }, previewOutcome] = await Promise.all([
-    getCurrentUser(),
-    fetchConnectivityLocations({ query: "", filter: "all" })
-      .then((value) => ({ ok: true as const, value }))
-      .catch((err: unknown) => ({ ok: false as const, error: err })),
-  ]);
+interface HomePageProps {
+  searchParams?: Promise<{ state?: string }>;
+}
 
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const params = searchParams ? await searchParams : {};
+  const activeState = resolveSupportedState(params.state);
+  const { isConfigured, user, sessionExpired } = await getCurrentUser();
   const userEmail = user?.email ?? null;
-  const previewLocations = previewOutcome.ok ? previewOutcome.value.locations : [];
-  const previewError = previewOutcome.ok ? null : getSafeClientErrorMessage(previewOutcome.error);
 
   return (
-    <AppShell userEmail={userEmail} isAuthConfigured={isConfigured}>
-      <PageContainer className="space-y-8">
-        {sessionExpired ? (
+    <AppShell userEmail={userEmail} isAuthConfigured={isConfigured} stateTheme={activeState}>
+      {sessionExpired ? (
+        <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6">
           <div
             role="status"
             className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border-subtle bg-surface-elevated p-4 text-sm"
@@ -37,14 +38,23 @@ export default async function HomePage() {
               Sign in
             </LinkButton>
           </div>
-        ) : null}
+        </div>
+      ) : null}
 
-        <ExploreSearchHero userEmail={userEmail} />
+      {activeState === "assam" ? (
+        <AssamHero userEmail={userEmail} />
+      ) : (
+        <MaharashtraHero userEmail={userEmail} />
+      )}
 
-        <ModuleGrid />
+      <CategoryExplorerSection />
 
-        <NearbyMapPreview locations={previewLocations} errorMessage={previewError} />
-      </PageContainer>
+      <DiscoverMaharashtraSection key={activeState} stateId={activeState} />
+
+      {activeState === "assam" ? <AssamRiverStorySection /> : <SahyadriFortsSection />}
+
+      <TrustPhilosophySection />
+      <HelpNowSection />
     </AppShell>
   );
 }

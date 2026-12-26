@@ -4,24 +4,36 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SignOutButton } from "@/components/auth/SignOutButton";
-import { BriefcaseIcon, CompassIcon, HomeIcon, ShieldIcon, UserIcon } from "@/components/ui/Icons";
+import { BoltIcon, CompassIcon, HomeIcon, MenuIcon, UserIcon } from "@/components/ui/Icons";
 
 interface MobileBottomNavProps {
   userEmail: string | null;
   isConfigured: boolean;
+  onOpenCategories?: () => void;
+  onOpenHelpNow?: () => void;
 }
 
-export function MobileBottomNav({ userEmail, isConfigured }: MobileBottomNavProps) {
+export function MobileBottomNav({
+  userEmail,
+  isConfigured,
+  onOpenCategories,
+  onOpenHelpNow,
+}: MobileBottomNavProps) {
   const pathname = usePathname();
   const [profileOpen, setProfileOpen] = useState(false);
 
   const isHome = pathname === "/";
   const isExplore =
     pathname.startsWith("/connectivity") ||
+    pathname.startsWith("/features/women-safety") ||
     pathname.startsWith("/features/powermap") ||
     pathname.startsWith("/features/verified-care") ||
     pathname.startsWith("/features/menulens") ||
-    pathname.startsWith("/features/localpicks");
+    pathname.startsWith("/features/localpicks") ||
+    pathname.startsWith("/features/currency-helper") ||
+    pathname.startsWith("/features/visa-checker") ||
+    pathname.startsWith("/features/flight-assist") ||
+    pathname.startsWith("/features/travel-insurance");
 
   return (
     <>
@@ -29,7 +41,7 @@ export function MobileBottomNav({ userEmail, isConfigured }: MobileBottomNavProp
         <div
           role="dialog"
           aria-label="Account session"
-          className="fixed inset-x-4 bottom-20 z-50 rounded-2xl border border-border-subtle bg-surface-elevated p-4 shadow-lg md:hidden"
+          className="fixed inset-x-4 bottom-20 z-50 rounded-2xl border border-border-subtle bg-surface-elevated p-4 shadow-lg lg:hidden"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -52,15 +64,15 @@ export function MobileBottomNav({ userEmail, isConfigured }: MobileBottomNavProp
 
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-surface-elevated/95 backdrop-blur-xs md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-surface-elevated/95 backdrop-blur-xs lg:hidden"
       >
         <div className="grid grid-cols-5">
           <Link
             href="/"
             aria-current={isHome ? "page" : undefined}
             className={[
-              "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium",
-              isHome ? "text-accent" : "text-text-muted",
+              "flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium",
+              isHome ? "text-accent" : "text-[#625D55]",
             ].join(" ")}
           >
             <HomeIcon className="h-5 w-5" />
@@ -68,54 +80,51 @@ export function MobileBottomNav({ userEmail, isConfigured }: MobileBottomNavProp
           </Link>
 
           <Link
-            href="/connectivity"
+            href="/#what-do-you-need"
             aria-current={isExplore ? "page" : undefined}
             className={[
-              "flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium",
-              isExplore ? "text-accent" : "text-text-muted",
+              "flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium",
+              isExplore ? "text-accent" : "text-[#625D55]",
             ].join(" ")}
           >
             <CompassIcon className="h-5 w-5" />
             <span>Explore</span>
           </Link>
 
-          <div
-            aria-disabled="true"
-            title="My Trip — Coming Soon"
-            className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] text-text-muted/70"
+          <button
+            type="button"
+            onClick={onOpenHelpNow}
+            className="flex min-h-[56px] flex-col items-center justify-center gap-1 bg-[var(--accent-cta-bg)] py-2 text-[11px] font-bold text-[var(--accent-cta-text)]"
           >
-            <BriefcaseIcon className="h-4 w-4" />
-            <span>My Trip</span>
-            <span className="font-mono text-[9px] uppercase text-text-muted">Soon</span>
-          </div>
+            <BoltIcon className="h-[18px] w-[18px] shrink-0" />
+            <span>Help Now</span>
+          </button>
 
-          <div
-            aria-disabled="true"
-            title="Safety — Coming Soon"
-            className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] text-text-muted/70"
+          <button
+            type="button"
+            onClick={onOpenCategories}
+            className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium text-[#625D55] hover:text-[#18211D]"
           >
-            <ShieldIcon className="h-4 w-4" />
-            <span>Safety</span>
-            <span className="font-mono text-[9px] uppercase text-text-muted">Soon</span>
-          </div>
+            <MenuIcon className="h-5 w-5" />
+            <span>More</span>
+          </button>
 
           {userEmail ? (
             <button
               type="button"
               onClick={() => setProfileOpen((open) => !open)}
-              aria-expanded={profileOpen}
-              className="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium text-navy-brand"
+              className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium text-[#18211D]"
             >
               <UserIcon className="h-5 w-5 text-accent" />
               <span>Profile</span>
             </button>
           ) : (
             <Link
-              href={isConfigured ? "/login" : "/login"}
-              className="flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium text-text-muted"
+              href={isConfigured ? "/login" : "/signup"}
+              className="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium text-[#625D55]"
             >
               <UserIcon className="h-5 w-5" />
-              <span>Profile</span>
+              <span>Sign in</span>
             </Link>
           )}
         </div>

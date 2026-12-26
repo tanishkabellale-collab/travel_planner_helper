@@ -1,21 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { SignOutButton } from "@/components/auth/SignOutButton";
-import { NavLinks } from "@/components/layout/NavLinks";
+import { Badge } from "@/components/ui/Badge";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/Button";
-import { CloseIcon } from "@/components/ui/Icons";
+import { BoltIcon, CategoryIcon, CloseIcon } from "@/components/ui/Icons";
+import { getCatalogFeaturesByCategory, NAV_CATEGORIES, type NavCategoryId } from "@/lib/navigation";
 
 interface MobileNavProps {
   isOpen: boolean;
   onClose: () => void;
   userEmail: string | null;
   isConfigured: boolean;
+  onOpenHelpNow?: () => void;
 }
 
-export function MobileNav({ isOpen, onClose, userEmail, isConfigured }: MobileNavProps) {
+export function MobileNav({
+  isOpen,
+  onClose,
+  userEmail,
+  isConfigured,
+  onOpenHelpNow,
+}: MobileNavProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [expandedCategory, setExpandedCategory] = useState<NavCategoryId | null>("plan");
 
   useEffect(() => {
     if (!isOpen) {
@@ -50,31 +60,103 @@ export function MobileNav({ isOpen, onClose, userEmail, isConfigured }: MobileNa
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-navy-brand/40 backdrop-blur-[1px]"
+        className="fixed inset-0 bg-[#18211D]/55 backdrop-blur-[1px]"
       />
 
-      <div className="relative flex h-full w-80 max-w-[85vw] flex-col border-r border-border-subtle bg-surface-elevated shadow-lg">
+      <div className="relative flex h-full w-80 max-w-[88vw] flex-col border-r border-border-subtle bg-surface-elevated shadow-lg">
         <div className="flex h-16 items-center justify-between gap-3 border-b border-border-subtle px-4">
-          <div className="flex min-w-0 items-center">
+          <Link href="/" onClick={onClose} className="flex min-w-0 items-center">
             <BrandLogo size="sm" />
-          </div>
+          </Link>
 
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface text-text-primary hover:bg-surface-muted"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface text-text-primary hover:bg-surface-muted"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
-        <nav aria-label="Mobile platform modules" className="flex-1 overflow-y-auto px-4 py-6">
-          <p className="mb-3 px-3 font-mono text-xs font-medium uppercase tracking-wider text-text-muted">
-            Modules
+        <nav aria-label="Expandable category navigation" className="flex-1 overflow-y-auto p-4">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenHelpNow?.();
+            }}
+            className="mb-4 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[var(--accent-cta-bg)] px-4 py-2.5 text-sm font-bold text-[var(--accent-cta-text)] transition-colors hover:bg-[var(--accent-cta-hover)]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <BoltIcon className="h-[18px] w-[18px] shrink-0" />
+              <span>Help Now</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p className="mb-2 px-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5F5A52]">
+            All 20 Features · 6 Categories
           </p>
-          <NavLinks onNavigate={onClose} />
+
+          <div className="space-y-2">
+            {NAV_CATEGORIES.map((category) => {
+              const isExpanded = expandedCategory === category.id;
+              const features = getCatalogFeaturesByCategory(category.id);
+
+              return (
+                <div
+                  key={category.id}
+                  className="overflow-hidden rounded-xl border border-border-subtle bg-surface"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setExpandedCategory((prev) => (prev === category.id ? null : category.id))
+                    }
+                    className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm font-semibold text-[#18211D]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <CategoryIcon
+                        id={category.id}
+                        className={[
+                          "h-[18px] w-[18px] shrink-0 transition-colors duration-200 motion-reduce:transition-none",
+                          isExpanded ? "text-accent" : "text-text-primary",
+                        ].join(" ")}
+                      />
+                      <span>{category.label}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-xs text-[#625D55]">
+                      {isExpanded ? "▴" : "▾"}
+                    </span>
+                  </button>
+
+                  {isExpanded ? (
+                    <ul className="space-y-1 border-t border-border-subtle bg-surface-elevated p-2">
+                      {features.map((feature) => (
+                        <li key={`${category.id}-${feature.id}`}>
+                          <Link
+                            href={feature.href}
+                            onClick={onClose}
+                            className="flex min-h-[40px] items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[#18211D] hover:bg-surface"
+                          >
+                            <span className="min-w-0 truncate">
+                              #{feature.number} {feature.title}
+                            </span>
+                            <Badge variant={feature.isAvailable ? "success" : "muted"}>
+                              {feature.isAvailable ? "Live" : "Soon"}
+                            </Badge>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
         </nav>
 
         <div className="space-y-3 border-t border-border-subtle p-4">

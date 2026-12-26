@@ -1,0 +1,450 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Badge } from "@/components/ui/Badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { CurrencyIcon, ShieldIcon } from "@/components/ui/Icons";
+import { PAYMENT_RULES_STALE_DAYS, PAYMENTS_OFFICIAL } from "../data/payments-official-data";
+import { PaymentSourceBanner } from "./PaymentSourceBanner";
+
+interface CurrencyHelperExplorerProps {
+  evaluatedAtIso: string;
+}
+
+const CURRENCY_OPTIONS = ["USD", "EUR", "GBP", "JPY", "AED", "SGD"] as const;
+
+export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplorerProps) {
+  const [selectedBankId, setSelectedBankId] = useState("hdfc-debit-standard");
+  const [foreignAmount, setForeignAmount] = useState(100);
+  const [currencyCode, setCurrencyCode] = useState<string>("USD");
+  const [userRate, setUserRate] = useState("");
+  const [rateDate, setRateDate] = useState("");
+  const [isAtmWithdrawal, setIsAtmWithdrawal] = useState(false);
+  const [useDcc, setUseDcc] = useState(false);
+  const [customMarkupPct, setCustomMarkupPct] = useState("3.5");
+  const [customFlatInr, setCustomFlatInr] = useState("0");
+
+  const nowMs = useMemo(() => {
+    const parsed = new Date(evaluatedAtIso).getTime();
+    return Number.isNaN(parsed) ? undefined : parsed;
+  }, [evaluatedAtIso]);
+
+  const selectedBank = useMemo(
+    () => PAYMENTS_OFFICIAL.bank_charges.find((bank) => bank.id === selectedBankId) ?? null,
+    [selectedBankId],
+  );
+
+  const calc = useMemo(() => {
+    const amt = Number.isFinite(foreignAmount) && foreignAmount > 0 ? foreignAmount : 0;
+    const rate = Number(userRate);
+    if (!userRate || !Number.isFinite(rate) || rate <= 0) {
+      return null;
+    }
+    const baseInr = amt * rate;
+    const markupPct =
+      selectedBank && selectedBank.forex_markup_pct !== null
+        ? useDcc && selectedBank.dcc_markup_pct !== null
+          ? selectedBank.dcc_markup_pct
+          : selectedBank.forex_markup_pct
+        : Number(customMarkupPct) || 0;
+    const flatInr =
+      isAtmWithdrawal && selectedBank && selectedBank.intl_atm_withdrawal_flat_inr !== null
+        ? selectedBank.intl_atm_withdrawal_flat_inr
+        : isAtmWithdrawal
+          ? Number(customFlatInr) || 0
+          : 0;
+    const feeBeforeGst = (baseInr * markupPct) / 100 + flatInr;
+    return {
+      baseInr,
+      markupPct,
+      flatInr,
+      feeBeforeGst,
+      totalBeforeGst: baseInr + feeBeforeGst,
+    };
+  }, [
+    foreignAmount,
+    userRate,
+    selectedBank,
+    useDcc,
+    isAtmWithdrawal,
+    customMarkupPct,
+    customFlatInr,
+  ]);
+
+  return (
+    <div className="space-y-6">
+      {/* Dynamic Currency Conversion (DCC) warning */}
+      <div
+        role="note"
+        className="flex items-start gap-3 rounded-2xl border border-amber-brand/40 bg-amber-soft p-4 text-sm text-text-primary"
+      >
+        <Badge variant="amber" className="mt-0.5 shrink-0">
+          DCC Warning
+        </Badge>
+        <p className="leading-relaxed">
+          <strong className="text-navy-brand">Dynamic Currency Conversion (DCC):</strong> When
+          paying abroad, always check whether the terminal offers to charge in INR instead of local
+          currency. Official bank schedules differ sharply — HDFC lists{" "}
+          <strong className="tabular-nums">1% + taxes</strong> DCC markup (Mar 2025 PDF), while
+          ICICI lists <strong className="tabular-nums">3.50% + GST</strong> (w.e.f. 21 Jun 2026), on
+          top of the merchant&apos;s own exchange rate.
+        </p>
+      </div>
+
+      {/* Converter + Fee Calculator */}
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <CurrencyIcon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <CardTitle>Currency converter &amp; fee estimate</CardTitle>
+                <CardDescription>
+                  Enter a live bank/FBIL rate manually — official forex fee math is calculated using
+                  fetched HDFC / ICICI bank schedules.
+                </CardDescription>
+              </div>
+            </div>
+            <Badge variant="muted">Live FBIL feed: Unknown (rate refresh daily)</Badge>
+          </div>
+        </CardHeader>
+
+        <CardContent className="space-y-5">
+          <p className="text-xs leading-relaxed text-text-muted">
+            {PAYMENTS_OFFICIAL.reference_rates.note}
+          </p>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="block min-w-0 space-y-2">
+              <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                Amount
+              </span>
+              <input
+                type="number"
+                min={1}
+                step="any"
+                value={foreignAmount}
+                onChange={(event) => setForeignAmount(Number(event.target.value) || 0)}
+                className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              />
+            </label>
+
+            <label className="block min-w-0 space-y-2">
+              <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                Currency
+              </span>
+              <select
+                value={currencyCode}
+                onChange={(event) => setCurrencyCode(event.target.value)}
+                className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {CURRENCY_OPTIONS.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="block min-w-0 space-y-2">
+              <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                INR per 1 {currencyCode} (enter rate)
+              </span>
+              <input
+                type="number"
+                min={0}
+                step="any"
+                placeholder="e.g. check bank/FBIL"
+                value={userRate}
+                onChange={(event) => setUserRate(event.target.value)}
+                className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              />
+            </label>
+
+            <label className="block min-w-0 space-y-2">
+              <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                Rate date
+              </span>
+              <input
+                type="date"
+                value={rateDate}
+                onChange={(event) => setRateDate(event.target.value)}
+                className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <label className="block min-w-0 space-y-2">
+              <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                Card / fee schedule
+              </span>
+              <select
+                value={selectedBankId}
+                onChange={(event) => setSelectedBankId(event.target.value)}
+                className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {PAYMENTS_OFFICIAL.bank_charges.map((bank) => (
+                  <option key={bank.id} value={bank.id}>
+                    {bank.bank} ({bank.status === "verified_official" ? "Verified" : "Unknown"})
+                  </option>
+                ))}
+                <option value="custom">Custom (enter your own fees)</option>
+              </select>
+            </label>
+
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 self-end rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary">
+              <input
+                type="checkbox"
+                checked={isAtmWithdrawal}
+                onChange={(event) => setIsAtmWithdrawal(event.target.checked)}
+                className="h-4 w-4 accent-[var(--accent)]"
+              />
+              <span>International ATM withdrawal</span>
+            </label>
+
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 self-end rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary">
+              <input
+                type="checkbox"
+                checked={useDcc}
+                onChange={(event) => setUseDcc(event.target.checked)}
+                className="h-4 w-4 accent-[var(--accent)]"
+              />
+              <span>Charged in INR abroad (DCC)</span>
+            </label>
+          </div>
+
+          {selectedBankId === "custom" || selectedBank?.status === "unknown" ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="block min-w-0 space-y-2">
+                <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                  Your card markup (%)
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step="0.1"
+                  value={customMarkupPct}
+                  onChange={(event) => setCustomMarkupPct(event.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                />
+              </label>
+
+              <label className="block min-w-0 space-y-2">
+                <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                  Flat ATM fee (INR)
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step="1"
+                  value={customFlatInr}
+                  onChange={(event) => setCustomFlatInr(event.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                />
+              </label>
+            </div>
+          ) : null}
+
+          {calc ? (
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-accent/35 bg-surface p-4 sm:grid-cols-3">
+              <div className="min-w-0">
+                <p className="text-xs text-text-muted">
+                  Base amount ({rateDate ? `rate date ${rateDate}` : "date not entered"})
+                </p>
+                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-text-primary">
+                  ₹{calc.baseInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-text-muted">
+                  Estimated bank fee ({calc.markupPct}% + ₹{calc.flatInr}, excl. GST)
+                </p>
+                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-amber-brand">
+                  ₹{calc.feeBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-text-muted">Total before GST &amp; ATM operator fee</p>
+                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-accent">
+                  ₹{calc.totalBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-border-subtle bg-surface p-4 text-sm text-text-muted">
+              Enter a current INR exchange rate from your bank or FBIL above to calculate an
+              estimate. Safar Go intentionally leaves live FX rates blank rather than showing a
+              stale or invented number.
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Bank debit card schedules */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Official bank debit card schedules</CardTitle>
+          <CardDescription>
+            Standard forex markup, international ATM withdrawal charges, and DCC markups from
+            fetched bank documents.
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className="space-y-4">
+          {PAYMENTS_OFFICIAL.bank_charges.map((bank) => (
+            <article
+              key={bank.id}
+              className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-base font-semibold text-navy-brand">
+                  {bank.bank} — <span className="font-normal text-text-muted">{bank.product}</span>
+                </h3>
+                <span className="font-mono text-xs text-text-muted tabular-nums">
+                  Published: {bank.published_date || "Unknown"}
+                </span>
+              </div>
+
+              <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
+                <div className="min-w-0">
+                  <dt className="text-xs text-text-muted">Forex markup</dt>
+                  <dd className="font-medium tabular-nums text-text-primary">
+                    {bank.forex_markup_pct !== null
+                      ? `${bank.forex_markup_pct}% + taxes`
+                      : "Unknown"}
+                  </dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs text-text-muted">Intl ATM cash withdrawal</dt>
+                  <dd className="font-medium tabular-nums text-text-primary">
+                    {bank.intl_atm_withdrawal_flat_inr !== null
+                      ? `₹${bank.intl_atm_withdrawal_flat_inr} + ${bank.forex_markup_pct}%`
+                      : "Unknown"}
+                  </dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs text-text-muted">DCC markup</dt>
+                  <dd className="font-medium tabular-nums text-text-primary">
+                    {bank.dcc_markup_pct !== null ? `${bank.dcc_markup_pct}% + taxes` : "Unknown"}
+                  </dd>
+                </div>
+              </dl>
+
+              <p className="text-xs leading-relaxed text-text-muted">{bank.markup_note}</p>
+
+              <PaymentSourceBanner
+                status={bank.status}
+                sourceUrl={bank.source_url}
+                sourceLabel={bank.publisher}
+                checkedAt={bank.fetched_at}
+                staleAfterDays={PAYMENT_RULES_STALE_DAYS}
+                nowMs={nowMs}
+              />
+            </article>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* RBI LRS & TCS */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>RBI LRS Limit</CardTitle>
+            <p className="font-mono text-2xl font-semibold tabular-nums text-accent">
+              USD {PAYMENTS_OFFICIAL.lrs.annual_limit_usd.toLocaleString("en-US")} / FY
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm leading-relaxed text-text-muted">
+              {PAYMENTS_OFFICIAL.lrs.private_visits_note}
+            </p>
+            <PaymentSourceBanner
+              status={PAYMENTS_OFFICIAL.lrs.status}
+              sourceUrl={PAYMENTS_OFFICIAL.lrs.source_url}
+              sourceLabel={PAYMENTS_OFFICIAL.lrs.citation}
+              checkedAt={PAYMENTS_OFFICIAL.lrs.fetched_at}
+              staleAfterDays={PAYMENT_RULES_STALE_DAYS}
+              nowMs={nowMs}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>TCS on Foreign Remittances</CardTitle>
+            <p className="text-base font-semibold text-amber-brand">
+              Threshold: Unknown (needs verification)
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm leading-relaxed text-text-muted">{PAYMENTS_OFFICIAL.tcs.note}</p>
+            <PaymentSourceBanner
+              status={PAYMENTS_OFFICIAL.tcs.status}
+              sourceUrl={PAYMENTS_OFFICIAL.tcs.source_url}
+              sourceLabel={PAYMENTS_OFFICIAL.tcs.publisher}
+              checkedAt={PAYMENTS_OFFICIAL.tcs.fetched_at}
+              staleAfterDays={PAYMENT_RULES_STALE_DAYS}
+              nowMs={nowMs}
+            />
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* UPI International */}
+      <Card>
+        <CardHeader>
+          <CardTitle>UPI International acceptance</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm leading-relaxed text-text-muted">
+            {PAYMENTS_OFFICIAL.upi_global.note}
+          </p>
+          <PaymentSourceBanner
+            status={PAYMENTS_OFFICIAL.upi_global.status}
+            sourceUrl={PAYMENTS_OFFICIAL.upi_global.source_url}
+            sourceLabel={PAYMENTS_OFFICIAL.upi_global.publisher}
+            checkedAt={PAYMENTS_OFFICIAL.upi_global.fetched_at}
+            staleAfterDays={PAYMENT_RULES_STALE_DAYS}
+            nowMs={nowMs}
+          />
+        </CardContent>
+      </Card>
+
+      {/* Cyber Crime 1930 Emergency Callout */}
+      <div className="flex flex-col gap-4 rounded-2xl border border-[var(--danger)]/35 bg-[var(--danger-soft)] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--danger)]/15 text-[var(--danger)]">
+            <ShieldIcon className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-navy-brand">
+              UPI or card fraud? Call 1930 immediately
+            </h2>
+            <p className="mt-0.5 text-sm text-text-muted">
+              India&apos;s Cyber Crime Helpline (I4C / Ministry of Home Affairs) — also block your
+              card inside your bank&apos;s app right away.
+            </p>
+          </div>
+        </div>
+        <a
+          href="tel:1930"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[var(--danger)] px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Call 1930
+        </a>
+      </div>
+
+      <p
+        role="note"
+        className="rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 text-xs leading-relaxed text-text-muted"
+      >
+        <strong className="text-text-primary">Note:</strong> Rules, fees, GST, and policy terms
+        change without notice. Verify directly with the linked official source before booking or
+        travelling. Safar Go provides sourced reference information — not financial or tax advice.
+      </p>
+    </div>
+  );
+}

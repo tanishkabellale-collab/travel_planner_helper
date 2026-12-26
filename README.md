@@ -23,29 +23,39 @@ Travelers frequently rely on fragmented apps, unreliable crowd posts, or opaque 
 
 > **Phase 0 (Foundation) and all five Safar Go modules — #1 (Smart Connectivity Finder), #3 (PowerMap), #4 (VerifiedCareFinder), #5 (MenuLens), and #6 (LocalPicks) — are implemented with simulated / synthetic demo data.**
 
-| Area                                          | Status                      | Notes                                                                                                             |
-| --------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Repository hygiene & env templates            | **Implemented**             | `.gitignore`, `.env.example`, `.env.local` (gitignored)                                                           |
-| Core Next.js + TypeScript + Tailwind setup    | **Implemented**             | Next.js 16 App Router, strict TS, Tailwind CSS v4 tokens, Manrope font, Biome                                     |
-| Modular feature boundaries & shared contracts | **Implemented**             | `src/types/`, `src/lib/env.ts`, `src/lib/navigation.ts`, `src/features/registry.ts`                               |
-| Error handling & health API                   | **Implemented**             | `src/lib/errors.ts`, `ErrorBoundary`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `GET /api/health`         |
-| Supabase authentication & session refresh     | **Implemented**             | Browser/server clients, `src/proxy.ts`, `/login`, `/signup`, `/auth/callback`, `POST /api/auth/logout`            |
-| Safar Go UI & responsive navigation           | **Implemented**             | `AppShell`, `SiteHeader`, `MobileBottomNav`, Explore dashboard, UI primitives                                     |
-| **Feature #1 — Smart Connectivity Finder**    | **Implemented (Demo Data)** | `/connectivity`, `/connectivity/[id]`, `/api/connectivity*`, Leaflet + OSM, Supabase + PostGIS (`is_demo = true`) |
-| **Feature #3 — PowerMap**                     | **Implemented (Demo Data)** | `/features/powermap`, `/features/powermap/[id]`, `/api/powermap*`, Leaflet + OSM, Supabase + PostGIS, plug guides |
-| **Feature #4 — VerifiedCareFinder**           | **Implemented (Demo Data)** | `/features/verified-care`, `/features/verified-care/[id]`, `/api/verified-care*`, ranking + itemized fees         |
-| **Feature #5 — MenuLens**                     | **Implemented (Demo Data)** | `/features/menulens`, `/api/menulens*`, Tesseract.js OCR, deterministic rules, IndexedDB cache, staff phrases     |
-| **Feature #6 — LocalPicks**                   | **Implemented (Demo Data)** | `/features/localpicks`, `/api/localpicks*`, 6-factor scoring, Leaflet + OSM, PostGIS, sensitive area redaction    |
+| Area                                          | Status                           | Notes                                                                                                             |
+| --------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Repository hygiene & env templates            | **Implemented**                  | `.gitignore`, `.env.example`, `.env.local` (gitignored)                                                           |
+| Core Next.js + TypeScript + Tailwind setup    | **Implemented**                  | Next.js 16 App Router, strict TS, Tailwind CSS v4 tokens, Manrope font, Biome                                     |
+| Modular feature boundaries & shared contracts | **Implemented**                  | `src/types/`, `src/lib/env.ts`, `src/lib/navigation.ts`, `src/features/registry.ts`                               |
+| Error handling & health API                   | **Implemented**                  | `src/lib/errors.ts`, `ErrorBoundary`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `GET /api/health`         |
+| Supabase authentication & session refresh     | **Implemented**                  | Browser/server clients, `src/proxy.ts`, `/login`, `/signup`, `/auth/callback`, `POST /api/auth/logout`            |
+| Safar Go UI & responsive navigation           | **Implemented**                  | `AppShell`, `SiteHeader`, `MobileBottomNav`, Explore dashboard, UI primitives                                     |
+| **Feature #1 — Smart Connectivity Finder**    | **Implemented (Demo Data)**      | `/connectivity`, `/connectivity/[id]`, `/api/connectivity*`, Leaflet + OSM, Supabase + PostGIS (`is_demo = true`) |
+| **Feature #2 — Women-First Safety**           | **Implemented (Official Scope)** | `/features/women-safety`, ERSS 112 / WHL 181 / Pune helplines, device-only contacts & one-time location share     |
+| **Feature #3 — PowerMap**                     | **Implemented (Demo Data)**      | `/features/powermap`, `/features/powermap/[id]`, `/api/powermap*`, Leaflet + OSM, Supabase + PostGIS, plug guides |
+| **Feature #4 — VerifiedCareFinder**           | **Implemented (Demo Data)**      | `/features/verified-care`, `/features/verified-care/[id]`, `/api/verified-care*`, ranking + itemized fees         |
+| **Feature #5 — MenuLens**                     | **Implemented (Demo Data)**      | `/features/menulens`, `/api/menulens*`, Tesseract.js OCR, deterministic rules, IndexedDB cache, staff phrases     |
+| **Feature #6 — LocalPicks**                   | **Implemented (Demo Data)**      | `/features/localpicks`, `/api/localpicks*`, 6-factor scoring, Leaflet + OSM, PostGIS, sensitive area redaction    |
+| **Feature #12 — Currency & Payment Helper**   | **Implemented (Official Scope)** | `/features/currency-helper`, manual FX/fee estimator, HDFC & ICICI schedules, RBI LRS cap, TCS/UPI notices        |
+| **Feature #14 — Visa & Entry Requirements**   | **Implemented (Official Scope)** | `/features/visa-checker`, MEA 122 outbound + MHA 172 e-Visa + 5 curated records (UK, Singapore, 3 ILP states)     |
+| **Feature #15 — Flight & Baggage Assist**     | **Implemented (Official Rules)** | `/features/flight-assist`, DGCA CAR Part II & IV rules engine, AirSewa steps, `Needs verification` limits         |
+| **Feature #17 — Travel Insurance**            | **Implemented (Official Scope)** | `/features/travel-insurance`, 3 UIN policy wording comparison, claim checklist & IRDAI Bima Bharosa links         |
 
 ---
 
 ## Five Feature Modules
 
 1. **Feature #1 — Smart Connectivity Finder** (`connectivity`): Search Pune demo WiFi hotspots, eSIM options, Local SIM counters, and offline connectivity tips on an interactive Leaflet + OpenStreetMap view backed by Supabase PostgreSQL + PostGIS. _**(Implemented with simulated demo data)**_
-2. **Feature #3 — PowerMap** (`powermap`): Locate fictional Pune demo public charging spots, filter by port type (USB-C, USB-A, AC Socket, Fast Charge), free/paid access, and reported status (`working`, `occupied`, `unknown`), sort nearby via geolocation + PostGIS, submit authenticated community status reports, and check the country plug compatibility guide. _**(Implemented with simulated demo data)**_
-3. **Feature #4 — VerifiedCareFinder** (`verified-care`): Search fictional Pune doctors and facilities by specialty, Pune area preset/radius, max INR budget cap, verification state (`simulated_verified`, `pending`, `unverified`, `expired`), and simulated appointment slots, compare up to 3 profiles side-by-side, inspect itemized costs (`consultation + registration + booking`, flagging incomplete totals), and view explainable prototype ranking (35/25/20/15/5). _**(Implemented with simulated demo data)**_
-4. **Feature #5 — MenuLens** (`menulens`): Inspect fictional regional Demo Menus A/B/C, run consent-gated on-device OCR (`tesseract.js` Web Worker for English/Hindi/Marathi) or optional server Vision extraction, edit and match dishes deterministically, apply dietary/allergen/Jain filters with `stated_on_menu` vs. `typical_recipe` vs. `unknown` evidence breakdowns, view trilingual staff-question cards (awaiting native review), and browse cached records offline via IndexedDB. _**(Implemented with fictional demo data — not food-safety certified)**_
-5. **Feature #6 — LocalPicks** (`localpicks`): Discover Pune-region neighborhood experiences, workshops, and off-peak community spots ranked deterministically across 6 weighted factors (authenticity, interest match, crowd preference with unknown-crowd renormalization, host credibility, budget, and distance), backed by Supabase PostgreSQL + PostGIS, Leaflet + OSM maps with generalized zones for sensitive spots, user bookmarks, preferences, crowd logs, and host submissions. _**(Implemented with synthetic demo data)**_
+2. **Feature #2 — Women-First Safety** (`women-safety`): Tap-to-call India & Pune official emergency helplines (`112`, `181`, `1091`, `100`, `108`, `1098`, `1077`), honest `Needs verification` / `Unknown` status disclosures for Sakhi One Stop Centre and unobtained NCRB statistics (never assigning area safety scores), explicit user-initiated one-time geolocation share, and `localStorage`-only trusted contacts. _**(Implemented with official directory data — confirm local details directly)**_
+3. **Feature #3 — PowerMap** (`powermap`): Locate fictional Pune demo public charging spots, filter by port type (USB-C, USB-A, AC Socket, Fast Charge), free/paid access, and reported status (`working`, `occupied`, `unknown`), sort nearby via geolocation + PostGIS, submit authenticated community status reports, and check the country plug compatibility guide. _**(Implemented with simulated demo data)**_
+4. **Feature #4 — VerifiedCareFinder** (`verified-care`): Search fictional Pune doctors and facilities by specialty, Pune area preset/radius, max INR budget cap, verification state (`simulated_verified`, `pending`, `unverified`, `expired`), and simulated appointment slots, compare up to 3 profiles side-by-side, inspect itemized costs (`consultation + registration + booking`, flagging incomplete totals), and view explainable prototype ranking (35/25/20/15/5). _**(Implemented with simulated demo data)**_
+5. **Feature #5 — MenuLens** (`menulens`): Inspect fictional regional Demo Menus A/B/C, run consent-gated on-device OCR (`tesseract.js` Web Worker for English/Hindi/Marathi) or optional server Vision extraction, edit and match dishes deterministically, apply dietary/allergen/Jain filters with `stated_on_menu` vs. `typical_recipe` vs. `unknown` evidence breakdowns, view trilingual staff-question cards (awaiting native review), and browse cached records offline via IndexedDB. _**(Implemented with fictional demo data — not food-safety certified)**_
+6. **Feature #6 — LocalPicks** (`localpicks`): Discover Pune-region neighborhood experiences, workshops, and off-peak community spots ranked deterministically across 6 weighted factors (authenticity, interest match, crowd preference with unknown-crowd renormalization, host credibility, budget, and distance), backed by Supabase PostgreSQL + PostGIS, Leaflet + OSM maps with generalized zones for sensitive spots, user bookmarks, preferences, crowd logs, and host submissions. _**(Implemented with synthetic demo data)**_
+7. **Feature #12 — Currency & Payment Helper** (`currency-helper`): Manual FX & bank fee estimator built from fetched HDFC Bank and ICICI Bank debit card charge schedules, DCC warnings, RBI LRS annual limit (`USD 250,000`), Cyber Crime `1930` callout, and honest `Needs verification` / `Unknown` labels for FBIL reference rates, SBI Travel Card, TCS limits, and NPCI UPI International coverage. _**(Implemented with official sourced schedules — enter live FX rate from your bank/FBIL)**_
+8. **Feature #14 — Visa & Entry Requirements** (`visa-checker`): Official-source visa & permit reference across Indian outbound destinations (122 MEA records + curated UK & Singapore), foreign visitors to India e-Visa fee schedules (172 MHA nationalities), and 3 indexed Indian Inner Line Permit portals (Nagaland, Arunachal Pradesh, Mizoram), with a `30d` freshness window, HTML entity decoding, non-tourism MEA downgrade to `Needs verification`, and strict `Unknown` labelling where data is unconfirmed. _**(Implemented within documented dataset scope only — verify current rules on linked portals)**_
+9. **Feature #15 — Flight & Baggage Assist** (`flight-assist`): Interactive DGCA CAR Section 3, Series M (Part IV Rev. 4 & Part II Ticket Refunds) and AirSewa guidance across denied boarding, cancellation, delay, downgrade, refund/look-in, and checked-baggage issues with interactive evidence checklists, source freshness checks (`30d` window), and explicit `Needs verification` / `Unknown` labels for unverified international baggage limits and mixed-header Part II clauses. _**(Implemented with official sourced rules — verify current airline tariffs directly)**_
+10. **Feature #17 — Travel Insurance** (`travel-insurance`): Factual comparison of three official Indian international travel policy wordings (Tata AIG `TATTIOP25040V042425`, Bajaj Travel Ace `BAJTIOP24008V022324`, Go Digit `GODTIOP24172V012324`), highlighting pre-existing disease lookbacks, free-look terms, exclusions, supplementary HDFC ERGO FAQ limitations (`Needs verification`), IRDAI Bima Bharosa escalation link, and an interactive claim checklist. _**(Implemented with official policy wordings — no pricing, rankings, or sales)**_
 
 See [docs/features.md](docs/features.md) for detailed scope, expected data requirements, and planned integrations for each module.
 
@@ -126,10 +136,15 @@ travel_planner_helper/
 │   │   │   ├── [id]/page.tsx           # Location details & demo plans view
 │   │   │   └── page.tsx                # Stay Connected — Smart Connectivity Finder
 │   │   ├── features/
+│   │   │   ├── currency-helper/        # Currency & Payment Helper calculator & fee schedules
+│   │   │   ├── flight-assist/          # Flight & Baggage Assist rights & evidence explorer
 │   │   │   ├── localpicks/             # LocalPicks interactive experience explorer
 │   │   │   ├── menulens/               # MenuLens interactive explorer
 │   │   │   ├── powermap/               # PowerMap explorer & location detail routes
-│   │   │   └── verified-care/          # VerifiedCareFinder explorer & doctor detail routes
+│   │   │   ├── travel-insurance/       # Travel Insurance wording comparison & claim checklist
+│   │   │   ├── verified-care/          # VerifiedCareFinder explorer & doctor detail routes
+│   │   │   ├── visa-checker/           # Visa & Entry Requirements explorer (/features/visa-checker)
+│   │   │   └── women-safety/           # Women-First Safety helplines & device-only tools
 │   │   ├── error.tsx                   # Route-level error boundary
 │   │   ├── global-error.tsx            # Root fallback error boundary
 │   │   ├── globals.css                 # Tailwind v4 & Safar Go tokens
@@ -143,10 +158,15 @@ travel_planner_helper/
 │   │   └── ui/                         # Badge, Button, Card, ErrorBoundary, Icons, Input, StateViews
 │   ├── features/
 │   │   ├── connectivity/               # Feature #1 components, queries, validation, offline tips
+│   │   ├── currency-helper/            # Feature #12 RBI/bank schedules, estimator & UI
+│   │   ├── flight-assist/              # Feature #15 DGCA rules, freshness helpers & UI explorer
 │   │   ├── localpicks/                 # Feature #6 scoring, URL controller, repository & UI
 │   │   ├── menulens/                   # Feature #5 rules, Tesseract OCR, vision/translate adapters, IndexedDB & UI
 │   │   ├── powermap/                   # Feature #3 components, queries, validation, plug guides, Leaflet map
+│   │   ├── travel-insurance/           # Feature #17 UIN policy wordings, IRDAI portal & claim checklist
 │   │   ├── verified-care/              # Feature #4 pricing, verification, ranking, repository & UI
+│   │   ├── visa-checker/               # Feature #14 MEA/MHA/ILP datasets, lookup, freshness & UI
+│   │   ├── women-safety/               # Feature #2 helplines, OSC/NCRB notices & local contacts
 │   │   ├── README.md                   # Feature module integration contract
 │   │   └── registry.ts                 # Central module catalog
 │   ├── lib/

@@ -53,13 +53,23 @@ export interface ApiFailure {
 
 export type ApiResponse<T> = ApiSuccess<T> | ApiFailure;
 
-export type FeatureSlug = "connectivity" | "powermap" | "verified-care" | "menulens" | "localpicks";
+export type FeatureSlug =
+  | "connectivity"
+  | "women-safety"
+  | "powermap"
+  | "verified-care"
+  | "menulens"
+  | "localpicks"
+  | "currency-helper"
+  | "visa-checker"
+  | "flight-assist"
+  | "travel-insurance";
 
 export type FeatureStatus = "planned" | "in-progress" | "active";
 
 export interface FeatureDefinition {
   slug: FeatureSlug;
-  number: 1 | 3 | 4 | 5 | 6;
+  number: 1 | 2 | 3 | 4 | 5 | 6 | 12 | 14 | 15 | 17;
   name: string;
   shortLabel: string;
   description: string;

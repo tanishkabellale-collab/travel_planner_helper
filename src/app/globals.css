@@ -1,28 +1,102 @@
 @import "tailwindcss";
 
-:root {
-  /* Core Safar Go Semantic Design Tokens — Orange, Black & White */
-  --surface: #fafafa;
+:root,
+[data-state="maharashtra"] {
+  /* Core Safar Go Maharashtra Design Tokens (80-85% Shared Neutral + 15-20% State Layer) */
+  --surface: #f7f2e9;
   --surface-elevated: #ffffff;
-  --text-primary: #111111;
-  --text-muted: #52525b;
-  --accent: #ea580c;
+  --surface-muted: #efe8da;
+  --text-primary: #18211d;
+  --text-muted: #625d55;
+  --text-subtle: #756f66;
+  --text-label: #5f5a52;
+  --border-subtle: #ded5c8;
 
-  /* Extended Safar Go Palette */
-  --accent-hover: #c2410c;
-  --accent-soft: #fff7ed;
-  --navy-brand: #111111;
-  --navy-soft: #f4f4f5;
-  --amber: #f97316;
-  --amber-soft: #fff7ed;
-  --coral: #fb923c;
-  --coral-soft: #ffedd5;
-  --success: #16a34a;
-  --success-soft: #f0fdf4;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --surface-muted: #f4f4f5;
-  --border-subtle: #e4e4e7;
+  /* Brand & Accessible Button Accents */
+  --navy-brand: #18211d;
+  --navy-soft: #eae5da;
+  --forest: #24352d;
+  --saffron: #e29a54;
+  --accent: #b85314;
+  --accent-hover: #9a410c;
+  --accent-soft: #fdf0e2;
+  --accent-cta-bg: #e29a54;
+  --accent-cta-hover: #d68c44;
+  --accent-cta-text: #18211d;
+  --card-hover-border: #e29a54;
+  --state-secondary-soft: #fdf3e7;
+
+  /* Semantic Status Tokens */
+  --amber: #e29a54;
+  --amber-soft: #fdf3e7;
+  --coral: #d97736;
+  --coral-soft: #fcebe0;
+  --success: #1b6b43;
+  --success-soft: #eaf5ef;
+  --danger: #b92b27;
+  --danger-soft: #fdeceb;
+}
+
+/* Assam Distinct Visual Identity: Deep River Teal, Bihu Vermilion, Soft Ivory, Natural Bamboo, Water Blue */
+[data-state="assam"] {
+  --surface: #faf7f0;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f2ecde;
+  --text-primary: #0f3d3e;
+  --text-muted: #3b5657;
+  --text-subtle: #4e696b;
+  --text-label: #365254;
+  --border-subtle: #d6ceb9;
+
+  --navy-brand: #0f3d3e;
+  --navy-soft: #e3eeee;
+  --forest: #164e4f;
+  --saffron: #c63a2e;
+  --accent: #c63a2e;
+  --accent-hover: #a62c22;
+  --accent-soft: #fbeae8;
+  --accent-cta-bg: #c63a2e;
+  --accent-cta-hover: #a62c22;
+  --accent-cta-text: #ffffff;
+  --card-hover-border: #4a7c89;
+  --state-secondary-soft: #e5f0f2;
+
+  /* Assam Cultural Palette Helpers */
+  --river-teal: #0f3d3e;
+  --river-teal-mid: #164e4f;
+  --bihu-vermilion: #c63a2e;
+  --soft-ivory: #faf7f0;
+  --natural-bamboo: #c8b07d;
+  --water-blue: #4a7c89;
+}
+
+/* Future State Theme Layers */
+[data-state="kerala"] {
+  --forest: #143326;
+  --saffron: #c49a3a;
+  --accent: #1d5e3f;
+  --accent-hover: #14452e;
+}
+
+[data-state="uttar-pradesh"] {
+  --forest: #2b211e;
+  --saffron: #c89b3c;
+  --accent: #8c2f39;
+  --accent-hover: #6e222a;
+}
+
+[data-state="rajasthan"] {
+  --forest: #36201c;
+  --saffron: #d49b42;
+  --accent: #b84a2a;
+  --accent-hover: #92391f;
+}
+
+[data-state="himachal-pradesh"] {
+  --forest: #1b2622;
+  --saffron: #52b788;
+  --accent: #2d6a4f;
+  --accent-hover: #1f4d39;
 }
 
 @theme inline {
@@ -31,11 +105,15 @@
   --color-surface-muted: var(--surface-muted);
   --color-text-primary: var(--text-primary);
   --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-text-label: var(--text-label);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-navy-brand: var(--navy-brand);
   --color-navy-soft: var(--navy-soft);
+  --color-forest: var(--forest);
+  --color-saffron: var(--saffron);
   --color-amber: var(--amber);
   --color-amber-soft: var(--amber-soft);
   --color-coral: var(--coral);
@@ -61,8 +139,99 @@ body {
   outline-offset: 2px;
 }
 
+@keyframes heroDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-0.75%, -0.5%, 0);
+  }
+}
+
+@keyframes riverGlide {
+  0% {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  100% {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+@keyframes waterShimmer {
+  0%,
+  100% {
+    opacity: 0.38;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+.safar-hero-pan {
+  animation: heroDrift 24s ease-in-out infinite alternate;
+}
+
+.safar-river-glide {
+  animation: riverGlide 14s ease-in-out infinite alternate;
+}
+
+.safar-water-shimmer {
+  animation: waterShimmer 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safar-hero-pan,
+  .safar-river-glide,
+  .safar-water-shimmer {
+    animation: none;
+    transform: none;
+  }
+
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}
+
 /* Keep Leaflet controls below sticky headers and modal drawers */
 .leaflet-container {
   font-family: var(--font-sans);
   z-index: 1;
+}
+
+/* Assam visual accents: calm river-line flow and edge bamboo-leaf sway */
+@keyframes safar-wave-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes safar-bamboo-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.safar-wave-drift {
+  animation: safar-wave-drift 24s linear infinite;
+}
+
+.safar-bamboo-sway {
+  transform-origin: top right;
+  animation: safar-bamboo-sway 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safar-wave-drift,
+  .safar-bamboo-sway {
+    animation: none;
+    transform: none;
+  }
 }

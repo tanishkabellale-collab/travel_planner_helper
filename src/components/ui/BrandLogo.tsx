@@ -15,7 +15,7 @@ export function BrandLogo({ size = "md", className }: BrandLogoProps) {
   return (
     <Image
       src="/images/safar-go-logo.png"
-      alt="Safar Go — Your trusted local guide, exactly when you need it."
+      alt="SAFAR GO — Your verified local travel companion"
       width={1024}
       height={682}
       priority

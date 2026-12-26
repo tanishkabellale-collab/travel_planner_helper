@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Safar Go — Your trusted local guide, exactly when you need it.",
+  title: "SAFAR GO — Your verified local travel companion",
   description:
-    "Safar Go helps travelers find reliable connectivity, essential utilities, care, menus, and local insights.",
+    "Plan smarter. Travel safer. Explore locally. Discover Maharashtra forts, verified local experiences, connectivity, power, care, and menus.",
   icons: {
     icon: "/images/safar-go-logo.png",
   },
@@ -29,7 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      data-state="maharashtra"
+      className={`${manrope.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-screen bg-surface font-sans text-text-primary antialiased">
         {children}
       </body>
