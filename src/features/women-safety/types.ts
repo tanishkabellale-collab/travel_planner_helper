@@ -39,6 +39,7 @@ export interface CrimeStatisticsMeta {
 }
 
 export interface SafetyOfficialDataset {
+  national_helplines: readonly SafetyHelplineRecord[];
   helplines: readonly SafetyHelplineRecord[];
   one_stop_centres: readonly OneStopCentreRecord[];
   crime_statistics: CrimeStatisticsMeta;
