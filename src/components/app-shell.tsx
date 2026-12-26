@@ -9,8 +9,11 @@ import {
   Info,
   MapPin,
   MoreHorizontal,
+  Pause,
+  Play,
   User,
 } from "lucide-react";
+import { useTravelerlyTheme } from "./theme-provider";
 import { AVAILABLE_CITIES } from "@/lib/constants";
 import { MOBILE_PRIMARY_NAV, NAV_GROUPS } from "@/lib/navigation";
 import type { AuthSessionUser } from "@/lib/types";
@@ -39,6 +42,8 @@ function isRouteActive(pathname: string, href: string): boolean {
 export function AppShell({ children, user, isDemoMode }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { animationsEnabled, setAnimationsEnabled, reducedMotion } =
+    useTravelerlyTheme();
   const [moreOpen, setMoreOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [city, setCity] = useState("Pune");
@@ -235,6 +240,34 @@ export function AppShell({ children, user, isDemoMode }: AppShellProps) {
                 aria-hidden="true"
               />
             </label>
+
+            <button
+              type="button"
+              onClick={() => setAnimationsEnabled(!animationsEnabled)}
+              aria-pressed={!animationsEnabled}
+              aria-label={
+                reducedMotion
+                  ? "Animations paused by system reduced motion"
+                  : animationsEnabled
+                    ? "Turn animations off"
+                    : "Turn animations on"
+              }
+              title={
+                reducedMotion
+                  ? "Reduced motion active"
+                  : animationsEnabled
+                    ? "Animations on (click to pause)"
+                    : "Animations off (click to enable)"
+              }
+              disabled={reducedMotion}
+              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--card)] text-[var(--ink)] hover:bg-[#F3E5C5] disabled:opacity-60 cursor-pointer"
+            >
+              {animationsEnabled && !reducedMotion ? (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
 
             <button
               type="button"

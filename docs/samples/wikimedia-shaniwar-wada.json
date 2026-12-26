@@ -1,0 +1,255 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "normalized": [
+      {
+        "from": "File:Shaniwar_Wada,_Poone_01.jpg",
+        "to": "File:Shaniwar Wada, Poone 01.jpg"
+      },
+      {
+        "from": "File:Shaniwar_Wada,_Poone_02.jpg",
+        "to": "File:Shaniwar Wada, Poone 02.jpg"
+      }
+    ],
+    "pages": {
+      "51273789": {
+        "pageid": 51273789,
+        "ns": 6,
+        "title": "File:Shaniwar Wada, Poone 02.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 3053474,
+            "width": 4608,
+            "height": 3456,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Shaniwar_Wada%2C_Poone_02.jpg/960px-Shaniwar_Wada%2C_Poone_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 960,
+            "thumbheight": 720,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Shaniwar_Wada%2C_Poone_02.jpg/1920px-Shaniwar_Wada%2C_Poone_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Shaniwar_Wada%2C_Poone_02.jpg/960px-Shaniwar_Wada%2C_Poone_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 960,
+              "height": 720,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Shaniwar_Wada%2C_Poone_02.jpg/1920px-Shaniwar_Wada%2C_Poone_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Shaniwar_Wada%2C_Poone_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada,_Poone_02.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/51273789",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2016-09-09 15:30:39",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Shaniwar Wada, Poone 02",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Self-published work|Unknown date|Images from Wiki Loves Monuments 2016|ASI monuments with known IDs|Uploaded via Campaign:wlm-in|Images from Wiki Loves Monuments 2016 in India|WLM 2016 India unreviewed|Cannons at Shaniwarwada",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "GPSLatitude": {
+                "value": "18.519075",
+                "source": "commons-desc-page"
+              },
+              "GPSLongitude": {
+                "value": "73.855450",
+                "source": "commons-desc-page"
+              },
+              "GPSMapDatum": {
+                "value": "WGS-84",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "This is a photo of <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Archaeological_Survey_of_India\" class=\"extiw\" title=\"en:Archaeological Survey of India\"><span lang=\"en\" dir=\"ltr\">ASI monument</span></a></span> number",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "Unknown date",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Pragya_Sharan&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Pragya Sharan (page does not exist)\">Pragya Sharan</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 4.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-4.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            },
+            "mime": "image/jpeg"
+          }
+        ]
+      },
+      "51273790": {
+        "pageid": 51273790,
+        "ns": 6,
+        "title": "File:Shaniwar Wada, Poone 01.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 3024111,
+            "width": 3456,
+            "height": 4608,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Shaniwar_Wada%2C_Poone_01.jpg/960px-Shaniwar_Wada%2C_Poone_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 960,
+            "thumbheight": 1280,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Shaniwar_Wada%2C_Poone_01.jpg/1920px-Shaniwar_Wada%2C_Poone_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Shaniwar_Wada%2C_Poone_01.jpg/960px-Shaniwar_Wada%2C_Poone_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 960,
+              "height": 1280,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Shaniwar_Wada%2C_Poone_01.jpg/1920px-Shaniwar_Wada%2C_Poone_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Shaniwar_Wada%2C_Poone_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Shaniwar_Wada,_Poone_01.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/51273790",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2016-09-09 15:30:39",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Shaniwar Wada, Poone 01",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Self-published work|Images from Wiki Loves Monuments 2016|ASI monuments with known IDs|Uploaded via Campaign:wlm-in|Images from Wiki Loves Monuments 2016 in India|WLM 2016 India unreviewed|Delhi Gate (Shaniwar Wada)",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "GPSLatitude": {
+                "value": "18.519075",
+                "source": "commons-desc-page"
+              },
+              "GPSLongitude": {
+                "value": "73.855450",
+                "source": "commons-desc-page"
+              },
+              "GPSMapDatum": {
+                "value": "WGS-84",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "This is a photo of <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Archaeological_Survey_of_India\" class=\"extiw\" title=\"en:Archaeological Survey of India\"><span lang=\"en\" dir=\"ltr\">ASI monument</span></a></span> number",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "1899-11-30",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Pragya_Sharan&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Pragya Sharan (page does not exist)\">Pragya Sharan</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 4.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-4.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            },
+            "mime": "image/jpeg"
+          }
+        ]
+      }
+    }
+  }
+}

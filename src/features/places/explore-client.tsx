@@ -21,6 +21,7 @@ import type { PlaceSummary, PlaceType } from "@/lib/types";
 import { cn, formatFactValue } from "@/lib/utils";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { PalaceLineArt, PlaceCardIllustration } from "@/components/heritage-art";
+import { MotionReveal } from "@/components/motion-card";
 import {
   EmptyState,
   ErrorState,
@@ -491,13 +492,13 @@ export function ExploreClient({
                 onAction={clearAllFilters}
               />
             ) : (
-              places.map((place) => {
+              places.map((place, idx) => {
                 const isSelected = place.id === selectedPlace?.id;
                 const isSaved = savedIds.has(place.id);
 
                 return (
+                  <MotionReveal key={place.id} index={idx}>
                   <article
-                    key={place.id}
                     className={cn(
                       "rounded-[16px] border bg-[var(--card)] p-4 transition-shadow min-w-0",
                       isSelected
@@ -580,6 +581,7 @@ export function ExploreClient({
                       </div>
                     </div>
                   </article>
+                  </MotionReveal>
                 );
               })
             )}

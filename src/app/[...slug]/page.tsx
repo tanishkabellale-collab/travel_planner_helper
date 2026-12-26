@@ -9,13 +9,6 @@ interface RouteMeta {
 }
 
 const PLANNED_ROUTES: Record<string, RouteMeta> = {
-  accessibility: {
-    title: "Accessibility Explorer",
-    section: "Explore",
-    phase: "Phase 2",
-    description:
-      "Dedicated view for step-free entry, ramps, lifts, door widths, accessible toilets, and parking — showing only checked facts.",
-  },
   "explore/local-picks": {
     title: "Local Picks",
     section: "Explore",

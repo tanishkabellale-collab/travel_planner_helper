@@ -41,6 +41,7 @@
   --font-sans: var(--font-mukta), "Mukta", system-ui, sans-serif;
 }
 
+/* Smooth 400ms theme crossfade */
 html,
 body {
   background-color: var(--cream);
@@ -49,7 +50,66 @@ body {
   font-size: 16px;
   line-height: 1.5;
   overflow-x: hidden;
+  transition: background-color 400ms ease, color 400ms ease;
   -webkit-font-smoothing: antialiased;
+}
+
+/* State theme ambient loops (transform + opacity only, paused when off/hidden/reduced motion) */
+@keyframes travelerly-glide-x {
+  0% {
+    transform: translateX(-80px);
+  }
+  100% {
+    transform: translateX(760px);
+  }
+}
+
+@keyframes travelerly-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(-18px);
+  }
+  50% {
+    transform: translateX(24px);
+  }
+}
+
+@keyframes travelerly-snow-fall {
+  0% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+
+.theme-art-animate .travelerly-camel {
+  animation: travelerly-glide-x 26s linear infinite;
+}
+
+.theme-art-animate .travelerly-boat {
+  animation: travelerly-glide-x 28s linear infinite;
+}
+
+.theme-art-animate .travelerly-clouds {
+  animation: travelerly-cloud-drift 18s ease-in-out infinite;
+}
+
+.theme-art-animate .travelerly-snow circle {
+  animation: travelerly-snow-fall 11s linear infinite;
+}
+
+.theme-art-still .travelerly-camel,
+.theme-art-still .travelerly-boat,
+.theme-art-still .travelerly-clouds,
+.theme-art-still .travelerly-snow circle {
+  animation: none !important;
 }
 
 h1,

@@ -1,9 +1,19 @@
 # Travelerly — PROGRESS.md
 
-**Phase:** Phase 1 — Foundation and Working Flow  
+**Phase:** Phase 2 complete — starting Phase 3  
 **Date:** 26 December 2026
 
-## Done
+## Phase 2 Done
+- Installed `animejs@4.5.0` (MIT) and `sharp@0.35.6` (Apache-2.0) after checking versions, exports, and licences.
+- Built 5 state theme configs in `src/themes/` (`default.ts`, `maharashtra.ts`, `rajasthan.ts`, `kerala.ts`, `himachal.ts`), `TravelerlyThemeProvider` (CSS crossfade 400ms, `useSyncExternalStore` for `prefers-reduced-motion` and tab-hidden pause, animation off switch), and original SVG `StateThemeArt` (camel 26s, houseboat 28s, clouds 3 elements, snowfall 12 elements ≤20).
+- Built 6-stop Home scroll journey (`src/features/home/home-journey-client.tsx`) using Anime.js v4 named imports (`animate`, `onScroll`, `svg.createDrawable`, `svg.createMotionPath`) with clean unmount `.revert()` and final still state under reduced motion / animations off.
+- Added `MotionReveal` (`import { motion } from "motion/react"`): 12px rise + fade, 250ms, 60ms stagger, once only.
+- Added Accessibility Explorer (`/accessibility`) filtering known accessibility facts including minimum `door_width_cm` and excluding `unknown` values.
+- Downloaded and converted real Wikimedia Commons Pune photos via `sharp` to WebP with full attribution logged in `docs/CREDITS.md` (`public/images/aga-khan-palace.webp`, `public/images/shaniwar-wada.webp`).
+- Saved raw Wikimedia Commons and Overpass API Pune samples in `docs/samples/`.
+- Verified: `typecheck` 0 errors, `lint` 0 errors, `test` 9/9 passed, `build` passed, Playwright Phase 1 (3/3) & Phase 2 (5/5) passed (including 360/768/1440px zero overflow, reduced motion, unknown door width exclusion, save/remove persistence).
+
+## Phase 1 Done
 - Initialized Git repository and Next.js 16 (App Router, TypeScript strict) project with Tailwind v4, Radix Dialog/Slot, Lucide, Motion, Zod v4, MapLibre GL, `@supabase/supabase-js`, `@supabase/ssr`, Vitest, and Playwright.
 - Added design tokens (`#6B1420`, `#E2B04A`, `#FBF1DC`, `#FFF8EA`, `#1F4D3A`, `#2B1A14`, `#F6D38B`, `#DDC08A`), Cormorant Garamond headings, Mukta body (16px+), 8pt spacing, 8px controls / 16px cards / full chips, and visible `:focus-visible` outlines.
 - Built responsive Heritage App Shell:

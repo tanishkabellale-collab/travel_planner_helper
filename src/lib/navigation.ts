@@ -45,7 +45,7 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
     items: [
       { label: "Home", href: "/", icon: "home", built: true },
       { label: "Explore", href: "/explore", icon: "compass", built: true },
-      { label: "Accessibility", href: "/accessibility", icon: "accessibility" },
+      { label: "Accessibility", href: "/accessibility", icon: "accessibility", built: true },
       { label: "Local Picks", href: "/explore/local-picks", icon: "sparkles" },
       { label: "Crowd Levels", href: "/explore/crowds", icon: "users" },
     ],

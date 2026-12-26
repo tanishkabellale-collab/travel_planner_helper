@@ -1,0 +1,255 @@
+﻿{
+    "version":  0.6,
+    "generator":  "Overpass API via overpass-rust v.0.3.6",
+    "osm3s":  {
+                  "timestamp_osm_base":  "2026-12-26T13:10:34Z",
+                  "timestamp_areas_base":  "2026-12-26T10:35:51Z",
+                  "copyright":  "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+              },
+    "elements":  [
+                     {
+                         "type":  "node",
+                         "id":  343304315,
+                         "lat":  18.5288773,
+                         "lon":  73.8744146,
+                         "tags":  {
+                                      "addr:city":  "Pune",
+                                      "addr:housenumber":  "Near Jahangir Hospital",
+                                      "addr:street":  "Sassoon Marg",
+                                      "internet_access":  "wlan",
+                                      "name":  "Pune Junction",
+                                      "name:en":  "Pune Junction",
+                                      "name:hi":  "à¤ªà¥à¤£à¥ à¤à¤à¤à¥à¤¶à¤¨",
+                                      "name:mr":  "à¤ªà¥à¤£à¥ à¤à¤à¤à¥à¤¶à¤¨",
+                                      "name:ta":  "à¤ªà¥à¤£à¥ à¤à¤à¤à¥à¤¶à¤¨",
+                                      "network":  "IR",
+                                      "operator":  "CR",
+                                      "public_transport":  "station",
+                                      "railway":  "station",
+                                      "railway:ref":  "PUNE",
+                                      "ref":  "PUNE",
+                                      "short_name":  "Pune Jn.",
+                                      "short_name:hi":  "à¤ªà¥à¤£à¥ à¤à¤",
+                                      "short_name:mr":  "à¤ªà¥à¤£à¥ à¤à¤",
+                                      "short_name:ta":  "à¤ªà¥à¤£à¥ à¤à¤",
+                                      "train":  "yes",
+                                      "wheelchair":  "limited",
+                                      "wikidata":  "Q3632576"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  508047952,
+                         "lat":  18.5378515,
+                         "lon":  73.8355739,
+                         "tags":  {
+                                      "addr:city":  "Pune",
+                                      "addr:district":  "Pune",
+                                      "addr:postcode":  "411016",
+                                      "addr:street":  "Ganeshkhind Road",
+                                      "air_conditioning":  "yes",
+                                      "amenity":  "cinema",
+                                      "cinema:3D":  "yes",
+                                      "deaf:description:en":  "This cinema regularily offers movies with subtitles",
+                                      "description":  "One of the very first multi-plex cinemas to open in Pune.",
+                                      "drive_in":  "no",
+                                      "lift_gate:type":  "double",
+                                      "name":  "E-Square Multiplex",
+                                      "open_air":  "no",
+                                      "opening_hours":  "Mo-Su 08:00-22:00",
+                                      "operator":  "E Square",
+                                      "payment:cash":  "yes",
+                                      "payment:credit_cards":  "yes",
+                                      "payment:debit_cards":  "yes",
+                                      "payment:online_payment":  "yes",
+                                      "payment:online_wallet":  "yes",
+                                      "screen":  "6",
+                                      "website":  "https://in.bookmyshow.com/pune/cinemas/esquare-carnival-university-road/CLAC",
+                                      "wheelchair":  "yes",
+                                      "wikimedia_commons":  "File:Esquare3.jpg"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  637780421,
+                         "lat":  18.5111660,
+                         "lon":  73.9281550,
+                         "tags":  {
+                                      "addr:city":  "Pune",
+                                      "addr:country":  "IN",
+                                      "addr:postcode":  "411013",
+                                      "addr:state":  "Maharashtra",
+                                      "addr:street":  "Magarpatta Inner Circle",
+                                      "internet_access":  "wired",
+                                      "name":  "Magarpatta City Public School",
+                                      "phone":  "+91 20 26814033",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  763457063,
+                         "lat":  18.5536864,
+                         "lon":  73.8068100,
+                         "tags":  {
+                                      "addr:city":  "Pune",
+                                      "addr:district":  "Pune",
+                                      "addr:postcode":  "411007",
+                                      "addr:street":  "Shankarao Gaikwad Path",
+                                      "air_conditioning":  "yes",
+                                      "check_date":  "2024-02-14",
+                                      "name":  "Croma",
+                                      "name:en":  "Croma",
+                                      "name:mr":  "à¤à¥à¤°à¥à¤®à¤¾",
+                                      "opening_hours":  "Mo-Su 11:00-21:30",
+                                      "payment:credit_cards":  "yes",
+                                      "payment:debit_cards":  "yes",
+                                      "phone":  "+91 897 679 0990",
+                                      "shop":  "vacant",
+                                      "website":  "https://www.croma.com",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  1416042242,
+                         "lat":  18.5458144,
+                         "lon":  73.8820700,
+                         "tags":  {
+                                      "addr:city":  "Pune",
+                                      "addr:postcode":  "411006",
+                                      "addr:street":  "Deccan College Road",
+                                      "amenity":  "place_of_worship",
+                                      "check_date":  "2026-03-09",
+                                      "denomination":  "hindu",
+                                      "internet_access":  "wlan",
+                                      "internet_access:fee":  "no",
+                                      "name":  "Tarkeshwar Shiva Temple",
+                                      "name:mr":  "à¤¤à¤¾à¤°à¤à¥à¤¶à¥à¤µà¤°",
+                                      "religion":  "hindu",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  1884355789,
+                         "lat":  18.4991655,
+                         "lon":  73.8217950,
+                         "tags":  {
+                                      "addr:place":  "Paschimanagari",
+                                      "addr:postcode":  "411038",
+                                      "brand":  "Big Bazaar",
+                                      "brand:wikidata":  "Q3631008",
+                                      "name":  "Reliance Smart Bazaar",
+                                      "name:mr":  "à¤¬à¤¿à¤ à¤¬à¤à¤¾à¤°",
+                                      "opening_hours":  "Mo-Su 07:00-21:00",
+                                      "shop":  "supermarket",
+                                      "website":  "https://stores.reliancesmartbazaar.com/reliance-smart-bazaar-shopping-outlet-kothrud-pune-280107/Home",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  2036476888,
+                         "lat":  18.4777980,
+                         "lon":  73.9016322,
+                         "tags":  {
+                                      "addr:city":  "Pune",
+                                      "addr:country":  "IN",
+                                      "addr:postcode":  "411048",
+                                      "addr:state":  "Maharashtra",
+                                      "addr:street":  "Narayan Annaji Shinde Road",
+                                      "amenity":  "cafe",
+                                      "atm":  "no",
+                                      "cuisine":  "coffee_shop",
+                                      "drive_through":  "no",
+                                      "internet_access":  "wlan",
+                                      "name":  "Brew Brothers",
+                                      "outdoor_seating":  "yes",
+                                      "smoking":  "outside",
+                                      "takeaway":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  2131145553,
+                         "lat":  18.1521653,
+                         "lon":  74.5737712,
+                         "tags":  {
+                                      "amenity":  "doctors",
+                                      "name":  "Dr. Raje"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  2183530544,
+                         "lat":  18.5521383,
+                         "lon":  73.8924983,
+                         "tags":  {
+                                      "addr:postcode":  "411006",
+                                      "addr:street":  "Don Bosco Marg",
+                                      "building":  "office",
+                                      "entrance":  "yes",
+                                      "name":  "Muttha Towers",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  2210952128,
+                         "lat":  18.4973948,
+                         "lon":  73.8194764,
+                         "tags":  {
+                                      "access":  "private",
+                                      "barrier":  "gate",
+                                      "bicycle":  "yes",
+                                      "foot":  "yes",
+                                      "horse":  "no",
+                                      "material":  "metal",
+                                      "motor_vehicle":  "yes",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  2262882760,
+                         "lat":  18.4754429,
+                         "lon":  73.8562369,
+                         "tags":  {
+                                      "bench":  "yes",
+                                      "bin":  "yes",
+                                      "bus":  "yes",
+                                      "highway":  "bus_stop",
+                                      "lit":  "yes",
+                                      "name":  "Padmavati Bus Stop",
+                                      "public_transport":  "platform",
+                                      "shelter":  "yes",
+                                      "wheelchair":  "yes"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  2432308802,
+                         "lat":  18.6486364,
+                         "lon":  73.7647160,
+                         "tags":  {
+                                      "addr:city":  "pimpri chinhwad",
+                                      "addr:housenumber":  "ganga nagar road",
+                                      "addr:postcode":  "411044",
+                                      "addr:street":  "pradhikaran, nigdi",
+                                      "description":  "Akurdi Railway Station, pradhikaran,nigdi,pune",
+                                      "internet_access":  "no",
+                                      "name":  "Akurdi",
+                                      "network":  "IR",
+                                      "operator":  "CR",
+                                      "public_transport":  "station",
+                                      "railway":  "station",
+                                      "ref":  "AKRD",
+                                      "train":  "yes",
+                                      "wheelchair":  "yes",
+                                      "wikidata":  "Q15178790",
+                                      "wikipedia":  "en:Akurdi railway station"
+                                  }
+                     }
+                 ]
+}
