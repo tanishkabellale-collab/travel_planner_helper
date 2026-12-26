@@ -5,10 +5,33 @@ import { createSupabaseServerClient } from "../db/supabase-server";
 import type { AuthSessionUser } from "../types";
 import { isLocalHost } from "../utils";
 
+export function isDemoAdminAllowedForEnv(
+  env: { NODE_ENV?: string; VERCEL?: string; VERCEL_ENV?: string },
+  hostHeader: string | null | undefined
+): boolean {
+  // Demo admin is strictly IMPOSSIBLE in production or hosted environments,
+  // regardless of any Host or x-forwarded-host headers.
+  if (
+    env.NODE_ENV === "production" ||
+    env.VERCEL === "1" ||
+    Boolean(env.VERCEL_ENV)
+  ) {
+    return false;
+  }
+  return isLocalHost(hostHeader);
+}
+
 export async function isLocalRequest(): Promise<boolean> {
   const hdrs = await headers();
-  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host");
-  return isLocalHost(host);
+  // Never trust x-forwarded-host for privilege checks.
+  return isDemoAdminAllowedForEnv(
+    {
+      NODE_ENV: process.env.NODE_ENV,
+      VERCEL: process.env.VERCEL,
+      VERCEL_ENV: process.env.VERCEL_ENV,
+    },
+    hdrs.get("host")
+  );
 }
 
 /**
