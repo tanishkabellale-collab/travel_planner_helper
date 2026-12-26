@@ -1,0 +1,495 @@
+[
+  {
+    "externalId": "node/343304315",
+    "type": "wifi",
+    "name": "Pune Junction",
+    "address": "Near Jahangir Hospital, Sassoon Marg",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5288773,
+    "lng": 73.8744146,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "download_mbps",
+        "value": null,
+        "unit": "Mbps",
+        "status": "unknown"
+      },
+      {
+        "key": "paid",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "step_free",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "ff96ce13-c8da-46fb-8580-44e7d54a2c57",
+    "external_url": "https://www.openstreetmap.org/node/343304315"
+  },
+  {
+    "externalId": "node/508047952",
+    "type": "access",
+    "name": "E-Square Multiplex",
+    "address": "Ganeshkhind Road",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5378515,
+    "lng": 73.8355739,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "afa24d0d-8e12-439a-881a-cfbaab40baf2",
+    "external_url": "https://www.openstreetmap.org/node/508047952"
+  },
+  {
+    "externalId": "node/637780421",
+    "type": "access",
+    "name": "Magarpatta City Public School",
+    "address": "Magarpatta Inner Circle",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.511166,
+    "lng": 73.928155,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "964d92cc-954a-4ee9-8e1b-9c77e4ce4184",
+    "external_url": "https://www.openstreetmap.org/node/637780421"
+  },
+  {
+    "externalId": "node/1416042242",
+    "type": "wifi",
+    "name": "Tarkeshwar Shiva Temple",
+    "address": "Deccan College Road",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5458144,
+    "lng": 73.88207,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "download_mbps",
+        "value": null,
+        "unit": "Mbps",
+        "status": "unknown"
+      },
+      {
+        "key": "paid",
+        "value": false,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "6eb91037-59cf-4d8a-8440-0277d09c4a92",
+    "external_url": "https://www.openstreetmap.org/node/1416042242"
+  },
+  {
+    "externalId": "node/1884355789",
+    "type": "access",
+    "name": "Reliance Smart Bazaar",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.4991655,
+    "lng": 73.821795,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "16bcab3c-2802-40a9-8bc0-e7ec1bdab2ae",
+    "external_url": "https://www.openstreetmap.org/node/1884355789"
+  },
+  {
+    "externalId": "node/2036476888",
+    "type": "wifi",
+    "name": "Brew Brothers",
+    "address": "Narayan Annaji Shinde Road",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.477798,
+    "lng": 73.9016322,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "download_mbps",
+        "value": null,
+        "unit": "Mbps",
+        "status": "unknown"
+      },
+      {
+        "key": "paid",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      }
+    ],
+    "id": "b291b9c3-961b-454e-8273-eda195205993",
+    "external_url": "https://www.openstreetmap.org/node/2036476888"
+  },
+  {
+    "externalId": "node/2131145553",
+    "type": "doctor",
+    "name": "Dr. Raje",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.1521653,
+    "lng": 74.5737712,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "5505b2ff-4b5c-4871-8efc-12bbccbb7083",
+    "external_url": "https://www.openstreetmap.org/node/2131145553"
+  },
+  {
+    "externalId": "node/2183530544",
+    "type": "access",
+    "name": "Muttha Towers",
+    "address": "Don Bosco Marg",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5521383,
+    "lng": 73.8924983,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "bcd3c18b-1c5d-4992-8137-c162e831fa20",
+    "external_url": "https://www.openstreetmap.org/node/2183530544"
+  },
+  {
+    "externalId": "node/2262882760",
+    "type": "access",
+    "name": "Padmavati Bus Stop",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.4754429,
+    "lng": 73.8562369,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "aa1bbf96-3172-4abf-8aa8-c16dd526f912",
+    "external_url": "https://www.openstreetmap.org/node/2262882760"
+  },
+  {
+    "externalId": "node/2432308802",
+    "type": "access",
+    "name": "Akurdi",
+    "address": "ganga nagar road, pradhikaran, nigdi",
+    "city": "pimpri chinhwad",
+    "state": "Maharashtra",
+    "lat": 18.6486364,
+    "lng": 73.764716,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [
+      {
+        "key": "step_free",
+        "value": true,
+        "unit": null,
+        "status": "needs_verification"
+      },
+      {
+        "key": "ramp",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "lift",
+        "value": null,
+        "unit": null,
+        "status": "unknown"
+      },
+      {
+        "key": "door_width_cm",
+        "value": null,
+        "unit": "cm",
+        "status": "unknown"
+      }
+    ],
+    "id": "8b1eb8d5-d365-4336-89dd-f784f21eb561",
+    "external_url": "https://www.openstreetmap.org/node/2432308802"
+  },
+  {
+    "externalId": "node/1065057902",
+    "type": "doctor",
+    "name": "Dr. Rangappa's Ayurvedic Clinic",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5437305,
+    "lng": 73.7852375,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "56d86f49-083e-4153-845e-4d93cc0226c2",
+    "external_url": "https://www.openstreetmap.org/node/1065057902"
+  },
+  {
+    "externalId": "node/1065057907",
+    "type": "doctor",
+    "name": "VitaLife Clinic",
+    "address": "111, Mont Vert Arcade, Pashan-Sus Road",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5424692,
+    "lng": 73.7907426,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "e855df6e-32cd-4254-8a16-b06aa7f3a768",
+    "external_url": "https://www.openstreetmap.org/node/1065057907"
+  },
+  {
+    "externalId": "node/1068774759",
+    "type": "doctor",
+    "name": "Dr. Nitin Joglekar's Clinic",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5435561,
+    "lng": 73.7843869,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "13c01904-d934-4bc2-880c-abe24946cb78",
+    "external_url": "https://www.openstreetmap.org/node/1068774759"
+  },
+  {
+    "externalId": "node/1309316784",
+    "type": "doctor",
+    "name": "Dr. Mudgerikar Clinic",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.477361,
+    "lng": 73.819019,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "5670a914-6534-41fd-8f2a-f14924ab2a10",
+    "external_url": "https://www.openstreetmap.org/node/1309316784"
+  },
+  {
+    "externalId": "node/672120487",
+    "type": "hospital",
+    "name": "Sardar Patel Cantonment General Hospital",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.5027163,
+    "lng": 73.87712,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "bdb7f15c-d838-49b5-8f4d-53be3479aee8",
+    "external_url": "https://www.openstreetmap.org/node/672120487"
+  },
+  {
+    "externalId": "node/674697804",
+    "type": "hospital",
+    "name": "Dr. Babasaheb Ambedkar Cantonment General Hospital",
+    "address": null,
+    "city": "Pune",
+    "state": "Maharashtra",
+    "lat": 18.569025,
+    "lng": 73.8486994,
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL",
+    "is_demo": false,
+    "facts": [],
+    "id": "86eb2894-b6cb-4d6b-8354-54e4fea1dedc",
+    "external_url": "https://www.openstreetmap.org/node/674697804"
+  }
+]

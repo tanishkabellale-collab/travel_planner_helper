@@ -115,8 +115,22 @@ export function PlaceDetailPanel({
             <strong className="text-[var(--ink)]">Source:</strong>{" "}
             {uniqueSources.length > 0
               ? uniqueSources.join(" · ")
-              : "No source recorded yet"}
+              : place.source_name ?? "No source recorded yet"}
+            {place.source_licence ? ` (${place.source_licence})` : ""}
           </p>
+          {place.external_url ? (
+            <p className="mt-1">
+              <a
+                href={place.external_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--maroon)] underline"
+              >
+                View source on OpenStreetMap
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </p>
+          ) : null}
         </div>
 
         {/* Actions */}

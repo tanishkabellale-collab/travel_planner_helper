@@ -26,10 +26,80 @@ import {
   DEMO_SOURCES,
   type SeedPlaceRow,
 } from "./seed-data";
+import osmPlacesRaw from "./osm-pune-places.json";
+
+interface ExtendedSeedPlace extends SeedPlaceRow {
+  external_url?: string | null;
+  source_name?: string | null;
+  source_licence?: string | null;
+}
+
+const OSM_SOURCE: SourceRecord = {
+  id: "10000000-0000-4000-8000-000000000004",
+  name: "OpenStreetMap (Overpass API)",
+  type: "osm_import",
+  url: "https://www.openstreetmap.org/copyright",
+  licence: "ODbL",
+  fetched_at: "2026-12-26T13:10:34Z",
+};
+
+function loadOsmSeedData(): { places: ExtendedSeedPlace[]; facts: FactRecord[] } {
+  const places: ExtendedSeedPlace[] = [];
+  const facts: FactRecord[] = [];
+  const rows = osmPlacesRaw as Array<{
+    id: string;
+    type: SeedPlaceRow["type"];
+    name: string;
+    address: string | null;
+    city: string;
+    state: string;
+    lat: number;
+    lng: number;
+    external_url: string;
+    source: string;
+    licence: string;
+    facts: Array<{ key: string; value: FactRecord["value"]; unit: string | null; status: FactRecord["status"] }>;
+  }>;
+
+  for (const row of rows) {
+    places.push({
+      id: row.id,
+      type: row.type,
+      name: row.name,
+      address: row.address ?? "",
+      city: row.city,
+      state: row.state,
+      lat: row.lat,
+      lng: row.lng,
+      is_demo: false,
+      external_url: row.external_url,
+      source_name: row.source,
+      source_licence: row.licence,
+      created_at: OSM_SOURCE.fetched_at,
+    });
+    // Zero invented facts — preserve exact OSM-derived status ('needs_verification' or 'unknown').
+    for (const f of row.facts) {
+      facts.push({
+        id: `${row.id}:${f.key}`,
+        place_id: row.id,
+        key: f.key,
+        value: f.value,
+        unit: f.unit,
+        status: f.status === "verified" ? "needs_verification" : f.status,
+        source_id: f.status === "unknown" ? null : OSM_SOURCE.id,
+        source_name: f.status === "unknown" ? null : row.source,
+        source_url: f.status === "unknown" ? null : row.external_url,
+        source_licence: f.status === "unknown" ? null : row.licence,
+        checked_at: null,
+      });
+    }
+  }
+  return { places, facts };
+}
 
 interface DemoStoreState {
   sources: SourceRecord[];
-  places: SeedPlaceRow[];
+  places: ExtendedSeedPlace[];
   facts: FactRecord[];
   reports: ReportRecord[];
   verifications: VerificationRecord[];
@@ -40,13 +110,17 @@ interface DemoStoreState {
 }
 
 function createInitialStore(): DemoStoreState {
+  const osm = loadOsmSeedData();
   return {
-    sources: DEMO_SOURCES.map((s) => ({ ...s })),
-    places: DEMO_PLACES.map((p) => ({ ...p })),
-    facts: DEMO_FACTS.map((f) => ({
-      ...f,
-      value: Array.isArray(f.value) ? [...f.value] : f.value,
-    })),
+    sources: [...DEMO_SOURCES.map((s) => ({ ...s })), { ...OSM_SOURCE }],
+    places: [...DEMO_PLACES.map((p) => ({ ...p })), ...osm.places],
+    facts: [
+      ...DEMO_FACTS.map((f) => ({
+        ...f,
+        value: Array.isArray(f.value) ? [...f.value] : f.value,
+      })),
+      ...osm.facts,
+    ],
     reports: DEMO_INITIAL_REPORTS.map((r) => ({ ...r })),
     verifications: [],
     savedByUser: new Map<string, Set<string>>(),
@@ -72,7 +146,7 @@ export function resetDemoStoreForTests(): void {
 }
 
 function buildPlaceSummary(
-  place: SeedPlaceRow,
+  place: ExtendedSeedPlace,
   facts: FactRecord[],
   lat?: number,
   lng?: number
@@ -97,8 +171,15 @@ function buildPlaceSummary(
     lat: place.lat,
     lng: place.lng,
     is_demo: place.is_demo,
+    external_url: place.external_url ?? null,
+    source_name: place.source_name ?? null,
+    source_licence: place.source_licence ?? null,
     distance_m,
-    overall_status: computeOverallStatus(placeFacts),
+    overall_status: place.is_demo
+      ? computeOverallStatus(placeFacts)
+      : placeFacts.length === 0
+        ? "needs_verification"
+        : computeOverallStatus(placeFacts),
     facts: placeFacts,
     created_at: place.created_at,
   };
@@ -432,5 +513,30 @@ export class DemoRepository implements TravelerlyRepository {
     };
     store.cases.unshift(record);
     return { ...record };
+  }
+
+  async updatePlace(input: {
+    id: string;
+    name?: string;
+    address?: string | null;
+    type?: SeedPlaceRow["type"];
+    admin_id: string;
+  }): Promise<PlaceSummary> {
+    const store = getStore();
+    const place = store.places.find((p) => p.id === input.id);
+    if (!place) throw new Error("NOT_FOUND:Place not found.");
+    if (input.name !== undefined) place.name = input.name.trim();
+    if (input.address !== undefined) place.address = input.address?.trim() ?? "";
+    if (input.type !== undefined) place.type = input.type;
+
+    store.auditLogs.unshift({
+      id: crypto.randomUUID(),
+      actor_id: input.admin_id,
+      action: "edit_place",
+      table_name: "places",
+      record_id: place.id,
+      at: new Date().toISOString(),
+    });
+    return buildPlaceSummary(place, store.facts);
   }
 }

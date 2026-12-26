@@ -49,6 +49,9 @@ export interface PlaceSummary {
   lat: number;
   lng: number;
   is_demo: boolean;
+  external_url?: string | null;
+  source_name?: string | null;
+  source_licence?: string | null;
   distance_m: number | null;
   overall_status: FactStatus;
   facts: FactRecord[];

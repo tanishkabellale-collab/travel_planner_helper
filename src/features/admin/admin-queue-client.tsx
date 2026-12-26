@@ -11,7 +11,8 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { FACT_KEY_MAP } from "@/lib/constants";
-import type { AuditLogRecord, ReportRecord } from "@/lib/types";
+import type { AuditLogRecord, PlaceSummary, PlaceType, ReportRecord } from "@/lib/types";
+import { PLACE_TYPE_LABELS } from "@/lib/constants";
 import { cn, formatFactValue, formatShortDate } from "@/lib/utils";
 import { EmptyState, ErrorState } from "@/components/state-panels";
 import { StatusBadge } from "@/components/status-badge";
@@ -20,17 +21,26 @@ import { Button } from "@/components/ui/button";
 interface AdminQueueClientProps {
   initialReports: ReportRecord[];
   initialAuditLogs: AuditLogRecord[];
+  initialPlaces?: PlaceSummary[];
   mode: "demo" | "supabase";
 }
 
 export function AdminQueueClient({
   initialReports,
   initialAuditLogs,
+  initialPlaces = [],
   mode,
 }: AdminQueueClientProps) {
   const [tab, setTab] = useState<"pending" | "all">("pending");
   const [reports, setReports] = useState<ReportRecord[]>(initialReports);
   const [auditLogs, setAuditLogs] = useState<AuditLogRecord[]>(initialAuditLogs);
+  const [places, setPlaces] = useState<PlaceSummary[]>(initialPlaces);
+  const [editId, setEditId] = useState<string>(initialPlaces[0]?.id ?? "");
+  const [editName, setEditName] = useState<string>(initialPlaces[0]?.name ?? "");
+  const [editAddress, setEditAddress] = useState<string>(initialPlaces[0]?.address ?? "");
+  const [editType, setEditType] = useState<PlaceType>(initialPlaces[0]?.type ?? "wifi");
+  const [editMsg, setEditMsg] = useState<string | null>(null);
+  const [editBusy, setEditBusy] = useState(false);
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -92,6 +102,47 @@ export function AdminQueueClient({
       setError("Network error while saving review decision.");
     } finally {
       setBusyId(null);
+    }
+  }
+
+  function selectPlaceToEdit(id: string) {
+    setEditId(id);
+    setEditMsg(null);
+    const p = places.find((x) => x.id === id);
+    if (p) {
+      setEditName(p.name);
+      setEditAddress(p.address ?? "");
+      setEditType(p.type);
+    }
+  }
+
+  async function handleSavePlace(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editId) return;
+    setEditBusy(true);
+    setEditMsg(null);
+    try {
+      const res = await fetch(`/api/admin/places/${editId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: editName.trim(),
+          address: editAddress.trim() || null,
+          type: editType,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setEditMsg(data?.error?.message ?? "Could not save place changes.");
+        return;
+      }
+      setPlaces((prev) => prev.map((p) => (p.id === editId ? data.item : p)));
+      setEditMsg("Place updated and logged in the audit trail.");
+      await loadQueue(tab);
+    } catch {
+      setEditMsg("Network error saving place.");
+    } finally {
+      setEditBusy(false);
     }
   }
 
@@ -300,6 +351,74 @@ export function AdminQueueClient({
           })}
         </div>
       )}
+
+      {/* Place Editor */}
+      {places.length > 0 ? (
+        <section className="gold-ornament-border rounded-[16px] bg-[var(--card)] p-5 space-y-4">
+          <h2 className="font-heading text-[24px] font-bold text-[var(--maroon)]">
+            Place editor
+          </h2>
+          <form onSubmit={handleSavePlace} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="block sm:col-span-2">
+              <span className="text-[14px] font-semibold">Select place</span>
+              <select
+                value={editId}
+                onChange={(e) => selectPlaceToEdit(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border)] bg-white px-3 text-[15px] text-[var(--ink)]"
+              >
+                {places.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.is_demo ? "Demo" : "OSM"})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="text-[14px] font-semibold">Name</span>
+              <input
+                type="text"
+                required
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border)] bg-white px-3 text-[15px] text-[var(--ink)]"
+              />
+            </label>
+            <label className="block">
+              <span className="text-[14px] font-semibold">Type</span>
+              <select
+                value={editType}
+                onChange={(e) => setEditType(e.target.value as PlaceType)}
+                className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border)] bg-white px-3 text-[15px] text-[var(--ink)]"
+              >
+                {Object.entries(PLACE_TYPE_LABELS).map(([k, label]) => (
+                  <option key={k} value={k}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="text-[14px] font-semibold">Address</span>
+              <input
+                type="text"
+                value={editAddress}
+                onChange={(e) => setEditAddress(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border)] bg-white px-3 text-[15px] text-[var(--ink)]"
+              />
+            </label>
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
+              <Button type="submit" variant="primary" disabled={editBusy}>
+                {editBusy ? "Saving…" : "Save place"}
+              </Button>
+              {editMsg ? (
+                <p role="status" className="text-[14px] font-medium text-[var(--ink)]">
+                  {editMsg}
+                </p>
+              ) : null}
+            </div>
+          </form>
+        </section>
+      ) : null}
 
       {/* Audit Log */}
       <section className="gold-ornament-border rounded-[16px] bg-[var(--card)] p-5">

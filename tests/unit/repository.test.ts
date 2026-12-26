@@ -123,8 +123,10 @@ describe("DemoRepository trust rules & report workflow", () => {
   it("supports search and sort cleanly", async () => {
     const repo = new DemoRepository();
     const res = await repo.listPlaces({ q: "clinic", sort: "name" });
-    expect(res.items.length).toBe(2);
-    expect(res.items[0]?.name).toBe("Banyan Care Clinic (Demo)");
+    expect(res.items.length).toBeGreaterThanOrEqual(2);
+    expect(res.items.some((p) => p.name === "Banyan Care Clinic (Demo)")).toBe(true);
+    const names = res.items.map((p) => p.name);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
 });
 

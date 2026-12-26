@@ -39,15 +39,17 @@ export default async function AdminPage() {
   }
 
   const repo = getRepository();
-  const [reports, auditLogs] = await Promise.all([
+  const [reports, auditLogs, placeList] = await Promise.all([
     repo.listAdminReports("pending"),
     repo.listAuditLogs(),
+    repo.listPlaces({ page: 1, limit: 50, sort: "name" }),
   ]);
 
   return (
     <AdminQueueClient
       initialReports={reports}
       initialAuditLogs={auditLogs}
+      initialPlaces={placeList.items}
       mode={repo.mode}
     />
   );

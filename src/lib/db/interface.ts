@@ -56,6 +56,13 @@ export interface TravelerlyRepository {
     category: SupportCaseRecord["category"];
     description: string;
   }): Promise<SupportCaseRecord>;
+  updatePlace(input: {
+    id: string;
+    name?: string;
+    address?: string | null;
+    type?: PlaceType;
+    admin_id: string;
+  }): Promise<PlaceSummary>;
 }
 
 export function computeOverallStatus(facts: FactRecord[]): FactStatus {

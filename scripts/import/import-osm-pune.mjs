@@ -145,7 +145,7 @@ async function main() {
   const useLive = process.argv.includes("--live");
   let raw;
   if (useLive) {
-    const query = `[out:json][timeout:25];area["name"="Pune"]["boundary"="administrative"]->.a;(node["amenity"~"hospital|clinic|doctors|device_charging_station"](area.a);node["internet_access"~"wlan|yes"](area.a);node["wheelchair"](area.a);node["toilets:wheelchair"](area.a);node["tourism"~"attraction|museum"](area.a);node["historic"](area.a););out tags center 200;`;
+    const query = `[out:json][timeout:25];area["name"="Pune"]["boundary"="administrative"]->.a;(node["amenity"~"hospital|clinic|doctors|device_charging_station"](area.a);node["internet_access"~"wlan|yes"](area.a);node["wheelchair"](area.a);node["toilets:wheelchair"](area.a);node["tourism"~"attraction|museum"](area.a);node["historic"](area.a););out center 200;`;
     const res = await fetch("https://overpass-api.de/api/interpreter", {
       method: "POST",
       headers: {

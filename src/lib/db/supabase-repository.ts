@@ -431,4 +431,32 @@ export class SupabaseRepository implements TravelerlyRepository {
     if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
     return data as SupportCaseRecord;
   }
+
+  async updatePlace(input: {
+    id: string;
+    name?: string;
+    address?: string | null;
+    type?: PlaceSummary["type"];
+    admin_id: string;
+  }): Promise<PlaceSummary> {
+    const supabase = await this.getClient();
+    const patch: Record<string, string | null> = {};
+    if (input.name !== undefined) patch.name = input.name.trim();
+    if (input.address !== undefined) patch.address = input.address?.trim() ?? null;
+    if (input.type !== undefined) patch.type = input.type;
+
+    const { error } = await supabase.from("places").update(patch).eq("id", input.id);
+    if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
+
+    await supabase.from("audit_log").insert({
+      actor_id: input.admin_id,
+      action: "edit_place",
+      table_name: "places",
+      record_id: input.id,
+    });
+
+    const updated = await this.getPlaceById(input.id);
+    if (!updated) throw new Error("NOT_FOUND:Place not found after update.");
+    return updated;
+  }
 }
