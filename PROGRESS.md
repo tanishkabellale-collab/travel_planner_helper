@@ -1,7 +1,15 @@
 # Travelerly — PROGRESS.md
 
-**Phase:** Phase 6 complete — starting Phase 7  
+**Phase:** Phases 1–7 complete — ready for launch setup (not deployed publicly)  
 **Date:** 26 December 2026
+
+## Phase 7 Done
+- Added HTTP security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`.
+- Built DPDP-aligned Privacy Notice draft (`/privacy`), user data export (`GET /api/me/export`), and account deletion endpoint (`DELETE /api/me`).
+- Added i18n baseline files in `src/lib/i18n/` (`en.json`, `hi.json`, `mr.json` — Hindi & Marathi marked `needs_human_review`).
+- Wrote `docs/DEPLOYMENT.md`, `docs/SECURITY_REVIEW.md`, and updated `.env.example`.
+- Ran Git history secret scan: 0 matches found.
+- Verified: `typecheck` 0 errors, `lint` 0 errors, `test` 21/21 Vitest unit tests passed, `build` (Next.js 16.5.3 Turbopack) passed, and `test:e2e` 12/12 Playwright tests passed (Phases 1–7).
 
 ## Phase 6 Done
 - Added server-side feature flag `ENABLE_COMPANIONS` (`src/lib/feature-flags.ts`, strictly OFF by default): hides Companions link from navigation, returns `notFound()` on `/companions`, and returns `404` from `/api/companions`.
