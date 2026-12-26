@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth/session";
 import { getRepository } from "@/lib/db/repository";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { apiError, formatZodError } from "@/lib/validation";
 
 const createTripSchema = z.object({
@@ -22,6 +23,10 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const user = await getSessionUser();
   if (!user) return apiError(401, "sign_in_required", "Please sign in to create a trip.");
+  const rate = checkRateLimit(`trips:${user.id}`, 12, 60_000);
+  if (!rate.allowed) {
+    return apiError(429, "rate_limited", `Too many trip requests. Please wait ${rate.retryAfterSeconds} seconds.`);
+  }
   let body: unknown;
   try {
     body = await request.json();

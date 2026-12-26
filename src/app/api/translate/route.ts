@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { translateMenuText } from "@/lib/providers/translation";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { apiError, formatZodError } from "@/lib/validation";
 
 const translateBodySchema = z.object({
@@ -8,6 +9,12 @@ const translateBodySchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const rate = checkRateLimit(`translate:${ip}`, 15, 60_000);
+  if (!rate.allowed) {
+    return apiError(429, "rate_limited", `Too many menu requests. Please wait ${rate.retryAfterSeconds} seconds.`);
+  }
+
   let body: unknown;
   try {
     body = await request.json();

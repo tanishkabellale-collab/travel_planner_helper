@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
 import { canAccessAdmin, getSessionUser } from "@/lib/auth/session";
+import { isDemoMode } from "@/lib/db/env";
+import { createSupabaseAdminClient } from "@/lib/db/supabase-admin";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { apiError } from "@/lib/validation";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -17,9 +20,15 @@ export async function POST(request: NextRequest) {
     if (!user || !(await canAccessAdmin(user))) {
       return apiError(403, "not_allowed", "Admin access required for photo uploads.");
     }
+    const rate = checkRateLimit(`upload:${user.id}`, 10, 60_000);
+    if (!rate.allowed) {
+      return apiError(429, "rate_limited", `Too many uploads. Please wait ${rate.retryAfterSeconds} seconds.`);
+    }
 
     const form = await request.formData();
     const file = form.get("file");
+    const placeIdRaw = form.get("place_id");
+    const altText = typeof form.get("alt_text") === "string" ? String(form.get("alt_text")).trim().slice(0, 200) : "";
     if (!(file instanceof File)) {
       return apiError(400, "invalid_input", "Please attach an image file.");
     }
@@ -40,17 +49,52 @@ export async function POST(request: NextRequest) {
 
     const meta = await sharp(sanitized).metadata();
 
+    if (!isDemoMode() && !user.isDemo && typeof placeIdRaw === "string" && placeIdRaw.trim()) {
+      const admin = createSupabaseAdminClient();
+      const objectPath = `places/${placeIdRaw.trim()}/${crypto.randomUUID()}.webp`;
+      const { error: uploadErr } = await admin.storage
+        .from("place-media")
+        .upload(objectPath, sanitized, { contentType: "image/webp", upsert: false });
+      if (uploadErr) {
+        return apiError(500, "server_error", "Could not upload sanitized image to storage.");
+      }
+      await admin.from("media").insert({
+        place_id: placeIdRaw.trim(),
+        uploaded_by: user.id,
+        path: objectPath,
+        alt_text: altText,
+        status: "approved",
+      });
+      return NextResponse.json(
+        {
+          ok: true,
+          saved: true,
+          strippedMetadata: true,
+          format: meta.format ?? "webp",
+          width: meta.width ?? null,
+          height: meta.height ?? null,
+          bytes: sanitized.length,
+          hasExif: Boolean(meta.exif),
+          path: objectPath,
+          storageMode: "supabase_storage",
+          message: "Photo sanitized (EXIF/GPS stripped) and saved to Supabase Storage.",
+        },
+        { status: 201 }
+      );
+    }
+
     return NextResponse.json(
       {
         ok: true,
+        saved: false,
         strippedMetadata: true,
         format: meta.format ?? "webp",
         width: meta.width ?? null,
         height: meta.height ?? null,
         bytes: sanitized.length,
         hasExif: Boolean(meta.exif),
-        storageMode: "demo_preview_only",
-        message: "Image validated and all location/EXIF metadata stripped.",
+        storageMode: "demo_not_saved",
+        message: "Photo validated and EXIF/GPS metadata stripped. Demo mode: photo is NOT saved.",
       },
       { status: 200 }
     );
