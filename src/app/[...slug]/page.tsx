@@ -23,69 +23,6 @@ const PLANNED_ROUTES: Record<string, RouteMeta> = {
     description:
       "Best times to visit popular places with clear confidence notes and report dates.",
   },
-  trips: {
-    title: "My Trips",
-    section: "My Trips",
-    phase: "Phase 4",
-    description:
-      "Simple day-by-day trip planner built around verified places and offline notes.",
-  },
-  "trips/calendar": {
-    title: "Trip Calendar",
-    section: "My Trips",
-    phase: "Phase 4",
-    description:
-      "View travel dates, check-ins, and reminders in one calm timeline.",
-  },
-  "trips/documents": {
-    title: "Travel Documents",
-    section: "My Trips",
-    phase: "Phase 4",
-    description:
-      "Private checklist for IDs, visas, permits, and bookings (stored securely with consent).",
-  },
-  "trips/insurance": {
-    title: "Travel Insurance",
-    section: "My Trips",
-    phase: "Phase 4",
-    description:
-      "Plain-English checklist of what to verify before travelling in India, including cashless hospital rules.",
-  },
-  transport: {
-    title: "Local Transport",
-    section: "Transport",
-    phase: "Phase 4",
-    description:
-      "Metro, bus, auto, and taxi norms for Pune with fair-fare tips and verified station access facts.",
-  },
-  "transport/flights": {
-    title: "Flights & Baggage",
-    section: "Transport",
-    phase: "Phase 4",
-    description:
-      "Baggage checklists, terminal transfer guides, and verified airport desk info.",
-  },
-  "money/trip-cost": {
-    title: "Trip Cost Estimator",
-    section: "Money",
-    phase: "Phase 4",
-    description:
-      "Transparent daily budget estimates based on dated local observations.",
-  },
-  "money/fair-prices": {
-    title: "Fair Prices Guide",
-    section: "Money",
-    phase: "Phase 4",
-    description:
-      "Typical local prices for transport, water, meals, and clinic visits with check dates.",
-  },
-  "money/fees": {
-    title: "Fees & Forex",
-    section: "Money",
-    phase: "Phase 4",
-    description:
-      "ATM, UPI, card acceptance, and foreign exchange fee notes with no hidden sponsors.",
-  },
   reviews: {
     title: "Community Reviews",
     section: "Community",

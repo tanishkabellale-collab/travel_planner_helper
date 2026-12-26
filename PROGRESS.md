@@ -1,7 +1,14 @@
 # Travelerly — PROGRESS.md
 
-**Phase:** Phase 4 complete — starting Phase 5  
+**Phase:** Phase 5 complete — starting Phase 6  
 **Date:** 26 December 2026
+
+## Phase 5 Done
+- Added `supabase/migrations/0003_phase5_trips_cases.sql` (`trips`, `trip_items`, `cases` with strict owner-only RLS).
+- Built Trip Cost Calculator (`/money/trip-cost` + unit-tested `src/lib/money/calculator.ts`).
+- Built Fair Prices (`/money/fair-prices` — marks unverified fares `Unknown`), Fees/UPI/Forex (`/money/fees` — cites 1930 cyber fraud helpline & avoids invented rates), Local Transport (`/transport`), and Flights & Baggage checklist (`/transport/flights`).
+- Built My Trips (`/trips` + `/api/trips`), Calendar (`/trips/calendar`), Visas & Documents (`/trips/documents` linking official `indianvisaonline.gov.in`), Insurance checklist (`/trips/insurance`), and owner-scoped Support Cases API (`/api/cases`).
+- Verified: `typecheck` 0 errors, `lint` 0 errors, `test` 16/16 passed, `build` passed.
 
 ## Phase 4 Done
 - Built Women & Solo Safety (`/safety`): states websites cannot track location in the background, never labels areas safe/unsafe without sourced data, explicit user-pressed one-time location share, quick 112/181 dial buttons, and local trusted contacts.

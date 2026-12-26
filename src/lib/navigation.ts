@@ -63,22 +63,22 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
   {
     label: "My Trips",
     items: [
-      { label: "My Trips", href: "/trips", icon: "briefcase" },
-      { label: "Calendar", href: "/trips/calendar", icon: "calendar" },
-      { label: "Documents", href: "/trips/documents", icon: "file" },
-      { label: "Insurance", href: "/trips/insurance", icon: "shield" },
+      { label: "My Trips", href: "/trips", icon: "briefcase", built: true },
+      { label: "Calendar", href: "/trips/calendar", icon: "calendar", built: true },
+      { label: "Documents", href: "/trips/documents", icon: "file", built: true },
+      { label: "Insurance", href: "/trips/insurance", icon: "shield", built: true },
     ],
   },
   {
     label: "Move & Daily",
     items: [
-      { label: "Transport", href: "/transport", icon: "bus" },
-      { label: "Flights & Baggage", href: "/transport/flights", icon: "plane" },
+      { label: "Transport", href: "/transport", icon: "bus", built: true },
+      { label: "Flights & Baggage", href: "/transport/flights", icon: "plane", built: true },
       { label: "Menu Guide", href: "/food/menu", icon: "utensils", built: true },
       { label: "Phrases", href: "/language", icon: "languages", built: true },
-      { label: "Trip Cost", href: "/money/trip-cost", icon: "wallet" },
-      { label: "Fair Prices", href: "/money/fair-prices", icon: "scale" },
-      { label: "Fees & Forex", href: "/money/fees", icon: "receipt" },
+      { label: "Trip Cost", href: "/money/trip-cost", icon: "wallet", built: true },
+      { label: "Fair Prices", href: "/money/fair-prices", icon: "scale", built: true },
+      { label: "Fees & Forex", href: "/money/fees", icon: "receipt", built: true },
     ],
   },
   {
