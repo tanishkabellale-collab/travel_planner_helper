@@ -43,7 +43,7 @@ export function TravelerlyThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [themeId, setThemeIdState] = useState<StateThemeId>("default");
+  const [themeId, setThemeIdState] = useState<StateThemeId>("maharashtra");
   const [animationsEnabled, setAnimationsEnabledState] = useState(true);
 
   const reducedMotion = useSyncExternalStore(

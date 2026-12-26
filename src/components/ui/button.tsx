@@ -4,22 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] font-sans text-[16px] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 min-h-[44px] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] font-sans text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 min-h-[44px] cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-[var(--green)] text-[#FFF8EA] hover:bg-[var(--green-hover)] border border-[var(--green)]",
+          "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] border border-transparent",
         maroon:
-          "bg-[var(--maroon)] text-[#FFF8EA] hover:bg-[var(--maroon-deep)] border border-[var(--maroon)]",
+          "bg-[var(--emergency)] text-[#F4EFE6] hover:bg-[var(--emergency-hover)] border border-transparent",
         gold:
-          "bg-[var(--gold)] text-[var(--ink)] hover:bg-[#D4A039] border border-[#C99632]",
+          "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] border border-transparent",
         outline:
-          "bg-[var(--card)] text-[var(--ink)] border border-[var(--border)] hover:bg-[#F5E7C8]",
+          "bg-[var(--surface-raised)] text-[var(--text)] border border-[var(--hairline-strong)] hover:bg-[#27303E]",
         ghost:
-          "bg-transparent text-[var(--ink)] hover:bg-[#EFE0BF] border border-transparent",
+          "bg-transparent text-[var(--text)] hover:bg-[var(--surface-raised)] border border-transparent",
         danger:
-          "bg-[var(--danger)] text-white hover:bg-[#7F1717] border border-[var(--danger)]",
+          "bg-[var(--emergency)] text-[#F4EFE6] hover:bg-[var(--emergency-hover)] border border-transparent",
       },
       size: {
         default: "px-4 py-2",

@@ -8,15 +8,14 @@ import type { StateThemeConfig, StateThemeId } from "./types";
 export type { StateThemeConfig, StateThemeId };
 
 export const STATE_THEMES: Record<StateThemeId, StateThemeConfig> = {
-  default: defaultTheme,
-  rajasthan: rajasthanTheme,
   maharashtra: maharashtraTheme,
+  rajasthan: rajasthanTheme,
   kerala: keralaTheme,
   himachal: himachalTheme,
+  default: defaultTheme,
 };
 
 export const STATE_THEME_LIST: readonly StateThemeConfig[] = [
-  defaultTheme,
   maharashtraTheme,
   rajasthanTheme,
   keralaTheme,
@@ -27,5 +26,5 @@ export function getStateTheme(id: string | null | undefined): StateThemeConfig {
   if (id && id in STATE_THEMES) {
     return STATE_THEMES[id as StateThemeId];
   }
-  return defaultTheme;
+  return maharashtraTheme;
 }

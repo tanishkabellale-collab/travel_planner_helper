@@ -12,13 +12,12 @@ export function CompassLogo({ className }: { className?: string }) {
       aria-hidden="true"
       className={className}
     >
-      <circle cx="24" cy="24" r="20" stroke="#E2B04A" strokeWidth="2" />
-      <circle cx="24" cy="24" r="15" stroke="#E2B04A" strokeOpacity="0.45" strokeWidth="1" />
+      <circle cx="24" cy="24" r="19" stroke="#E2A83B" strokeWidth="1.75" />
       <path
-        d="M24 8L28 20L40 24L28 28L24 40L20 28L8 24L20 20L24 8Z"
-        fill="#E2B04A"
+        d="M24 9L27.5 20.5L39 24L27.5 27.5L24 39L20.5 27.5L9 24L20.5 20.5L24 9Z"
+        fill="#E2A83B"
       />
-      <circle cx="24" cy="24" r="3" fill="#6B1420" />
+      <circle cx="24" cy="24" r="3" fill="#0E1116" />
     </svg>
   );
 }

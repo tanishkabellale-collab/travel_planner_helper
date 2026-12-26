@@ -1,9 +1,9 @@
 export type StateThemeId =
-  | "default"
-  | "rajasthan"
   | "maharashtra"
+  | "rajasthan"
   | "kerala"
-  | "himachal";
+  | "himachal"
+  | "default";
 
 export interface StateThemeConfig {
   id: StateThemeId;
@@ -11,18 +11,23 @@ export interface StateThemeConfig {
   tagline: string;
   artDescription: string;
   animationLabel: string;
+  sceneReady: boolean;
   cssVars: {
-    "--maroon": string;
-    "--maroon-deep": string;
-    "--gold": string;
-    "--cream": string;
-    "--card": string;
-    "--green": string;
-    "--green-hover": string;
-    "--ink": string;
-    "--ink-muted": string;
-    "--amber": string;
-    "--border": string;
-    "--border-subtle": string;
+    "--bg": string;
+    "--surface": string;
+    "--surface-raised": string;
+    "--text": string;
+    "--muted": string;
+    "--accent": string;
+    "--accent-hover": string;
+    "--emergency": string;
+  };
+  scene: {
+    skyTop: string;
+    skyBottom: string;
+    sunColor: string;
+    fogColor: string;
+    terrainFar: string;
+    terrainNear: string;
   };
 }
