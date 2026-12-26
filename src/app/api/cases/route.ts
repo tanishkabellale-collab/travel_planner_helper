@@ -1,19 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth/session";
+import { getRepository } from "@/lib/db/repository";
 import { apiError, formatZodError } from "@/lib/validation";
-
-interface SupportCase {
-  id: string;
-  user_id: string;
-  category: string;
-  description: string;
-  status: "open" | "in_review" | "resolved";
-  created_at: string;
-}
-
-const g = globalThis as typeof globalThis & { __travelerlyCases?: SupportCase[] };
-const casesStore = g.__travelerlyCases ?? (g.__travelerlyCases = []);
 
 const createCaseSchema = z.object({
   category: z.enum(["safety", "scam", "data_error", "account", "other"]),
@@ -23,11 +12,9 @@ const createCaseSchema = z.object({
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return apiError(401, "sign_in_required", "Please sign in to view your cases.");
-  const items =
-    user.role === "admin"
-      ? casesStore
-      : casesStore.filter((c) => c.user_id === user.id);
-  return NextResponse.json({ items }, { status: 200 });
+  const repo = getRepository();
+  const items = await repo.listCasesForUser(user);
+  return NextResponse.json({ items, mode: repo.mode }, { status: 200 });
 }
 
 export async function POST(request: NextRequest) {
@@ -42,14 +29,11 @@ export async function POST(request: NextRequest) {
   const parsed = createCaseSchema.safeParse(body);
   if (!parsed.success) return apiError(400, "invalid_input", formatZodError(parsed.error));
 
-  const record: SupportCase = {
-    id: crypto.randomUUID(),
+  const repo = getRepository();
+  const record = await repo.createCase({
     user_id: user.id,
     category: parsed.data.category,
     description: parsed.data.description,
-    status: "open",
-    created_at: new Date().toISOString(),
-  };
-  casesStore.unshift(record);
-  return NextResponse.json({ item: record }, { status: 201 });
+  });
+  return NextResponse.json({ item: record, mode: repo.mode }, { status: 201 });
 }

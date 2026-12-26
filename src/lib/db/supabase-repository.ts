@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type {
   AuditLogRecord,
+  AuthSessionUser,
   FactRecord,
   FactStatus,
   PlaceListResponse,
@@ -8,6 +9,8 @@ import type {
   PlaceSummary,
   ReportRecord,
   SourceRecord,
+  SupportCaseRecord,
+  TripRecord,
 } from "../types";
 import { matchesAllFilters } from "./demo-repository";
 import {
@@ -359,5 +362,73 @@ export class SupabaseRepository implements TravelerlyRepository {
       .order("fetched_at", { ascending: false });
     if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
     return (data ?? []) as SourceRecord[];
+  }
+
+  async listTripsByUser(userId: string): Promise<TripRecord[]> {
+    const supabase = await this.getClient();
+    const { data, error } = await supabase
+      .from("trips")
+      .select("id, user_id, title, start_date, end_date, notes, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
+    return (data ?? []) as TripRecord[];
+  }
+
+  async createTrip(input: {
+    user_id: string;
+    title: string;
+    start_date?: string | null;
+    end_date?: string | null;
+    notes?: string | null;
+  }): Promise<TripRecord> {
+    const supabase = await this.getClient();
+    const { data, error } = await supabase
+      .from("trips")
+      .insert({
+        user_id: input.user_id,
+        title: input.title,
+        start_date: input.start_date ?? null,
+        end_date: input.end_date ?? null,
+        notes: input.notes ?? null,
+      })
+      .select("id, user_id, title, start_date, end_date, notes, created_at")
+      .single();
+    if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
+    return data as TripRecord;
+  }
+
+  async listCasesForUser(user: AuthSessionUser): Promise<SupportCaseRecord[]> {
+    const supabase = await this.getClient();
+    let req = supabase
+      .from("cases")
+      .select("id, user_id, category, description, status, created_at")
+      .order("created_at", { ascending: false });
+    if (user.role !== "admin") {
+      req = req.eq("user_id", user.id);
+    }
+    const { data, error } = await req;
+    if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
+    return (data ?? []) as SupportCaseRecord[];
+  }
+
+  async createCase(input: {
+    user_id: string;
+    category: SupportCaseRecord["category"];
+    description: string;
+  }): Promise<SupportCaseRecord> {
+    const supabase = await this.getClient();
+    const { data, error } = await supabase
+      .from("cases")
+      .insert({
+        user_id: input.user_id,
+        category: input.category,
+        description: input.description,
+        status: "open",
+      })
+      .select("id, user_id, category, description, status, created_at")
+      .single();
+    if (error) throw new Error(`DATABASE_ERROR:${error.message}`);
+    return data as SupportCaseRecord;
   }
 }

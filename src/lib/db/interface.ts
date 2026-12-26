@@ -9,6 +9,8 @@ import type {
   PlaceType,
   ReportRecord,
   SourceRecord,
+  SupportCaseRecord,
+  TripRecord,
 } from "../types";
 
 export interface CreateReportInput {
@@ -40,6 +42,20 @@ export interface TravelerlyRepository {
   unsavePlace(userId: string, placeId: string): Promise<void>;
   listAuditLogs(): Promise<AuditLogRecord[]>;
   listSources(): Promise<SourceRecord[]>;
+  listTripsByUser(userId: string): Promise<TripRecord[]>;
+  createTrip(input: {
+    user_id: string;
+    title: string;
+    start_date?: string | null;
+    end_date?: string | null;
+    notes?: string | null;
+  }): Promise<TripRecord>;
+  listCasesForUser(user: AuthSessionUser): Promise<SupportCaseRecord[]>;
+  createCase(input: {
+    user_id: string;
+    category: SupportCaseRecord["category"];
+    description: string;
+  }): Promise<SupportCaseRecord>;
 }
 
 export function computeOverallStatus(facts: FactRecord[]): FactStatus {

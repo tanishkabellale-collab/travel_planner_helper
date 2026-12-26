@@ -91,6 +91,25 @@ export interface AuditLogRecord {
   at: string;
 }
 
+export interface TripRecord {
+  id: string;
+  user_id: string;
+  title: string;
+  start_date: string | null;
+  end_date: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface SupportCaseRecord {
+  id: string;
+  user_id: string;
+  category: "safety" | "scam" | "data_error" | "account" | "other";
+  description: string;
+  status: "open" | "in_review" | "resolved";
+  created_at: string;
+}
+
 export interface AuthSessionUser {
   id: string;
   email: string;

@@ -1,12 +1,15 @@
 import { EXPLORE_FILTERS, FACT_KEY_MAP } from "../constants";
 import type {
   AuditLogRecord,
+  AuthSessionUser,
   FactRecord,
   PlaceListResponse,
   PlaceQuery,
   PlaceSummary,
   ReportRecord,
   SourceRecord,
+  SupportCaseRecord,
+  TripRecord,
   VerificationRecord,
 } from "../types";
 import {
@@ -32,6 +35,8 @@ interface DemoStoreState {
   verifications: VerificationRecord[];
   savedByUser: Map<string, Set<string>>;
   auditLogs: AuditLogRecord[];
+  trips: TripRecord[];
+  cases: SupportCaseRecord[];
 }
 
 function createInitialStore(): DemoStoreState {
@@ -46,6 +51,8 @@ function createInitialStore(): DemoStoreState {
     verifications: [],
     savedByUser: new Map<string, Set<string>>(),
     auditLogs: [],
+    trips: [],
+    cases: [],
   };
 }
 
@@ -367,5 +374,63 @@ export class DemoRepository implements TravelerlyRepository {
   async listSources(): Promise<SourceRecord[]> {
     const store = getStore();
     return store.sources.map((s) => ({ ...s }));
+  }
+
+  async listTripsByUser(userId: string): Promise<TripRecord[]> {
+    const store = getStore();
+    return (store.trips ?? [])
+      .filter((t) => t.user_id === userId)
+      .map((t) => ({ ...t }));
+  }
+
+  async createTrip(input: {
+    user_id: string;
+    title: string;
+    start_date?: string | null;
+    end_date?: string | null;
+    notes?: string | null;
+  }): Promise<TripRecord> {
+    const store = getStore();
+    if (!store.trips) store.trips = [];
+    const trip: TripRecord = {
+      id: crypto.randomUUID(),
+      user_id: input.user_id,
+      title: input.title,
+      start_date: input.start_date ?? null,
+      end_date: input.end_date ?? null,
+      notes: input.notes ?? null,
+      created_at: new Date().toISOString(),
+    };
+    store.trips.unshift(trip);
+    return { ...trip };
+  }
+
+  async listCasesForUser(user: AuthSessionUser): Promise<SupportCaseRecord[]> {
+    const store = getStore();
+    const all = store.cases ?? [];
+    const rows =
+      user.role === "admin"
+        ? all
+        : all.filter((c) => c.user_id === user.id);
+    return rows.map((c) => ({ ...c }));
+  }
+
+  async createCase(input: {
+    user_id: string;
+    category: SupportCaseRecord["category"];
+    description: string;
+  }): Promise<SupportCaseRecord> {
+    const store = getStore();
+    if (!store.cases) store.cases = [];
+    const record: SupportCaseRecord = {
+      id: crypto.randomUUID(),
+      user_id: input.user_id,
+      category: input.category,
+      description: input.description,
+      status: "open",
+      created_at: new Date().toISOString(),
+    };
+    store.cases.unshift(record);
+    return { ...record };
   }
 }

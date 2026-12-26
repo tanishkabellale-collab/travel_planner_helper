@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { calculateTripCost } from "@/lib/money/calculator";
-import { getTripByIdForUser } from "@/app/api/trips/route";
+import { DemoRepository, resetDemoStoreForTests } from "@/lib/db/demo-repository";
 
-describe("Phase 5: Trip cost calculator & owner isolation", () => {
+describe("Phase 5: Trip cost calculator & repository owner isolation", () => {
+  beforeEach(() => {
+    resetDemoStoreForTests();
+  });
+
   it("calculates stay nights, totals, buffer, per-person, and per-day accurately", () => {
     const res = calculateTripCost({
       days: 4,
@@ -13,11 +17,6 @@ describe("Phase 5: Trip cost calculator & owner isolation", () => {
       activitiesPerPersonDay: 200,
       bufferPercent: 10,
     });
-    // stay: 3 nights * 2000 = 6000
-    // food: 4 * 2 * 500 = 4000
-    // transport: 4 * 300 = 1200
-    // activities: 4 * 2 * 200 = 1600
-    // subtotal: 12800, buffer: 1280, total: 14080
     expect(res.stayTotal).toBe(6000);
     expect(res.foodTotal).toBe(4000);
     expect(res.transportTotal).toBe(1200);
@@ -29,7 +28,23 @@ describe("Phase 5: Trip cost calculator & owner isolation", () => {
     expect(res.perDayTotal).toBe(3520);
   });
 
-  it("refuses returning another user's trip", () => {
-    expect(getTripByIdForUser("non-existent-id", "user-b")).toBeNull();
+  it("isolates trips and support cases strictly by owner via repository", async () => {
+    const repo = new DemoRepository();
+    await repo.createTrip({ user_id: "user-a", title: "Private Trip A" });
+    await repo.createCase({ user_id: "user-a", category: "safety", description: "Private safety note" });
+
+    const tripsA = await repo.listTripsByUser("user-a");
+    const tripsB = await repo.listTripsByUser("user-b");
+    expect(tripsA.map((t) => t.title)).toEqual(["Private Trip A"]);
+    expect(tripsB).toEqual([]);
+
+    const casesB = await repo.listCasesForUser({
+      id: "user-b",
+      email: "b@example.com",
+      name: "User B",
+      role: "user",
+      isDemo: true,
+    });
+    expect(casesB).toEqual([]);
   });
 });
