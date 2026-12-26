@@ -38,3 +38,6 @@ next-env.d.ts
 __pycache__/
 *.pyc
 .pytest_cache/
+/ml/*/raw/
+/ml/*/*.joblib
+/data/raw/*.csv

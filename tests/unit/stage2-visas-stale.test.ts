@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  DGCA_OTP_SUMMARY,
   INDIA_EVISA_FEES,
   MEA_OUTBOUND,
+  PASSPORT_INDEX,
   lookupVisaChecklist,
 } from "@/lib/official-data/loader";
 import { isRecordStale, STALE_THRESHOLDS_DAYS } from "@/lib/jobs/stale-facts";
@@ -24,6 +26,20 @@ describe("Stage 2 #14 Visa & Entry + freshness thresholds", () => {
     const res = lookupVisaChecklist("outbound", "United Kingdom", "business");
     expect(res?.status).toBe("needs_verification");
     expect(res?.feeDisplay).toContain("Unknown");
+  });
+
+  it("loads MIT passport-index 199x199 matrix as needs_verification secondary fallback", () => {
+    expect(PASSPORT_INDEX.passports.length).toBeGreaterThanOrEqual(190);
+    const g = lookupVisaChecklist("global", "India", "tourism", "United States");
+    expect(g).not.toBeNull();
+    expect(g?.status).toBe("needs_verification");
+    expect(g?.sourceUrl).toContain("passport-index-dataset");
+  });
+
+  it("loads real DGCA OTP summary with Ridge beating baseline", () => {
+    expect(DGCA_OTP_SUMMARY.airlines.length).toBeGreaterThanOrEqual(5);
+    expect(DGCA_OTP_SUMMARY.model_eval.beats_baselines).toBe(true);
+    expect(DGCA_OTP_SUMMARY.model_eval.best_candidate).toBe("ridge");
   });
 
   it("returns verified official India e-Visa fees for USA and Japan", () => {

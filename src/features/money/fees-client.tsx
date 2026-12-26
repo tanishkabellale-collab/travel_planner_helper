@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AlertTriangle, Calculator, Globe2, Landmark, Receipt, ShieldAlert } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, Calculator, Globe2, Landmark, Receipt, RefreshCw, ShieldAlert } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PAYMENTS_OFFICIAL } from "@/lib/official-data/loader";
 import {
   AdviceDisclaimer,
@@ -9,16 +10,58 @@ import {
   type OfficialStatus,
 } from "@/components/ui/official-source-bar";
 
+interface LiveFxData {
+  date: string;
+  provider: string;
+  provider_url: string;
+  attribution: string;
+  rates_inr_per_unit: Record<string, number>;
+}
+
 export function FeesClient() {
   const [selectedBankId, setSelectedBankId] = useState("hdfc-debit-standard");
   const [foreignAmount, setForeignAmount] = useState(100);
   const [currencyCode, setCurrencyCode] = useState("USD");
   const [userRate, setUserRate] = useState("");
   const [rateDate, setRateDate] = useState("");
+  const [liveFx, setLiveFx] = useState<LiveFxData | null>(null);
+  const [fxLoading, setFxLoading] = useState(false);
+  const [fxError, setFxError] = useState<string | null>(null);
   const [isAtmWithdrawal, setIsAtmWithdrawal] = useState(false);
   const [useDcc, setUseDcc] = useState(false);
   const [customMarkupPct, setCustomMarkupPct] = useState("3.5");
   const [customFlatInr, setCustomFlatInr] = useState("0");
+
+  const fetchLiveFx = useCallback(async (signal?: AbortSignal) => {
+    setFxLoading(true);
+    setFxError(null);
+    try {
+      const r = await fetch("/api/fx", { signal });
+      if (!r.ok) throw new Error("unavailable");
+      const data = (await r.json()) as LiveFxData;
+      setLiveFx(data);
+      setRateDate(data.date);
+    } catch (err) {
+      if ((err as Error)?.name === "AbortError") return;
+      setFxError("Live rate unavailable right now — enter a rate manually from your bank.");
+    } finally {
+      setFxLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const ac = new AbortController();
+    const t = setTimeout(() => void fetchLiveFx(ac.signal), 0);
+    return () => {
+      clearTimeout(t);
+      ac.abort();
+    };
+  }, [fetchLiveFx]);
+
+  const effectiveRate = useMemo(() => {
+    if (userRate && Number(userRate) > 0) return Number(userRate);
+    return liveFx?.rates_inr_per_unit[currencyCode] ?? null;
+  }, [userRate, liveFx, currencyCode]);
 
   const selectedBank = useMemo(
     () => PAYMENTS_OFFICIAL.bank_charges.find((b) => b.id === selectedBankId) ?? null,
@@ -27,8 +70,8 @@ export function FeesClient() {
 
   const calc = useMemo(() => {
     const amt = Number.isFinite(foreignAmount) && foreignAmount > 0 ? foreignAmount : 0;
-    const rate = Number(userRate);
-    if (!userRate || !Number.isFinite(rate) || rate <= 0) {
+    const rate = effectiveRate;
+    if (!rate || !Number.isFinite(rate) || rate <= 0) {
       return null;
     }
     const baseInr = amt * rate;
@@ -46,13 +89,14 @@ export function FeesClient() {
           : 0;
     const feeBeforeGst = (baseInr * markupPct) / 100 + flatInr;
     return {
+      rate,
       baseInr,
       markupPct,
       flatInr,
       feeBeforeGst,
       totalBeforeGst: baseInr + feeBeforeGst,
     };
-  }, [foreignAmount, userRate, selectedBank, useDcc, isAtmWithdrawal, customMarkupPct, customFlatInr]);
+  }, [foreignAmount, effectiveRate, selectedBank, useDcc, isAtmWithdrawal, customMarkupPct, customFlatInr]);
 
   return (
     <div className="mx-auto max-w-[960px] space-y-6 px-4 py-8 lg:px-8">
@@ -96,13 +140,35 @@ export function FeesClient() {
             <Calculator className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
             Currency converter &amp; fee estimate
           </h2>
-          <span className="rounded-full border border-[var(--unknown)]/40 bg-[var(--unknown)]/12 px-3 py-1 text-[12px] font-medium text-[var(--unknown)]">
-            Live FBIL feed: Unknown (rate refresh daily)
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {liveFx ? (
+              <span className="rounded-full border border-[var(--verified)]/40 bg-[var(--verified)]/12 px-3 py-1 text-[12px] font-medium text-[var(--verified)]">
+                Live ECB rate · {liveFx.date}
+              </span>
+            ) : (
+              <span className="rounded-full border border-[var(--unknown)]/40 bg-[var(--unknown)]/12 px-3 py-1 text-[12px] font-medium text-[var(--unknown)]">
+                {fxLoading ? "Fetching live rate…" : "Manual rate mode"}
+              </span>
+            )}
+            <Button type="button" variant="outline" size="sm" onClick={() => void fetchLiveFx()} disabled={fxLoading}>
+              <RefreshCw className={`h-3.5 w-3.5 ${fxLoading ? "animate-spin" : ""}`} aria-hidden="true" />
+              Refresh
+            </Button>
+          </div>
         </div>
 
         <p className="text-[14px] text-[var(--muted)]">
-          {PAYMENTS_OFFICIAL.reference_rates.note}
+          {liveFx ? (
+            <>
+              Live reference rate via{" "}
+              <a href={liveFx.provider_url} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline">
+                {liveFx.attribution}
+              </a>{" "}
+              (indicative mid-market rate; your bank/card network sets settlement rates). FBIL commercial reuse requires a licence.
+            </>
+          ) : (
+            fxError || PAYMENTS_OFFICIAL.reference_rates.note
+          )}
         </p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -122,10 +188,13 @@ export function FeesClient() {
             <span className="text-[14px] font-medium text-[var(--muted)]">Currency</span>
             <select
               value={currencyCode}
-              onChange={(e) => setCurrencyCode(e.target.value)}
+              onChange={(e) => {
+                setCurrencyCode(e.target.value);
+                setUserRate("");
+              }}
               className="min-h-[44px] w-full rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--bg)] px-3 text-[16px] text-[var(--text)]"
             >
-              {["USD", "EUR", "GBP", "JPY", "AED", "SGD"].map((c) => (
+              {["USD", "EUR", "GBP", "JPY", "SGD", "AED", "AUD", "CAD", "CHF", "THB"].map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>
@@ -135,13 +204,17 @@ export function FeesClient() {
 
           <label className="block space-y-1.5">
             <span className="text-[14px] font-medium text-[var(--muted)]">
-              INR per 1 {currencyCode} (enter rate)
+              INR per 1 {currencyCode} {liveFx?.rates_inr_per_unit[currencyCode] && !userRate ? "(live)" : "(override)"}
             </span>
             <input
               type="number"
               min={0}
               step="any"
-              placeholder="e.g. check bank/FBIL"
+              placeholder={
+                liveFx?.rates_inr_per_unit[currencyCode]
+                  ? String(liveFx.rates_inr_per_unit[currencyCode])
+                  : "Enter bank/FX rate"
+              }
               value={userRate}
               onChange={(e) => setUserRate(e.target.value)}
               className="min-h-[44px] w-full rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--bg)] px-3 text-[16px] tabular-nums text-[var(--text)]"

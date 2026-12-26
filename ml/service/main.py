@@ -87,6 +87,19 @@ def classify(req: ClassifyRequest) -> dict[str, Any]:
     raise HTTPException(status_code=503, detail={"code": "MODEL_NOT_LOADED", "message": "Trained weights not loaded."})
 
 
+@app.get("/v1/flights/otp")
+def flight_otp_summary() -> dict[str, Any]:
+    meta = MODELS["airline_trend_forecast"]
+    if not meta.get("enabled"):
+        raise HTTPException(
+            status_code=503,
+            detail={"code": "MODEL_DISABLED", "message": "airline_trend_forecast is disabled."},
+        )
+    summary_path = ROOT / "data" / "clean" / "dgca-otp-summary.json"
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    return {**data, "model_version": meta["version"]}
+
+
 @app.post("/v1/rules/search")
 def search_rules(req: SearchRequest) -> dict[str, Any]:
     # Also surface emergency notice if the user searches an emergency phrase.

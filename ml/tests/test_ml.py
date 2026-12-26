@@ -100,7 +100,15 @@ def test_fastapi_health_emergency_override_and_disabled_gate() -> None:
     body = h.json()
     assert body["emergency_override"] == "always_on"
     assert "rule_search" in body["enabled_models"]
+    assert "airline_trend_forecast" in body["enabled_models"]
     assert "query_classifier" not in body["enabled_models"]
+
+    # Enabled Model 3 returns real DGCA OTP summary with Ridge MAE metrics
+    otp = client.get("/v1/flights/otp")
+    assert otp.status_code == 200
+    otp_body = otp.json()
+    assert otp_body["model_eval"]["beats_baselines"] is True
+    assert len(otp_body["airlines"]) >= 5
 
     # Emergency keyword ALWAYS returns 112 even while query_classifier is disabled
     em = client.post("/v1/classify", json={"text": "Someone is stalking me, call police"})

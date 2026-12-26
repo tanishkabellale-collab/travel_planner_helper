@@ -37,6 +37,25 @@ function loadContacts(): TrustedContact[] {
   }
 }
 
+const ALL_INDIA_HELPLINES: Array<{
+  number: string;
+  label: string;
+  scope: string;
+  sourceUrl: string;
+  status: OfficialStatus;
+}> = [
+  { number: "112", label: "ERSS — Police, Fire, Ambulance (24×7)", scope: "All India", sourceUrl: "https://112.gov.in/", status: "verified_official" },
+  { number: "181", label: "Women Helpline (WHL, 24×7)", scope: "All India", sourceUrl: "https://www.myscheme.gov.in/schemes/whl", status: "verified_official" },
+  { number: "1091", label: "Women in Distress (Police desk)", scope: "All India", sourceUrl: "https://pune.gov.in/en/helpline/", status: "verified_official" },
+  { number: "1098", label: "Childline (Children in distress)", scope: "All India", sourceUrl: "https://pune.gov.in/en/helpline/", status: "verified_official" },
+  { number: "1930", label: "Cyber Crime / UPI & Card Fraud (I4C/MHA)", scope: "All India", sourceUrl: "https://cybercrime.gov.in/", status: "needs_verification" },
+  { number: "1363", label: "Tourist Helpline (Ministry of Tourism)", scope: "All India", sourceUrl: "https://tourism.gov.in/", status: "needs_verification" },
+  { number: "139", label: "Indian Railways Helpline (RailMadad)", scope: "All India", sourceUrl: "https://railmadad.indianrailways.gov.in/", status: "needs_verification" },
+  { number: "108", label: "Emergency Ambulance", scope: "All India (most states)", sourceUrl: "https://pune.gov.in/en/helpline/", status: "verified_official" },
+  { number: "102", label: "Pregnancy / Maternal Ambulance", scope: "All India (state networks)", sourceUrl: "https://nhm.gov.in/", status: "needs_verification" },
+  { number: "101", label: "Fire Emergency (national)", scope: "All India", sourceUrl: "https://112.gov.in/", status: "needs_verification" },
+];
+
 export function SafetyClient() {
   const [contacts, setContacts] = useState<TrustedContact[]>(loadContacts);
   const [name, setName] = useState("");
@@ -121,11 +140,11 @@ export function SafetyClient() {
           </span>
           <div className="min-w-0">
             <h1 className="font-heading text-[36px] font-semibold leading-tight text-[var(--text)]">
-              Women &amp; Solo Safety
+              All-India Women &amp; Solo Safety
             </h1>
             <p className="mt-1 text-[16px] text-[var(--muted)]">
-              Official helplines, One Stop Centre status, explicit one-time location sharing, and
-              device-only trusted contacts.
+              Pan-India 24×7 helplines, local district directory example, One Stop Centre guidance,
+              explicit one-time location sharing, and device-only trusted contacts.
             </p>
           </div>
         </div>
@@ -166,10 +185,49 @@ export function SafetyClient() {
         </a>
       </div>
 
-      {/* Official fetched helplines directory */}
+      {/* All-India national helplines */}
       <section className="space-y-4 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] p-6">
         <h2 className="font-heading text-[26px] font-semibold text-[var(--text)]">
-          Verified official helplines (Pune &amp; India)
+          All-India emergency &amp; safety helplines
+        </h2>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {ALL_INDIA_HELPLINES.map((h) => (
+            <li
+              key={h.number}
+              className="flex flex-col justify-between gap-2 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)]/60 p-4"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-medium text-[var(--text)]">{h.label}</p>
+                  <p className="text-[13px] text-[var(--muted)]">{h.scope}</p>
+                </div>
+                <a
+                  href={`tel:${h.number}`}
+                  className="inline-flex min-h-[44px] shrink-0 items-center rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-raised)] px-3 text-[16px] font-semibold tabular-nums text-[var(--accent)] hover:bg-[#27303E]"
+                >
+                  {h.number}
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <OfficialStatusPill status={h.status} />
+                <a
+                  href={h.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12px] text-[var(--accent)] underline"
+                >
+                  Source
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Local district sample (Pune fetched official directory) */}
+      <section className="space-y-4 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] p-6">
+        <h2 className="font-heading text-[24px] font-semibold text-[var(--text)]">
+          Example district directory (Pune — more states pending official fetch)
         </h2>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {SAFETY_OFFICIAL.helplines.map((h) => (

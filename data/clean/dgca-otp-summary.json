@@ -1,0 +1,347 @@
+{
+  "source_url": "https://github.com/Vonter/india-aviation-traffic/blob/main/aggregated/daily.csv",
+  "publisher": "DGCA India (aggregated by Vonter/india-aviation-traffic)",
+  "licence": "ODbL-1.0",
+  "data_period": [
+    "2021-07-29",
+    "2026-09-20"
+  ],
+  "fetched_at": "2026-12-26T18:13:00.000Z",
+  "status": "verified_official",
+  "model_eval": {
+    "best_candidate": "ridge",
+    "best_candidate_mae": 4.811,
+    "best_baseline_mae": 5.009,
+    "beats_baselines": true
+  },
+  "airlines": [
+    {
+      "airline": "Indigo",
+      "active_recently": true,
+      "latest_month": "2026-09-01",
+      "latest_otp_pct": 93.9,
+      "days_reported_latest": 2,
+      "overall_days": 1266,
+      "mean_otp_12m": 81.78,
+      "trend_6m": [
+        {
+          "month": "2026-03",
+          "otp_pct": 88.3,
+          "days": 31
+        },
+        {
+          "month": "2026-04",
+          "otp_pct": 88.3,
+          "days": 29
+        },
+        {
+          "month": "2026-05",
+          "otp_pct": 82.6,
+          "days": 31
+        },
+        {
+          "month": "2026-06",
+          "otp_pct": 90.3,
+          "days": 30
+        },
+        {
+          "month": "2026-07",
+          "otp_pct": 89.9,
+          "days": 27
+        },
+        {
+          "month": "2026-09",
+          "otp_pct": 93.9,
+          "days": 2
+        }
+      ]
+    },
+    {
+      "airline": "Akasa Air",
+      "active_recently": true,
+      "latest_month": "2026-09-01",
+      "latest_otp_pct": 95.44,
+      "days_reported_latest": 2,
+      "overall_days": 1123,
+      "mean_otp_12m": 79.37,
+      "trend_6m": [
+        {
+          "month": "2026-03",
+          "otp_pct": 84.9,
+          "days": 31
+        },
+        {
+          "month": "2026-04",
+          "otp_pct": 83.8,
+          "days": 29
+        },
+        {
+          "month": "2026-05",
+          "otp_pct": 80.9,
+          "days": 31
+        },
+        {
+          "month": "2026-06",
+          "otp_pct": 86.2,
+          "days": 30
+        },
+        {
+          "month": "2026-07",
+          "otp_pct": 90.9,
+          "days": 27
+        },
+        {
+          "month": "2026-09",
+          "otp_pct": 95.4,
+          "days": 2
+        }
+      ]
+    },
+    {
+      "airline": "Air India",
+      "active_recently": true,
+      "latest_month": "2026-09-01",
+      "latest_otp_pct": 85.33,
+      "days_reported_latest": 2,
+      "overall_days": 1263,
+      "mean_otp_12m": 78.75,
+      "trend_6m": [
+        {
+          "month": "2026-03",
+          "otp_pct": 77.4,
+          "days": 31
+        },
+        {
+          "month": "2026-04",
+          "otp_pct": 85.6,
+          "days": 29
+        },
+        {
+          "month": "2026-05",
+          "otp_pct": 76.8,
+          "days": 31
+        },
+        {
+          "month": "2026-06",
+          "otp_pct": 91.9,
+          "days": 30
+        },
+        {
+          "month": "2026-07",
+          "otp_pct": 89.5,
+          "days": 27
+        },
+        {
+          "month": "2026-09",
+          "otp_pct": 85.3,
+          "days": 2
+        }
+      ]
+    },
+    {
+      "airline": "Alliance Air",
+      "active_recently": true,
+      "latest_month": "2026-09-01",
+      "latest_otp_pct": 72.5,
+      "days_reported_latest": 2,
+      "overall_days": 761,
+      "mean_otp_12m": 70.82,
+      "trend_6m": [
+        {
+          "month": "2026-03",
+          "otp_pct": 70.5,
+          "days": 31
+        },
+        {
+          "month": "2026-04",
+          "otp_pct": 72.4,
+          "days": 29
+        },
+        {
+          "month": "2026-05",
+          "otp_pct": 71.4,
+          "days": 31
+        },
+        {
+          "month": "2026-06",
+          "otp_pct": 78.6,
+          "days": 30
+        },
+        {
+          "month": "2026-07",
+          "otp_pct": 77.2,
+          "days": 27
+        },
+        {
+          "month": "2026-09",
+          "otp_pct": 72.5,
+          "days": 2
+        }
+      ]
+    },
+    {
+      "airline": "Spicejet",
+      "active_recently": true,
+      "latest_month": "2026-09-01",
+      "latest_otp_pct": 49.75,
+      "days_reported_latest": 2,
+      "overall_days": 1266,
+      "mean_otp_12m": 57.44,
+      "trend_6m": [
+        {
+          "month": "2026-03",
+          "otp_pct": 53.8,
+          "days": 31
+        },
+        {
+          "month": "2026-04",
+          "otp_pct": 48.6,
+          "days": 29
+        },
+        {
+          "month": "2026-05",
+          "otp_pct": 46.3,
+          "days": 31
+        },
+        {
+          "month": "2026-06",
+          "otp_pct": 50.3,
+          "days": 30
+        },
+        {
+          "month": "2026-07",
+          "otp_pct": 50.6,
+          "days": 27
+        },
+        {
+          "month": "2026-09",
+          "otp_pct": 49.8,
+          "days": 2
+        }
+      ]
+    },
+    {
+      "airline": "GoAir",
+      "active_recently": false,
+      "latest_month": "2024-12-01",
+      "latest_otp_pct": 83.0,
+      "days_reported_latest": 28,
+      "overall_days": 722,
+      "mean_otp_12m": 83.0,
+      "trend_6m": [
+        {
+          "month": "2024-07",
+          "otp_pct": 83.0,
+          "days": 30
+        },
+        {
+          "month": "2024-08",
+          "otp_pct": 83.0,
+          "days": 21
+        },
+        {
+          "month": "2024-09",
+          "otp_pct": 83.0,
+          "days": 30
+        },
+        {
+          "month": "2024-10",
+          "otp_pct": 83.0,
+          "days": 31
+        },
+        {
+          "month": "2024-11",
+          "otp_pct": 83.0,
+          "days": 30
+        },
+        {
+          "month": "2024-12",
+          "otp_pct": 83.0,
+          "days": 28
+        }
+      ]
+    },
+    {
+      "airline": "Vistara",
+      "active_recently": false,
+      "latest_month": "2024-11-01",
+      "latest_otp_pct": 74.18,
+      "days_reported_latest": 20,
+      "overall_days": 684,
+      "mean_otp_12m": 73.01,
+      "trend_6m": [
+        {
+          "month": "2024-06",
+          "otp_pct": 79.6,
+          "days": 26
+        },
+        {
+          "month": "2024-07",
+          "otp_pct": 64.7,
+          "days": 30
+        },
+        {
+          "month": "2024-08",
+          "otp_pct": 68.8,
+          "days": 21
+        },
+        {
+          "month": "2024-09",
+          "otp_pct": 69.7,
+          "days": 30
+        },
+        {
+          "month": "2024-10",
+          "otp_pct": 71.6,
+          "days": 31
+        },
+        {
+          "month": "2024-11",
+          "otp_pct": 74.2,
+          "days": 20
+        }
+      ]
+    },
+    {
+      "airline": "Air Asia",
+      "active_recently": false,
+      "latest_month": "2024-11-01",
+      "latest_otp_pct": 51.42,
+      "days_reported_latest": 19,
+      "overall_days": 683,
+      "mean_otp_12m": 71.13,
+      "trend_6m": [
+        {
+          "month": "2024-06",
+          "otp_pct": 80.2,
+          "days": 26
+        },
+        {
+          "month": "2024-07",
+          "otp_pct": 73.3,
+          "days": 30
+        },
+        {
+          "month": "2024-08",
+          "otp_pct": 69.7,
+          "days": 21
+        },
+        {
+          "month": "2024-09",
+          "otp_pct": 70.9,
+          "days": 30
+        },
+        {
+          "month": "2024-10",
+          "otp_pct": 56.9,
+          "days": 31
+        },
+        {
+          "month": "2024-11",
+          "otp_pct": 51.4,
+          "days": 19
+        }
+      ]
+    }
+  ]
+}

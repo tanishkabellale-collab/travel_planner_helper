@@ -7,6 +7,7 @@ import {
   AdviceDisclaimer,
   OfficialSourceBar,
 } from "@/components/ui/official-source-bar";
+import { RuleSearchBar } from "@/components/ui/rule-search-bar";
 
 const CLAIM_CHECKLIST = [
   "Notify your insurer or 24×7 assistance desk immediately (check deadline — e.g. Go Digit notes 7 days for hospitalization).",
@@ -32,12 +33,15 @@ export function InsuranceClient() {
               Travel Insurance Guide &amp; Wording Comparison
             </h1>
             <p className="mt-1 text-[16px] text-[var(--muted)]">
-              Plain-language comparison extracted from three full official Indian insurer policy
-              wordings. No premiums, rankings, recommendations, or sales.
+              All-India plain-language comparison from official Indian insurer policy wordings
+              (3 compared here; 5 of 8 total full PDFs fetched locally incl. SBI General &amp;
+              Reliance Schengen). No premiums, rankings, or sales.
             </p>
           </div>
         </div>
       </header>
+
+      <RuleSearchBar placeholder="Search insurance wording rules (e.g. pre-existing disease, free look, Bima Bharosa)…" />
 
       {/* Plain-language explainer */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3">

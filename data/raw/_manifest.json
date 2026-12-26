@@ -1065,5 +1065,41 @@
     "sha256": "346d116ffcfe0a76e114404027ac5123a04cc6d7dc94efefb2414bd53442601d",
     "file": "data/raw/godigit-happy-traveller-pdf.pdf",
     "ok": true
+  },
+  "sbi-general-travel-pdf": {
+    "slug": "sbi-general-travel-pdf",
+    "requested_url": "https://content.sbigeneral.in/uploads/b9b320ab5352464092c22d27d03d0b96.pdf",
+    "fetched_at": "2026-12-26T18:13:55.399Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://content.sbigeneral.in/uploads/b9b320ab5352464092c22d27d03d0b96.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Fri, 31 Oct 2025 12:16:04 GMT",
+    "bytes": 118756,
+    "sha256": "c1bb515d54eb9a27afc633d46d64278ce7553631c3b5637cc79ef0af2c32f9c5",
+    "file": "data/raw/sbi-general-travel-pdf.pdf",
+    "ok": true
+  },
+  "reliance-schengen-pdf": {
+    "slug": "reliance-schengen-pdf",
+    "requested_url": "https://websiteuat.reliancegeneral.co.in/Downloads/Reliance%20Travel%20Care%20Policy%20-%20Schengen%20Plan.pdf",
+    "fetched_at": "2026-12-26T18:13:55.802Z",
+    "robots": {
+      "robots_status": 200,
+      "disallowed_by": null,
+      "allowed": true
+    },
+    "http_status": 200,
+    "final_url": "https://websiteuat.reliancegeneral.co.in/Downloads/Reliance%20Travel%20Care%20Policy%20-%20Schengen%20Plan.pdf",
+    "content_type": "application/pdf",
+    "last_modified": "Sat, 27 Dec 2014 12:02:21 GMT",
+    "bytes": 221404,
+    "sha256": "85d6bd07df3b392ce825afcf8b42e6b3ad0d6ac089ff2f94f190575656815f0d",
+    "file": "data/raw/reliance-schengen-pdf.pdf",
+    "ok": true
   }
 }

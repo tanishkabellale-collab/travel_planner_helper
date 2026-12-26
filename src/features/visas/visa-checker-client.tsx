@@ -1,22 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { CheckSquare, ExternalLink, FileText, Globe, MapPinned } from "lucide-react";
 import {
   CURATED_VISAS,
   INDIA_EVISA_FEES,
   MEA_OUTBOUND,
+  PASSPORT_INDEX,
   lookupVisaChecklist,
 } from "@/lib/official-data/loader";
 import { AdviceDisclaimer, OfficialSourceBar } from "@/components/ui/official-source-bar";
+import { RuleSearchBar } from "@/components/ui/rule-search-bar";
 
-type Mode = "outbound" | "inbound" | "domestic";
+type Mode = "outbound" | "inbound" | "domestic" | "global";
 type Purpose = "tourism" | "business" | "medical";
 
 const OUTBOUND_OPTIONS = Array.from(
   new Set([
     ...CURATED_VISAS.filter((c) => c.passport === "India").map((c) => c.destination),
     ...MEA_OUTBOUND.map((m) => m.destination),
+    ...Object.keys(PASSPORT_INDEX.matrix["India"] || {}),
   ])
 ).sort((a, b) => a.localeCompare(b));
 
@@ -27,6 +30,7 @@ const DOMESTIC_OPTIONS = CURATED_VISAS.filter((c) => c.passport === "India (Dome
 
 export function VisaCheckerClient() {
   const [mode, setMode] = useState<Mode>("outbound");
+  const [fromPassport, setFromPassport] = useState("India");
   const [country, setCountry] = useState("United Kingdom");
   const [purpose, setPurpose] = useState<Purpose>("tourism");
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
@@ -36,7 +40,9 @@ export function VisaCheckerClient() {
       ? OUTBOUND_OPTIONS
       : mode === "inbound"
         ? INBOUND_OPTIONS
-        : DOMESTIC_OPTIONS;
+        : mode === "domestic"
+          ? DOMESTIC_OPTIONS
+          : Object.keys(PASSPORT_INDEX.matrix[fromPassport] || {}).sort((a, b) => a.localeCompare(b));
 
   function handleModeChange(next: Mode) {
     setMode(next);
@@ -44,12 +50,13 @@ export function VisaCheckerClient() {
     if (next === "outbound") setCountry("United Kingdom");
     if (next === "inbound") setCountry("United Kingdom (UK)");
     if (next === "domestic") setCountry("Nagaland");
+    if (next === "global") {
+      setFromPassport("United States");
+      setCountry("India");
+    }
   }
 
-  const result = useMemo(
-    () => lookupVisaChecklist(mode, country, purpose),
-    [mode, country, purpose]
-  );
+  const result = lookupVisaChecklist(mode, country, purpose, fromPassport);
 
   const selectedLabel = mode === "inbound" ? "Your passport" : "Destination";
 
@@ -65,12 +72,14 @@ export function VisaCheckerClient() {
               Visa, Entry &amp; Permits Checklist
             </h1>
             <p className="mt-1 text-[16px] text-[var(--muted)]">
-              Official tables from MEA (122 countries), MHA India e-Visa PDFs (172 nationalities),
-              GOV.UK, Singapore ICA, and state ILP portals.
+              Official MEA (122 countries), MHA India e-Visa PDFs (172 nationalities), GOV.UK,
+              Singapore ICA, Indian ILP portals, plus MIT Passport Index (199 × 199 fallback).
             </p>
           </div>
         </div>
       </header>
+
+      <RuleSearchBar placeholder="Search visa, ILP, or entry rules (e.g. UK visitor visa fee, Singapore VFTF)…" />
 
       <section
         aria-label="Filter visa requirements"
@@ -79,9 +88,10 @@ export function VisaCheckerClient() {
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Travel direction">
           {(
             [
-              ["outbound", "Indian passport going abroad", Globe],
-              ["inbound", "Foreign visitor to India (e-Visa)", FileText],
-              ["domestic", "Permits within India (ILP)", MapPinned],
+              ["outbound", "Indian passport abroad", Globe],
+              ["inbound", "Foreign visitor → India (e-Visa)", FileText],
+              ["domestic", "All-India Permits (ILP)", MapPinned],
+              ["global", "Any passport (MIT index)", Globe],
             ] as const
           ).map(([id, label, Icon]) => {
             const active = mode === id;
@@ -105,7 +115,28 @@ export function VisaCheckerClient() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className={`grid grid-cols-1 gap-4 ${mode === "global" ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+          {mode === "global" && (
+            <label className="block space-y-1.5">
+              <span className="text-[14px] font-medium text-[var(--muted)]">From passport</span>
+              <select
+                value={fromPassport}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setFromPassport(next);
+                  const dests = Object.keys(PASSPORT_INDEX.matrix[next] || {});
+                  if (!dests.includes(country) && dests[0]) setCountry(dests[0]);
+                }}
+                className="min-h-[44px] w-full rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--bg)] px-3 text-[16px] text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+              >
+                {PASSPORT_INDEX.passports.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="block space-y-1.5">
             <span className="text-[14px] font-medium text-[var(--muted)]">{selectedLabel}</span>
             <select

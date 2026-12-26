@@ -30,11 +30,11 @@
       "feature": "#15",
       "wave": 2,
       "type": "ml",
-      "enabled": false,
-      "status": "awaiting_data",
-      "version": "0.1.0",
+      "enabled": true,
+      "status": "evaluated_beats_baseline",
+      "version": "1.0.0",
       "dir": "ml/airline_trend_forecast",
-      "reason": "Requires multi-year monthly DGCA airline delay/cancellation CSVs (minimum >24 months to evaluate on latest 12 months)."
+      "reason": "Trained on real DGCA daily OTP (7,768 obs, 2021-07-29 to 2026-09-20, ODbL-1.0). Ridge MAE 4.811 pp beats last-month baseline 5.009 pp and YoY 8.742 pp on latest 12 months."
     },
     "policy_clause_classifier": {
       "number": 4,
@@ -45,7 +45,7 @@
       "status": "awaiting_human_data",
       "version": "0.1.0",
       "dir": "ml/policy_clause_classifier",
-      "reason": "Only 3 official full policy wording PDFs fetched so far (need >=8 products across unseen test insurers and human-labelled clauses)."
+      "reason": "5 of 8 official full policy wording PDFs fetched (Tata AIG, Bajaj, Go Digit, SBI General, Reliance Schengen); need 3 more + human labels for unseen-insurer split."
     },
     "report_triage": {
       "number": 5,
@@ -64,10 +64,10 @@
       "wave": 3,
       "type": "ml",
       "enabled": false,
-      "status": "awaiting_data",
-      "version": "0.1.0",
+      "status": "evaluated_pending_hinglish_audit",
+      "version": "0.2.0",
       "dir": "ml/spam_abuse_filter",
-      "reason": "Requires licensed public multilingual abuse dataset and separate Hindi/Hinglish error audit before enabling. Flag-only."
+      "reason": "Trained on textdetox EN+HI (9,863 rows, OpenRAIL++). LinearSVC achieves 0.9453 macro-F1 (EN 0.9449, HI 0.9456) vs 0.3359 dummy. Kept OFF until Hinglish error audit completes. Flag-only."
     },
     "currency_note_recognition": {
       "number": 7,

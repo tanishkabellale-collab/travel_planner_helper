@@ -8,8 +8,9 @@ import {
   type FlightScope,
   type NoticeWindow,
 } from "@/lib/flights/rules";
-import { FLIGHTS_OFFICIAL } from "@/lib/official-data/loader";
+import { DGCA_OTP_SUMMARY, FLIGHTS_OFFICIAL } from "@/lib/official-data/loader";
 import { AdviceDisclaimer, OfficialSourceBar } from "@/components/ui/official-source-bar";
+import { RuleSearchBar } from "@/components/ui/rule-search-bar";
 
 const INCIDENTS: Array<{ id: FlightIncident; label: string }> = [
   { id: "denied_boarding", label: "Denied boarding" },
@@ -96,12 +97,14 @@ export function FlightsClient() {
               Flight Disruption &amp; Baggage Rights
             </h1>
             <p className="mt-1 text-[16px] text-[var(--muted)]">
-              Official DGCA CAR Section 3, Series M (Parts II &amp; IV) decision helper with cited
-              clauses, evidence checklist, and AirSewa complaint steps.
+              Official DGCA CAR Section 3, Series M (Parts II &amp; IV) decision helper across India
+              plus real historical DGCA airline On Time Performance (OTP) estimates.
             </p>
           </div>
         </div>
       </header>
+
+      <RuleSearchBar placeholder="Search DGCA rules (e.g. flight cancelled 4 hours before, 48-hour look-in)…" />
 
       <section className="space-y-4 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] p-6">
         <div className="space-y-2">
@@ -271,6 +274,73 @@ export function FlightsClient() {
           staleAfterDays={30}
         />
       </article>
+
+      <section className="space-y-4 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] p-6">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="font-heading text-[24px] font-semibold text-[var(--text)]">
+              All-India DGCA Airline On-Time Performance (Model 3)
+            </h2>
+            <p className="mt-1 text-[14px] text-[var(--muted)]">
+              Data period:{" "}
+              <strong className="tabular-nums text-[var(--text)]">
+                {DGCA_OTP_SUMMARY.data_period[0]} → {DGCA_OTP_SUMMARY.data_period[1]}
+              </strong>{" "}
+              · Historical estimate only, never a promise for a specific flight.
+            </p>
+          </div>
+          <span className="rounded-full border border-[var(--verified)]/40 bg-[var(--verified)]/12 px-3 py-1 text-[12px] font-medium tabular-nums text-[var(--verified)]">
+            Ridge MAE {DGCA_OTP_SUMMARY.model_eval.best_candidate_mae} pp (beats baseline{" "}
+            {DGCA_OTP_SUMMARY.model_eval.best_baseline_mae} pp)
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {DGCA_OTP_SUMMARY.airlines.map((a) => (
+            <article
+              key={a.airline}
+              className="space-y-2 rounded-[12px] border border-[var(--hairline)] bg-[var(--bg)]/70 p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[15px] font-semibold text-[var(--text)]">{a.airline}</h3>
+                <span className="text-[11px] font-medium text-[var(--muted)]">
+                  {a.active_recently ? "Active" : "No recent data"}
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[26px] font-semibold tabular-nums text-[var(--accent)]">
+                  {a.mean_otp_12m.toFixed(1)}%
+                </span>
+                <span className="text-[12px] tabular-nums text-[var(--muted)]">
+                  Latest ({a.latest_month.slice(0, 7)}): {a.latest_otp_pct.toFixed(1)}%
+                </span>
+              </div>
+              <div className="flex h-10 items-end gap-1" aria-hidden="true">
+                {a.trend_6m.map((m) => (
+                  <div
+                    key={m.month}
+                    title={`${m.month}: ${m.otp_pct}% (${m.days}d)`}
+                    className="flex-1 rounded-t bg-[var(--accent)]/60"
+                    style={{ height: `${Math.max(12, Math.min(100, m.otp_pct))}%` }}
+                  />
+                ))}
+              </div>
+              <p className="text-[11px] tabular-nums text-[var(--muted)]">
+                {a.overall_days} daily reports · last 6 reported months
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <OfficialSourceBar
+          status="verified_official"
+          sourceUrl={DGCA_OTP_SUMMARY.source_url}
+          sourceLabel={DGCA_OTP_SUMMARY.publisher}
+          checkedAt={DGCA_OTP_SUMMARY.fetched_at}
+          staleAfterDays={30}
+          note={`Licence: ${DGCA_OTP_SUMMARY.licence}. Evaluated strictly on the latest 12 months vs last-month and YoY baselines.`}
+        />
+      </section>
 
       <section className="space-y-4 rounded-[16px] border border-[var(--hairline)] bg-[var(--surface)] p-6">
         <h2 className="font-heading text-[24px] font-semibold text-[var(--text)]">
