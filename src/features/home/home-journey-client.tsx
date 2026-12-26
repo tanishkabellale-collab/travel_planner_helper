@@ -343,8 +343,8 @@ export function HomeJourneyClient() {
         </h2>
         <p className="mt-1 text-[15px] text-[var(--ink-muted)]">
           Verified Wikimedia Commons photography with author & licence credits (see{" "}
-          <Link href="/explore" className="underline text-[var(--maroon)]">
-            docs/CREDITS.md
+          <Link href="/credits" className="underline text-[var(--maroon)]">
+            Credits &amp; licences
           </Link>
           ).
         </p>
