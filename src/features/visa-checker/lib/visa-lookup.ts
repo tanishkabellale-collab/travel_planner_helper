@@ -464,11 +464,11 @@ export function lookupVisaChecklist(
   }
   if (mea.status === "unknown") {
     safarGoNotes.push(
-      "MEA table remarks for this destination are blank or marked Unknown; Safar Go never infers visa-free entry from missing data.",
+      "Not available in the MEA table — verify entry rules on the official destination embassy or immigration site before booking. Safar Go never infers visa-free entry from missing data.",
     );
   } else if (mea.entry_type === "unknown") {
     safarGoNotes.push(
-      "MEA remarks exist for this destination without a single standard entry category label; read official MEA notes carefully and verify with the destination authority.",
+      "MEA notes exist for this destination without a single standard entry category; read official MEA remarks carefully and verify with the destination authority.",
     );
   }
   if (safarGoNotes.length === 0) {
@@ -485,7 +485,7 @@ export function lookupVisaChecklist(
     purpose,
     summary:
       mea.entry_type === "unknown"
-        ? "Remarks blank or uncategorized in MEA table (Unknown entry type)"
+        ? "Not available in MEA summary — verify with destination embassy"
         : `${entryTypeLabel} noted in MEA outbound facility table`,
     entryTypeDisplay: entryTypeLabel,
     stayLimit:
