@@ -46,8 +46,8 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
       { label: "Home", href: "/", icon: "home", built: true },
       { label: "Explore", href: "/explore", icon: "compass", built: true },
       { label: "Accessibility", href: "/accessibility", icon: "accessibility", built: true },
-      { label: "Local Picks", href: "/explore/local-picks", icon: "sparkles" },
-      { label: "Crowd Levels", href: "/explore/crowds", icon: "users" },
+      { label: "Local Picks", href: "/explore/local-picks", icon: "sparkles", built: true },
+      { label: "Crowd Levels", href: "/explore/crowds", icon: "users", built: true },
     ],
   },
   {
@@ -84,10 +84,9 @@ export const NAV_GROUPS: readonly NavGroupConfig[] = [
   {
     label: "Community & Help",
     items: [
-      { label: "Reviews", href: "/reviews", icon: "messageSquare" },
-      { label: "Companions", href: "/companions", icon: "handshake" },
-      { label: "Feedback", href: "/feedback", icon: "heart" },
-      { label: "Assistant", href: "/assistant", icon: "bot" },
+      { label: "Reviews", href: "/reviews", icon: "messageSquare", built: true },
+      { label: "Feedback", href: "/feedback", icon: "heart", built: true },
+      { label: "Assistant", href: "/assistant", icon: "bot", built: true },
       { label: "Report Issue", href: "/report", icon: "flag", built: true },
       { label: "Helplines", href: "/helplines", icon: "help", built: true },
       { label: "Admin Queue", href: "/admin", icon: "clipboardCheck", built: true },

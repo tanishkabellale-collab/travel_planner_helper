@@ -1,7 +1,13 @@
 # Travelerly — PROGRESS.md
 
-**Phase:** Phase 5 complete — starting Phase 6  
+**Phase:** Phase 6 complete — starting Phase 7  
 **Date:** 26 December 2026
+
+## Phase 6 Done
+- Added server-side feature flag `ENABLE_COMPANIONS` (`src/lib/feature-flags.ts`, strictly OFF by default): hides Companions link from navigation, returns `notFound()` on `/companions`, and returns `404` from `/api/companions`.
+- Built citation-only Travelerly Assistant (`/assistant` + `POST /api/assistant` + `src/lib/providers/assistant.ts`): relevance-scored verified-fact citations, emergency 112 redirect, prompt-injection defense, honest "don't know" fallback, and rate limiting.
+- Built Reviews (`/reviews` — honest empty state, never invents ratings), Local Picks (`/explore/local-picks`), Crowd Levels (`/explore/crowds` labelled as estimates), and Feedback support case form (`/feedback`).
+- Verified: `typecheck` 0 errors, `lint` 0 errors, `test` 21/21 passed, `build` passed.
 
 ## Phase 5 Done
 - Added `supabase/migrations/0003_phase5_trips_cases.sql` (`trips`, `trip_items`, `cases` with strict owner-only RLS).
