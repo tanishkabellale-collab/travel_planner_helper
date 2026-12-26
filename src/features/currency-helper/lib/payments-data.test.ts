@@ -20,7 +20,11 @@ describe("Feature #12 Currency & Payment Helper — official data & hygiene", ()
     assert.ok(PAYMENTS_OFFICIAL.reference_rates.currency_pairs.includes("AED"));
     const hdfc = PAYMENTS_OFFICIAL.bank_charges.find((b) => b.id === "hdfc-debit-standard");
     const icici = PAYMENTS_OFFICIAL.bank_charges.find((b) => b.id === "icici-debit-standard");
+    const sbi = PAYMENTS_OFFICIAL.bank_charges.find((b) => b.id === "sbi-travelcard");
     assert.equal(hdfc?.dcc_markup_pct, 1);
     assert.equal(icici?.dcc_markup_pct, 3.5);
+    assert.equal(sbi?.forex_markup_pct, 3);
+    assert.equal(sbi?.status, "verified_official");
+    assert.equal(sbi?.source_url, "https://www.sbitravelcard.com/media/227771/fees-limits.pdf");
   });
 });
