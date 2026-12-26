@@ -1,29 +1,38 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ExternalLinkIcon, PassportDocumentIcon } from "@/components/ui/Icons";
-import { EmptyState } from "@/components/ui/StateViews";
-import { INDIA_VISA_PORTAL_URL, MEA_VISA_FACILITY_URL } from "../data/visas-official-data";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews";
 import {
   DEFAULT_VISA_QUERY,
-  getCountryOptionsForMode,
-  getDefaultCountryForMode,
-  lookupVisaChecklist,
+  INDIA_VISA_PORTAL_URL,
+  MEA_VISA_FACILITY_URL,
   MODE_OPTIONS,
   PURPOSE_OPTIONS,
-  parseVisaQueryParams,
-  serializeVisaQueryParams,
-} from "../lib/visa-lookup";
-import type { VisaPurpose, VisaQueryInput, VisaSourceStatus, VisaTravelMode } from "../types";
+} from "../lib/visa-constants";
+import type {
+  VisaChecklistResult,
+  VisaPurpose,
+  VisaQueryInput,
+  VisaSourceStatus,
+  VisaTravelMode,
+} from "../types";
 import { VisaSourceBanner } from "./VisaSourceBanner";
 
 interface VisaCheckerExplorerProps {
   evaluatedAtIso: string;
+  optionsByMode: Record<VisaTravelMode, readonly string[]>;
+  initialInput: VisaQueryInput;
+  initialResult: VisaChecklistResult | null;
+  initialHadInvalidParams: boolean;
 }
+
+const VALID_MODES = new Set<VisaTravelMode>(["outbound", "inbound", "domestic"]);
+const VALID_PURPOSES = new Set<VisaPurpose>(["tourism", "business", "medical"]);
 
 const RESULT_STATUS_BADGE: Record<
   VisaSourceStatus,
@@ -43,35 +52,150 @@ const RESULT_STATUS_BADGE: Record<
   },
 };
 
-export function VisaCheckerExplorer({ evaluatedAtIso }: VisaCheckerExplorerProps) {
+function getDefaultCountry(
+  mode: VisaTravelMode,
+  optionsByMode: Record<VisaTravelMode, readonly string[]>,
+): string {
+  const opts = optionsByMode[mode];
+  if (mode === "inbound") {
+    return opts.find((item) => item === "United Kingdom (UK)") ?? opts[0] ?? "United Kingdom (UK)";
+  }
+  if (mode === "domestic") {
+    return opts[0] ?? "Nagaland";
+  }
+  return opts.find((item) => item === "United Kingdom") ?? opts[0] ?? "United Kingdom";
+}
+
+function serializeParams(input: VisaQueryInput): URLSearchParams {
+  const params = new URLSearchParams();
+  params.set("mode", input.mode);
+  params.set("country", input.country);
+  params.set("purpose", input.purpose);
+  return params;
+}
+
+export function VisaCheckerExplorer({
+  evaluatedAtIso,
+  optionsByMode,
+  initialInput,
+  initialResult,
+  initialHadInvalidParams,
+}: VisaCheckerExplorerProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const { input, hadInvalidParams } = useMemo(
-    () => parseVisaQueryParams(new URLSearchParams(searchParams.toString())),
-    [searchParams],
-  );
+  const { input, hadInvalidParams } = useMemo(() => {
+    const rawMode = searchParams.get("mode");
+    const rawPurpose = searchParams.get("purpose");
+    const rawCountry = searchParams.get("country");
+
+    if (rawMode === null && rawPurpose === null && rawCountry === null) {
+      return { input: initialInput, hadInvalidParams: initialHadInvalidParams };
+    }
+
+    let invalid = false;
+    let mode: VisaTravelMode = DEFAULT_VISA_QUERY.mode;
+    if (rawMode !== null) {
+      if (VALID_MODES.has(rawMode as VisaTravelMode)) {
+        mode = rawMode as VisaTravelMode;
+      } else {
+        invalid = true;
+      }
+    }
+
+    let purpose: VisaPurpose = DEFAULT_VISA_QUERY.purpose;
+    if (rawPurpose !== null) {
+      if (VALID_PURPOSES.has(rawPurpose as VisaPurpose)) {
+        purpose = rawPurpose as VisaPurpose;
+      } else {
+        invalid = true;
+      }
+    }
+
+    const modeOptions = optionsByMode[mode];
+    let country = getDefaultCountry(mode, optionsByMode);
+    if (rawCountry !== null) {
+      const normalized = rawCountry.trim().toLowerCase();
+      const matched = modeOptions.find((option) => option.toLowerCase() === normalized);
+      if (matched) {
+        country = matched;
+      } else {
+        invalid = true;
+      }
+    }
+
+    return { input: { mode, country, purpose }, hadInvalidParams: invalid };
+  }, [initialHadInvalidParams, initialInput, optionsByMode, searchParams]);
 
   const [draftCountry, setDraftCountry] = useState(input.country);
   const [draftPurpose, setDraftPurpose] = useState<VisaPurpose>(input.purpose);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [result, setResult] = useState<VisaChecklistResult | null>(initialResult);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
+
+  const initialKeyRef = useRef(
+    `${initialInput.mode}|${initialInput.country}|${initialInput.purpose}`,
+  );
+  const skipFirstFetchRef = useRef(true);
 
   useEffect(() => {
     setDraftCountry(input.country);
     setDraftPurpose(input.purpose);
   }, [input.country, input.purpose]);
 
+  useEffect(() => {
+    const queryKey = `${input.mode}|${input.country}|${input.purpose}`;
+    if (skipFirstFetchRef.current && queryKey === initialKeyRef.current && retryTick === 0) {
+      skipFirstFetchRef.current = false;
+      return;
+    }
+    skipFirstFetchRef.current = false;
+
+    const controller = new AbortController();
+    setIsLoading(true);
+    setErrorMsg(null);
+
+    const qs = serializeParams(input).toString();
+    fetch(`/api/visas?${qs}`, { signal: controller.signal })
+      .then(async (res) => {
+        if (res.status === 404) {
+          setResult(null);
+          return;
+        }
+        if (!res.ok) {
+          throw new Error("Could not load visa guidance right now.");
+        }
+        const json = (await res.json()) as { result: VisaChecklistResult };
+        setResult(json.result);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        setErrorMsg("Could not load visa requirements from the server. Please try again.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [input, retryTick]);
+
   const nowMs = useMemo(() => {
     const parsed = new Date(evaluatedAtIso).getTime();
     return Number.isNaN(parsed) ? undefined : parsed;
   }, [evaluatedAtIso]);
 
-  const countryOptions = useMemo(() => getCountryOptionsForMode(input.mode), [input.mode]);
+  const countryOptions = optionsByMode[input.mode];
   const activeModeMeta = MODE_OPTIONS.find((item) => item.id === input.mode) ?? MODE_OPTIONS[0];
 
   function updateQuery(nextInput: VisaQueryInput) {
-    const params = serializeVisaQueryParams(nextInput);
+    const params = serializeParams(nextInput);
     const activeState = searchParams.get("state");
     if (activeState) {
       params.set("state", activeState);
@@ -84,7 +208,7 @@ export function VisaCheckerExplorer({ evaluatedAtIso }: VisaCheckerExplorerProps
     setCheckedItems({});
     updateQuery({
       mode: nextMode,
-      country: getDefaultCountryForMode(nextMode),
+      country: getDefaultCountry(nextMode, optionsByMode),
       purpose: input.purpose,
     });
   }
@@ -103,11 +227,6 @@ export function VisaCheckerExplorer({ evaluatedAtIso }: VisaCheckerExplorerProps
     setCheckedItems({});
     updateQuery(DEFAULT_VISA_QUERY);
   }
-
-  const result = useMemo(
-    () => lookupVisaChecklist(input.mode, input.country, input.purpose),
-    [input.mode, input.country, input.purpose],
-  );
 
   const checkedCount = result
     ? result.documents.filter((_doc, idx) => Boolean(checkedItems[`${result.id}-${idx}`])).length
@@ -135,7 +254,7 @@ export function VisaCheckerExplorer({ evaluatedAtIso }: VisaCheckerExplorerProps
       <div className="flex flex-wrap gap-2">
         <Badge variant="neutral">MEA · 122 destinations</Badge>
         <Badge variant="neutral">MHA e-Visa · 172 nationalities</Badge>
-        <Badge variant="neutral">Curated official records · UK, Singapore &amp; 3 ILP states</Badge>
+        <Badge variant="neutral">Curated · UK, SG &amp; 3 ILP states</Badge>
       </div>
 
       <Card>
@@ -254,7 +373,15 @@ export function VisaCheckerExplorer({ evaluatedAtIso }: VisaCheckerExplorerProps
         </CardContent>
       </Card>
 
-      {result ? (
+      {isLoading ? (
+        <LoadingState label="Checking official visa records..." rows={4} />
+      ) : errorMsg ? (
+        <ErrorState
+          title="Visa lookup unavailable"
+          message={errorMsg}
+          onRetry={() => setRetryTick((t) => t + 1)}
+        />
+      ) : result ? (
         <Card>
           <CardHeader>
             <div className="flex flex-wrap items-center gap-2">
