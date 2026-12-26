@@ -20,6 +20,10 @@ All state theme illustrations (dunes, Hawa Mahal silhouette, walking camel, West
 - **Base Map:** [OpenFreeMap](https://openfreemap.org) Liberty style (`https://tiles.openfreemap.org/styles/liberty`) — `OpenFreeMap © OpenMapTiles · Data from OpenStreetMap`
 - **Imported Places (Phase 3):** © OpenStreetMap contributors, available under the Open Database Licence (ODbL).
 
+## Skills & Design References
+
+- **unslop** design audit & redesign skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir), https://github.com/heydamir/unslop) — **CC BY 4.0**. Copied into `.agents/skills/unslop/`.
+
 ## Open-Source Dependencies (Checked Licences)
 
 - `next`, `react`, `react-dom`, `animejs` (4.5.0), `motion`, `zod`, `clsx`, `tailwind-merge`, `class-variance-authority`, `@radix-ui/*`, `@supabase/supabase-js`, `@supabase/ssr`: MIT
