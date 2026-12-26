@@ -3,28 +3,29 @@
 :root,
 [data-state="maharashtra"] {
   /* Core Safar Go Maharashtra Design Tokens (80-85% Shared Neutral + 15-20% State Layer) */
-  --surface: #f7f2e9;
+  --surface: #f8f1e3;
   --surface-elevated: #ffffff;
-  --surface-muted: #efe8da;
-  --text-primary: #18211d;
-  --text-muted: #625d55;
-  --text-subtle: #756f66;
-  --text-label: #5f5a52;
-  --border-subtle: #ded5c8;
+  --surface-muted: #efe6d3;
+  --text-primary: #292722;
+  --text-muted: #5a554c;
+  --text-subtle: #6e685d;
+  --text-label: #585249;
+  --border-subtle: #dfd3be;
 
-  /* Brand & Accessible Button Accents */
-  --navy-brand: #18211d;
-  --navy-soft: #eae5da;
-  --forest: #24352d;
-  --saffron: #e29a54;
-  --accent: #b85314;
-  --accent-hover: #9a410c;
-  --accent-soft: #fdf0e2;
-  --accent-cta-bg: #e29a54;
-  --accent-cta-hover: #d68c44;
-  --accent-cta-text: #18211d;
-  --card-hover-border: #e29a54;
-  --state-secondary-soft: #fdf3e7;
+  /* Brand & Accessible Maharashtra Fort Heritage Accents */
+  --navy-brand: #173f35;
+  --navy-soft: #eae3d2;
+  --forest: #173f35;
+  --saffron: #c65d21;
+  --earthy-gold: #b58a45;
+  --accent: #a94612;
+  --accent-hover: #8f3a0e;
+  --accent-soft: #fceddf;
+  --accent-cta-bg: #c65d21;
+  --accent-cta-hover: #a64a17;
+  --accent-cta-text: #ffffff;
+  --card-hover-border: #b58a45;
+  --state-secondary-soft: #fbf4e7;
 
   /* Semantic Status Tokens */
   --amber: #e29a54;
@@ -228,9 +229,43 @@ body {
   animation: safar-bamboo-sway 9s ease-in-out infinite;
 }
 
+/* Maharashtra cinematic hero motion & entrance transitions */
+@keyframes safar-hero-pan {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.35%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes safar-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.safar-hero-pan {
+  animation: safar-hero-pan 28s ease-in-out infinite;
+}
+
+.safar-fade-up {
+  animation: safar-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .safar-wave-drift,
-  .safar-bamboo-sway {
+  .safar-bamboo-sway,
+  .safar-hero-pan,
+  .safar-fade-up {
     animation: none;
     transform: none;
   }

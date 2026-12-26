@@ -10,6 +10,7 @@ import {
   ASSAM_RIVER_STORIES,
   DEFAULT_SAFAR_STATE,
   DISCOVER_ASSAM_ITEMS,
+  DISCOVER_MAHARASHTRA_ITEMS,
   resolveSupportedState,
   SAHYADRI_FORTS,
   STATE_THEMES,
@@ -35,6 +36,18 @@ describe("Safar Go State Themes (Maharashtra & Assam) & 20-Feature Navigation Re
       ["majuli", "sualkuchi", "brahmaputra-tea", "kaziranga-wetlands"],
     );
     assert.equal(DISCOVER_ASSAM_ITEMS.length, 6);
+
+    const mhCategories = new Set(DISCOVER_MAHARASHTRA_ITEMS.map((item) => item.category));
+    for (const requiredCategory of [
+      "Sahyadri & Hill Stations",
+      "Konkan Coast",
+      "Ancient Heritage",
+      "Spiritual Tourism",
+      "Cities & Culture",
+      "Art & Traditions",
+    ] as const) {
+      assert.ok(mhCategories.has(requiredCategory), `Missing category ${requiredCategory}`);
+    }
   });
 
   it("registers all 20 features across the 6 categories without duplicate #6 routes", () => {

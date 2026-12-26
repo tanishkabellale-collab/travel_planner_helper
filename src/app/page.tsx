@@ -4,7 +4,6 @@ import { CategoryExplorerSection } from "@/components/landing/CategoryExplorerSe
 import { DiscoverMaharashtraSection } from "@/components/landing/DiscoverMaharashtraSection";
 import { HelpNowSection } from "@/components/landing/HelpNowSection";
 import { MaharashtraHero } from "@/components/landing/MaharashtraHero";
-import { SahyadriFortsSection } from "@/components/landing/SahyadriFortsSection";
 import { TrustPhilosophySection } from "@/components/landing/TrustPhilosophySection";
 import { AppShell } from "@/components/layout/AppShell";
 import { LinkButton } from "@/components/ui/Button";
@@ -42,16 +41,19 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       ) : null}
 
       {activeState === "assam" ? (
-        <AssamHero userEmail={userEmail} />
+        <>
+          <AssamHero userEmail={userEmail} />
+          <CategoryExplorerSection />
+          <DiscoverMaharashtraSection key={activeState} stateId={activeState} />
+          <AssamRiverStorySection />
+        </>
       ) : (
-        <MaharashtraHero userEmail={userEmail} />
+        <>
+          <MaharashtraHero userEmail={userEmail} />
+          <DiscoverMaharashtraSection key={activeState} stateId={activeState} />
+          <CategoryExplorerSection />
+        </>
       )}
-
-      <CategoryExplorerSection />
-
-      <DiscoverMaharashtraSection key={activeState} stateId={activeState} />
-
-      {activeState === "assam" ? <AssamRiverStorySection /> : <SahyadriFortsSection />}
 
       <TrustPhilosophySection />
       <HelpNowSection />

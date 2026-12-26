@@ -6,9 +6,9 @@ interface BrandLogoProps {
 }
 
 const SIZE_CLASSES = {
-  sm: "h-9 w-auto",
-  md: "h-11 w-auto",
-  lg: "h-14 w-auto",
+  sm: "h-10 w-auto sm:h-11",
+  md: "h-12 w-auto sm:h-14",
+  lg: "h-16 w-auto sm:h-20",
 } as const;
 
 export function BrandLogo({ size = "md", className }: BrandLogoProps) {
@@ -16,8 +16,8 @@ export function BrandLogo({ size = "md", className }: BrandLogoProps) {
     <Image
       src="/images/safar-go-logo.png"
       alt="SAFAR GO — Your verified local travel companion"
-      width={1024}
-      height={682}
+      width={938}
+      height={336}
       priority
       className={["object-contain", SIZE_CLASSES[size], className].filter(Boolean).join(" ")}
     />

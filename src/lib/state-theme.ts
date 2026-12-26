@@ -26,12 +26,13 @@ export const STATE_THEMES: readonly StateThemeConfig[] = [
   {
     id: "maharashtra",
     name: "Maharashtra",
-    eyebrow: "MAHARASHTRA · SAHYADRI · YOUR JOURNEY STARTS HERE",
-    accentHex: "#E29A54",
-    forestHex: "#18211D",
+    eyebrow: "MAHARASHTRA · FORTS · SAHYADRI HERITAGE",
+    accentHex: "#C65D21",
+    forestHex: "#173F35",
     isLiveTheme: true,
     statusLabel: "Default Hackathon State",
-    heritageSummary: "Sahyadri hill forts, Konkan coast, and Pune-region local travel services.",
+    heritageSummary:
+      "Maratha hill forts, Sahyadri landscapes, Konkan coast, caves, and Warli traditions.",
   },
   {
     id: "assam",
@@ -87,6 +88,12 @@ export const STATE_THEMES: readonly StateThemeConfig[] = [
 ] as const;
 
 export type DiscoverCategory =
+  | "Sahyadri & Hill Stations"
+  | "Konkan Coast"
+  | "Ancient Heritage"
+  | "Spiritual Tourism"
+  | "Cities & Culture"
+  | "Art & Traditions"
   | "Forts"
   | "Nature"
   | "Food"
@@ -116,80 +123,136 @@ export interface StateDiscoverItem {
   linkedModuleLabel: string;
   href: string;
   isAvailableModule: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export const DISCOVER_MAHARASHTRA_ITEMS: readonly StateDiscoverItem[] = [
   {
-    id: "raigad-ridge-overview",
-    title: "Raigad Fort Heritage & Ropeway Context",
-    region: "Raigad District · Sahyadri",
-    category: "Forts",
+    id: "mahabaleshwar-sahyadri-hills",
+    title: "Mahabaleshwar & Sahyadri Plateaus",
+    region: "Satara District · Western Ghats",
+    category: "Sahyadri & Hill Stations",
     summary:
-      "Capital hill fort of Chhatrapati Shivaji Maharaj's Hindavi Swarajya. Check route steps, seasonal wind cautions, and water carry reminders before climbing.",
-    trustLevel: "Needs verification",
-    linkedModuleLabel: "Forts Story",
-    href: "#sahyadri-forts",
-    isAvailableModule: true,
-  },
-  {
-    id: "mulshi-sahyadri-trails",
-    title: "Mulshi Foothills & Birding Spots",
-    region: "Pune–Mulshi Corridor (Demo)",
-    category: "Nature",
-    summary:
-      "Explore small-group morning nature walks and generalized sensitive eco-zones in our Pune-region LocalPicks demo dataset.",
+      "Strawberry farms, misty plateau viewpoints, and forest trails above the Koyna valley. Pair ridge drives with verified local experience filters and offline prep.",
     trustLevel: "Sample / demo data",
-    linkedModuleLabel: "Open LocalPicks",
+    linkedModuleLabel: "Browse Nature Picks",
     href: "/features/localpicks?category=nature",
     isAvailableModule: true,
+    imageSrc: "/images/maharashtra/mahabaleshwar-sahyadri.jpg",
+    imageAlt: "Misty green valley and forested hills at Mahabaleshwar in the Sahyadri range",
   },
   {
-    id: "regional-maharashtrian-menus",
-    title: "Marathi Menu & Allergen Decoder",
-    region: "Pune & Konkan Demo Menus",
-    category: "Food",
+    id: "lonavala-khandala-passes",
+    title: "Lonavala & Tiger Valley Corridors",
+    region: "Pune–Mumbai Sahyadri Pass",
+    category: "Sahyadri & Hill Stations",
     summary:
-      "Scan Marathi menus locally (Tesseract.js eng+hin+mar) or inspect Menu C with explicit peanut, mustard, vegan, and Jain ingredient evidence.",
+      "Monsoon waterfalls, mountain passes, and weekend trek gateways between Mumbai and Pune. Check hotspot connectivity and charging stops before heading into the ghats.",
+    trustLevel: "Sample / demo data",
+    linkedModuleLabel: "Check Connectivity",
+    href: "/connectivity",
+    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/lonavala-hills.jpg",
+    imageAlt: "Lush green mountain slopes and mist over Lonavala Sahyadri valley",
+  },
+  {
+    id: "konkan-tarkarli-coast",
+    title: "Tarkarli & the Konkan Coastline",
+    region: "Sindhudurg District · Konkan",
+    category: "Konkan Coast",
+    summary:
+      "Clear Konkan beaches, palm-lined estuaries, and traditional Malvani coastal kitchens. Decode regional Marathi menus and dietary ingredients with MenuLens.",
     trustLevel: "Sample / demo data",
     linkedModuleLabel: "Open MenuLens",
     href: "/features/menulens",
     isAvailableModule: true,
+    imageSrc: "/images/maharashtra/konkan-tarkarli.jpg",
+    imageAlt: "Calm turquoise shoreline and coastal palms at Tarkarli on the Konkan coast",
   },
   {
-    id: "clay-handloom-workshops",
-    title: "Pottery & Handloom Community Sessions",
-    region: "Baner & Pune Central (Demo)",
-    category: "Local Experiences",
+    id: "ajanta-ellora-caves",
+    title: "Ellora & Ajanta Rock-Cut Heritage",
+    region: "Chhatrapati Sambhajinagar · UNESCO",
+    category: "Ancient Heritage",
     summary:
-      "Browse small-group craft workshops ranked transparently by crowd freshness, budget match, distance, and host verification recency.",
+      "Monumental monolithic Kailasa temple carvings at Ellora and painted Buddhist cave sanctuaries at Ajanta. Keep devices charged and maps ready across full-day heritage walks.",
+    trustLevel: "Needs verification",
+    linkedModuleLabel: "Find PowerMap Stops",
+    href: "/features/powermap",
+    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/ellora-kailasa.jpg",
+    imageAlt: "Carved basalt monolithic temple complex at Ellora Caves in Maharashtra",
+  },
+  {
+    id: "ajanta-gorge-frescoes",
+    title: "Ajanta Crescent Gorge Sanctuaries",
+    region: "Waghora River Bend · Vidarbha Gate",
+    category: "Ancient Heritage",
+    summary:
+      "Horseshoe-shaped rock-cut monasteries renowned for ancient mural craft. Review medical support points and clinic directories before remote regional trips.",
+    trustLevel: "Needs verification",
+    linkedModuleLabel: "Explore Verified Care",
+    href: "/features/verified-care",
+    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/ajanta-caves.jpg",
+    imageAlt: "Rock-cut cave facades curved along the cliffside at Ajanta Caves",
+  },
+  {
+    id: "nashik-ramkund-spiritual",
+    title: "Nashik Godavari & Ramkund Ghats",
+    region: "Nashik District · Upper Godavari",
+    category: "Spiritual Tourism",
+    summary:
+      "Sacred riverfront ghats, historic stone temples, and Sahyadri pilgrimage circuits. Keep official emergency helplines and safety guidance pinned via Safar Go.",
+    trustLevel: "Official source",
+    linkedModuleLabel: "Open Safety & Help",
+    href: "/features/women-safety",
+    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/nashik-ramkund.jpg",
+    imageAlt: "Historic stone ghats and temples along the Godavari river at Ramkund in Nashik",
+  },
+  {
+    id: "mumbai-coastal-gateway",
+    title: "Mumbai Harbor & Colonial Quarter",
+    region: "Mumbai · Arabian Seafront",
+    category: "Cities & Culture",
+    summary:
+      "Basalt heritage landmarks, bustling local rail corridors, and international transit gateways. Access flight rights, UPI payment clarity, and safety tools in one place.",
+    trustLevel: "Official source",
+    linkedModuleLabel: "Flight & Transit Assist",
+    href: "/features/flight-assist",
+    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/mumbai-gateway.jpg",
+    imageAlt: "Gateway of India stone arch silhouetted along the morning Mumbai waterfront",
+  },
+  {
+    id: "pune-shaniwar-wada-culture",
+    title: "Pune Old Quarter & Deccan Culture",
+    region: "Pune · Historic Cultural Capital",
+    category: "Cities & Culture",
+    summary:
+      "Peshwa-era stone fortifications at Shaniwar Wada, heritage peth lanes, and community workshops featured across our Pune-region LocalPicks explorer.",
     trustLevel: "Sample / demo data",
     linkedModuleLabel: "Open LocalPicks",
+    href: "/features/localpicks",
+    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/pune-shaniwar-wada.jpg",
+    imageAlt: "Historic stone fortification gateway of Shaniwar Wada in Pune",
+  },
+  {
+    id: "warli-art-traditions",
+    title: "Warli Art & Maharashtrian Folk Craft",
+    region: "Palghar, Dahanu & Rural Clusters",
+    category: "Art & Traditions",
+    summary:
+      "Geometric white rice-paste paintings celebrating harvest rhythms, forests, and community dances—inspiring Safar Go’s clean Maharashtrian line motifs.",
+    trustLevel: "Sample / demo data",
+    linkedModuleLabel: "Explore Craft Picks",
     href: "/features/localpicks?category=craft",
     isAvailableModule: true,
-  },
-  {
-    id: "old-quarter-story-walks",
-    title: "Old Quarter & Stepwell Walks",
-    region: "Pune & Wakad (Demo)",
-    category: "Heritage",
-    summary:
-      "Discover neighborhood architecture walks and off-peak community spots alongside connectivity and public charging maps.",
-    trustLevel: "Sample / demo data",
-    linkedModuleLabel: "Open LocalPicks",
-    href: "/features/localpicks?category=walk",
-    isAvailableModule: true,
-  },
-  {
-    id: "sahyadri-trek-prep",
-    title: "Monsoon Ridge Prep & Offline Signal",
-    region: "Sinhagad & Lonavala Corridor",
-    category: "Adventure",
-    summary:
-      "Combine Pune-region Wi-Fi hotspot checks, offline SIM tips, and PowerMap charging stops before heading into ridge trails.",
-    trustLevel: "Sample / demo data",
-    linkedModuleLabel: "Open Connectivity",
-    href: "/connectivity",
-    isAvailableModule: true,
+    imageSrc: "/images/maharashtra/warli-art.jpg",
+    imageAlt: "Traditional Warli geometric white-on-ochre tribal painting depicting village life",
   },
 ] as const;
 

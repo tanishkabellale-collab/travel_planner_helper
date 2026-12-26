@@ -14,12 +14,12 @@ import {
 
 const MAHARASHTRA_FILTERS: readonly ("All" | DiscoverCategory)[] = [
   "All",
-  "Forts",
-  "Nature",
-  "Food",
-  "Local Experiences",
-  "Heritage",
-  "Adventure",
+  "Sahyadri & Hill Stations",
+  "Konkan Coast",
+  "Ancient Heritage",
+  "Spiritual Tourism",
+  "Cities & Culture",
+  "Art & Traditions",
 ];
 
 const ASSAM_FILTERS: readonly ("All" | DiscoverCategory)[] = [
@@ -53,10 +53,10 @@ export function DiscoverMaharashtraSection({
   const isAssam = stateId === "assam";
   const filterOptions = isAssam ? ASSAM_FILTERS : MAHARASHTRA_FILTERS;
   const sourceItems = isAssam ? DISCOVER_ASSAM_ITEMS : DISCOVER_MAHARASHTRA_ITEMS;
-  const heading = isAssam ? "Discover Assam" : "Discover Maharashtra";
+  const heading = isAssam ? "Discover Assam" : "Explore Maharashtra";
   const subtitle = isAssam
     ? "From Brahmaputra river islands to handloom looms and tea gardens, explore with context you can trust."
-    : "From historic forts to local experiences, discover places with context you can trust.";
+    : "From misty Sahyadri ridges and Konkan shores to ancient caves, sacred ghats, cities, and Warli traditions.";
 
   const visibleItems =
     selectedFilter === "All"
@@ -100,13 +100,34 @@ export function DiscoverMaharashtraSection({
             className="pointer-events-none absolute top-4 right-4 hidden h-[72px] w-[84px] select-none object-contain opacity-30 lg:block motion-reduce:hidden"
           />
         </>
-      ) : null}
+      ) : (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 18"
+            preserveAspectRatio="none"
+            className="block h-3.5 w-full opacity-45"
+          >
+            <pattern id="discover-mh-warli" width="32" height="18" patternUnits="userSpaceOnUse">
+              <path
+                d="M0 9 L8 2 L16 9 L8 16 Z M16 9 L24 2 L32 9 L24 16 Z"
+                fill="none"
+                stroke="#B58A45"
+                strokeWidth="1"
+              />
+            </pattern>
+            <rect width="1440" height="18" fill="url(#discover-mh-warli)" />
+          </svg>
+        </div>
+      )}
 
       <div className="relative mx-auto w-full max-w-7xl space-y-8 px-4 sm:px-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-2">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-text-label">
-              {isAssam ? "RIVER VALLEY & HERITAGE EXPLORATION" : "CURATED STATE EXPLORATION"}
+              {isAssam
+                ? "RIVER VALLEY & HERITAGE EXPLORATION"
+                : "SIX REGIONAL PERSPECTIVES · SAHYADRI TO KONKAN"}
             </p>
             <h2
               id="discover-state-heading"
@@ -141,34 +162,83 @@ export function DiscoverMaharashtraSection({
           </fieldset>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-[18px] border border-border-subtle bg-surface/50 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--card-hover-border)] hover:bg-surface-elevated"
+              className={
+                item.imageSrc
+                  ? "group flex flex-col justify-between overflow-hidden rounded-[18px] border border-[#B58A45]/40 bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-[#B58A45] hover:bg-surface-elevated"
+                  : "flex flex-col justify-between rounded-[18px] border border-border-subtle bg-surface/50 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--card-hover-border)] hover:bg-surface-elevated"
+              }
             >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-md border border-border-subtle bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] font-semibold text-text-primary">
-                    {item.category}
-                  </span>
-                  <Badge variant={TRUST_VARIANT[item.trustLevel]}>{item.trustLevel}</Badge>
-                </div>
+              {item.imageSrc ? (
+                <>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#173F35]">
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.imageAlt ?? item.title}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#292722]/80 via-transparent to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3.5">
+                      <span className="rounded-md border border-[#B58A45]/60 bg-[#173F35]/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#F8F1E3]">
+                        {item.category}
+                      </span>
+                      <Badge variant={TRUST_VARIANT[item.trustLevel]}>{item.trustLevel}</Badge>
+                    </div>
+                  </div>
 
-                <h3 className="mt-4 text-lg font-bold text-text-primary">{item.title}</h3>
-                <p className="mt-1 font-mono text-xs text-text-subtle">{item.region}</p>
-                <p className="mt-3 text-sm leading-relaxed text-text-muted">{item.summary}</p>
-              </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <p className="font-mono text-[11px] text-text-subtle">{item.region}</p>
+                      <h3 className="mt-1.5 text-lg font-bold text-text-primary">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.summary}</p>
+                    </div>
 
-              <div className="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
-                <Link
-                  href={item.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-text-primary hover:text-accent"
-                >
-                  <span>{item.linkedModuleLabel}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-navy-brand"
+                      >
+                        <span>{item.linkedModuleLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-md border border-border-subtle bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] font-semibold text-text-primary">
+                        {item.category}
+                      </span>
+                      <Badge variant={TRUST_VARIANT[item.trustLevel]}>{item.trustLevel}</Badge>
+                    </div>
+
+                    <h3 className="mt-4 text-lg font-bold text-text-primary">{item.title}</h3>
+                    <p className="mt-1 font-mono text-xs text-text-subtle">{item.region}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-text-muted">{item.summary}</p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-text-primary hover:text-accent"
+                    >
+                      <span>{item.linkedModuleLabel}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </>
+              )}
             </article>
           ))}
         </div>
