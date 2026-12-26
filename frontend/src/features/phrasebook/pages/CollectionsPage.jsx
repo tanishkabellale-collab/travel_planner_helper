@@ -102,7 +102,7 @@ export function CollectionsPage() {
           <CardTitle className="text-base">Create a new collection</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleCreate} className="grid gap-3 sm:grid-cols-12">
+          <form onSubmit={handleCreate} noValidate className="grid gap-3 sm:grid-cols-12">
             <div className="sm:col-span-4">
               <Input
                 label="Collection name"

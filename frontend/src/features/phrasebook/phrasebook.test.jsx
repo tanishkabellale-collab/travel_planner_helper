@@ -14,6 +14,30 @@ import { OfflinePacksPage } from './pages/OfflinePacksPage';
 import { EmergencyPhraseModePage } from './pages/EmergencyPhraseModePage';
 import { useSpeech } from './hooks/useSpeech';
 import { ApiNotConfiguredError, apiRequest } from '../../services/apiClient';
+import * as phrasebookApi from './api';
+
+const SAMPLE_LANGUAGES = [
+  {
+    code: 'ja',
+    name: 'Japanese',
+    native_name: '日本語',
+    speech_lang: 'ja-JP',
+    direction: 'ltr',
+    region_note: 'Polite form is safest.',
+    popular_destinations: ['Japan', 'Tokyo', 'Kyoto'],
+    sort_order: 1,
+  },
+  {
+    code: 'es',
+    name: 'Spanish',
+    native_name: 'Español',
+    speech_lang: 'es-ES',
+    direction: 'ltr',
+    region_note: 'Widely understood.',
+    popular_destinations: ['Spain', 'Madrid', 'Mexico'],
+    sort_order: 2,
+  },
+];
 
 const SAMPLE_PHRASE = {
   id: 'p-allergy',
@@ -129,7 +153,6 @@ describe('Feature 9 – Smart Travel Phrasebook Frontend', () => {
 
   it('handles unsupported browser Text-to-Speech with a graceful fallback notice', () => {
     const originalSpeech = window.speechSynthesis;
-    // Ensure speechSynthesis is unavailable in jsdom test
     delete window.speechSynthesis;
 
     render(<SpeechHarness />);
@@ -145,25 +168,142 @@ describe('Feature 9 – Smart Travel Phrasebook Frontend', () => {
     await expect(apiRequest('/v1/languages')).rejects.toBeInstanceOf(ApiNotConfiguredError);
   });
 
-  it('renders FastAPI detail error message cleanly via ErrorState on API failure', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify({ detail: 'Language pack not found' }), {
-        status: 404,
-        headers: { 'Content-Type': 'application/json' },
-      })
-    );
-
+  it('renders ErrorState cleanly on API failure without crashing', async () => {
     render(
       <MemoryRouter>
         <PhrasebookHomePage />
       </MemoryRouter>
     );
 
-    // Even when VITE_API_BASE_URL is unset, ErrorState appears cleanly without crashing.
     await waitFor(() => {
       expect(screen.getByRole('alert')).toBeInTheDocument();
     });
-    fetchSpy.mockRestore();
+  });
+
+  it('supports destination language selection and keyboard-accessible language switching', async () => {
+    vi.spyOn(phrasebookApi, 'fetchLanguages').mockImplementation(async (dest) => {
+      const needle = (dest || '').toLowerCase();
+      return {
+        languages: SAMPLE_LANGUAGES.filter(
+          (l) =>
+            !needle ||
+            l.name.toLowerCase().includes(needle) ||
+            l.popular_destinations.some((d) => d.toLowerCase().includes(needle))
+        ),
+      };
+    });
+
+    render(
+      <MemoryRouter>
+        <LanguageSelectionPage />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Spanish')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Spanish/i }));
+    expect(localStorage.getItem('thp_phrasebook_lang')).toBe('es');
+  });
+
+  it('supports category filtering, allergy toggle, and keyword search suggestions', async () => {
+    vi.spyOn(phrasebookApi, 'fetchLanguages').mockResolvedValue({ languages: SAMPLE_LANGUAGES });
+    const fetchPhrasesSpy = vi.spyOn(phrasebookApi, 'fetchPhrases').mockResolvedValue({
+      phrases: [SAMPLE_PHRASE],
+      total: 1,
+    });
+    const searchSpy = vi.spyOn(phrasebookApi, 'searchPhrases').mockResolvedValue({
+      phrases: [SAMPLE_PHRASE],
+      total: 1,
+    });
+
+    const catView = render(
+      <MemoryRouter>
+        <PhraseCategoriesPage />
+      </MemoryRouter>
+    );
+    await waitFor(() => expect(screen.getByText('重い食物アレルギーがあります')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Medical' }));
+    fireEvent.click(screen.getByRole('button', { name: /Allergy & Dietary Only/i }));
+    await waitFor(() => {
+      expect(fetchPhrasesSpy).toHaveBeenCalledWith(
+        expect.objectContaining({ category: 'medical', allergy_only: true }),
+        expect.anything()
+      );
+    });
+    catView.unmount();
+
+    render(
+      <MemoryRouter>
+        <PhraseSearchPage />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'allergy' }));
+    await waitFor(
+      () => {
+        expect(searchSpy).toHaveBeenCalledWith('allergy', expect.anything(), expect.anything());
+      },
+      { timeout: 1000 }
+    );
+  });
+
+  it('displays translation quality metadata and supports language switching on PhraseDetailPage', async () => {
+    vi.spyOn(phrasebookApi, 'fetchLanguages').mockResolvedValue({ languages: SAMPLE_LANGUAGES });
+    const detailSpy = vi.spyOn(phrasebookApi, 'fetchPhraseById').mockResolvedValue(SAMPLE_PHRASE);
+
+    const routes = [
+      { path: '/modules/smart-phrasebook/phrases/:phraseId', element: <PhraseDetailPage /> },
+    ];
+    const memRouter = createMemoryRouter(routes, {
+      initialEntries: ['/modules/smart-phrasebook/phrases/p-allergy?language=ja'],
+    });
+
+    render(<RouterProvider router={memRouter} />);
+    await waitFor(() => {
+      expect(screen.getByText('curated_seed')).toBeInTheDocument();
+      expect(screen.getAllByText('unverified').length).toBeGreaterThanOrEqual(1);
+    });
+
+    fireEvent.change(screen.getByLabelText('Active destination language'), {
+      target: { value: 'es' },
+    });
+    await waitFor(() => {
+      expect(detailSpy).toHaveBeenCalledWith('p-allergy', 'es', expect.anything());
+    });
+  });
+
+  it('renders Emergency Mode categories and validates Collection creation', async () => {
+    vi.spyOn(phrasebookApi, 'fetchLanguages').mockResolvedValue({ languages: SAMPLE_LANGUAGES });
+    const emergencySpy = vi.spyOn(phrasebookApi, 'fetchPhrases').mockResolvedValue({
+      phrases: [SAMPLE_PHRASE],
+      total: 1,
+    });
+
+    const emergencyView = render(
+      <MemoryRouter>
+        <EmergencyPhraseModePage />
+      </MemoryRouter>
+    );
+    await waitFor(() => expect(screen.getByText('Medical Assistance')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Lost Passport' }));
+    await waitFor(() => {
+      expect(emergencySpy).toHaveBeenCalledWith(
+        expect.objectContaining({ emergency_type: 'lost_passport' }),
+        expect.anything()
+      );
+    });
+    emergencyView.unmount();
+
+    render(
+      <MemoryRouter>
+        <CollectionsPage />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Create/i }));
+    expect(
+      screen.getByText(/Collection name must be at least 2 characters/i)
+    ).toBeInTheDocument();
   });
 
   it('renders all 9 Phrasebook routes through React Router without errors', async () => {

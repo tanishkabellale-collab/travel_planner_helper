@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Bookmark,
@@ -31,6 +31,18 @@ export function PhraseItemCard({
   const [copied, setCopied] = useState(false);
   const [collectionMenuOpen, setCollectionMenuOpen] = useState(false);
   const [addedCollectionName, setAddedCollectionName] = useState('');
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!collectionMenuOpen) return undefined;
+    function handleOutsideClick(event) {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setCollectionMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [collectionMenuOpen]);
 
   const translation = phrase.translation || phrase.translations?.[0] || null;
   const reviewMeta = getReviewBadgeMeta(translation);
@@ -82,8 +94,8 @@ export function PhraseItemCard({
           </div>
 
           <div className="flex items-center gap-1">
-            {onAddToCollection && collections.length > 0 && (
-              <div className="relative">
+            {onAddToCollection && (
+              <div className="relative" ref={menuRef}>
                 <button
                   type="button"
                   onClick={() => setCollectionMenuOpen((open) => !open)}
@@ -95,20 +107,30 @@ export function PhraseItemCard({
                   <FolderPlus className="h-4 w-4" aria-hidden="true" />
                 </button>
                 {collectionMenuOpen && (
-                  <div className="absolute right-0 z-20 mt-1 w-48 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                  <div className="absolute right-0 z-20 mt-1 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900">
                     <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                       Add to collection
                     </p>
-                    {collections.map((col) => (
-                      <button
-                        key={col.id}
-                        type="button"
-                        onClick={() => handleSelectCollection(col)}
-                        className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                    {collections.length === 0 ? (
+                      <Link
+                        to="/modules/smart-phrasebook/collections"
+                        onClick={() => setCollectionMenuOpen(false)}
+                        className="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-700 hover:bg-slate-100 dark:text-brand-400 dark:hover:bg-slate-800"
                       >
-                        {col.name}
-                      </button>
-                    ))}
+                        No collections yet — Create one →
+                      </Link>
+                    ) : (
+                      collections.map((col) => (
+                        <button
+                          key={col.id}
+                          type="button"
+                          onClick={() => handleSelectCollection(col)}
+                          className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
+                          {col.name}
+                        </button>
+                      ))
+                    )}
                   </div>
                 )}
               </div>

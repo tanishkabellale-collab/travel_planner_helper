@@ -42,7 +42,7 @@ export function ShowLocalModal({ phrase, isSpeaking, onSpeak, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative flex w-full max-w-2xl flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-10 dark:border-slate-700 dark:bg-slate-900"
+        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-10 dark:border-slate-700 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         <button

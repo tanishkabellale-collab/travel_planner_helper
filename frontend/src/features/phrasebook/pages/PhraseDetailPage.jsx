@@ -16,9 +16,14 @@ import { usePhrasebookState } from '../hooks/usePhrasebookState';
 
 export function PhraseDetailPage() {
   const { phraseId } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const state = usePhrasebookState();
   const lang = searchParams.get('language') || state.selectedLanguage;
+
+  function handleLanguageSwitch(nextCode) {
+    state.setSelectedLanguage(nextCode);
+    setSearchParams({ language: nextCode }, { replace: true });
+  }
 
   const [phrase, setPhrase] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -51,8 +56,8 @@ export function PhraseDetailPage() {
 
   return (
     <PhrasebookShell
-      selectedLanguage={state.selectedLanguage}
-      onLanguageChange={state.setSelectedLanguage}
+      selectedLanguage={lang}
+      onLanguageChange={handleLanguageSwitch}
       languages={state.languages}
     >
       <PageHeader
