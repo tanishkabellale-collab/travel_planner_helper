@@ -84,7 +84,8 @@ export function TravelInsuranceExplorer({ evaluatedAtIso }: TravelInsuranceExplo
                 <tr className="border-b border-border-subtle text-text-muted">
                   <th className="py-3 pr-4 font-semibold text-navy-brand">Clause</th>
                   {INSURANCE_OFFICIAL.policies.map((policy) => (
-                    <th key={policy.id} className="py-3 pr-4 font-semibold text-navy-brand">
+                    <th key={policy.id} className="py-3 pr-4 align-top font-semibold text-navy-brand">
+                      <div className="text-[11px] font-medium text-text-muted">{policy.insurer}</div>
                       <div>{policy.product}</div>
                       <div className="mt-0.5 font-mono text-xs font-normal text-text-muted">
                         UIN: {policy.uin}
@@ -181,6 +182,7 @@ export function TravelInsuranceExplorer({ evaluatedAtIso }: TravelInsuranceExplo
                 className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4"
               >
                 <div>
+                  <p className="text-xs font-medium text-text-muted">{policy.insurer}</p>
                   <h3 className="text-base font-semibold text-navy-brand">{policy.product}</h3>
                   <p className="font-mono text-xs text-text-muted">UIN: {policy.uin}</p>
                   <p className="mt-1 text-xs text-text-muted">{policy.document_type}</p>
