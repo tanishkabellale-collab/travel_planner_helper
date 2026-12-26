@@ -262,19 +262,19 @@ describe("Feature #15 Flight & Baggage Assist — deterministic rules engine", (
     assert.ok(nameFix.exceptions.some((item) => item.includes("not transferable")));
   });
 
-  it("marks international baggage Needs verification without exposing unverified SDR caps", () => {
+  it("returns verified 1,519 SDR Montreal Convention cap for international baggage and Unknown for domestic", () => {
     const internationalBag = evaluateFlightRights({
       incident: "baggage",
       scope: "international",
       notice: "bag_lost_or_damaged",
     });
-    assert.equal(internationalBag.status, "needs_verification");
+    assert.equal(internationalBag.status, "verified_official");
     assert.equal(internationalBag.sourceId, "montreal_convention");
-    assert.match(internationalBag.compensationRule, /Needs verification/i);
-    assert.doesNotMatch(JSON.stringify(internationalBag), /1,?519\s*SDR/i);
-    assert.doesNotMatch(
-      JSON.stringify(FLIGHT_OFFICIAL_SOURCES.montreal_convention),
-      /1,?519\s*SDR/i,
+    assert.match(internationalBag.compensationRule, /1,519 SDR/);
+    assert.doesNotMatch(JSON.stringify(internationalBag), /HTTP 403/i);
+    assert.equal(
+      FLIGHT_OFFICIAL_SOURCES.montreal_convention.sourceUrl,
+      "https://otc-cta.gc.ca/eng/limits-liability-passengers-and-goods",
     );
 
     const domesticBag = evaluateFlightRights({
@@ -376,7 +376,7 @@ describe("Feature #15 Flight & Baggage Assist — deterministic rules engine", (
     assert.equal(expired.ageDays, 31);
 
     const missing = isRecordStale(
-      FLIGHT_OFFICIAL_SOURCES.montreal_convention.fetchedAt,
+      null,
       FLIGHT_RULES_STALE_DAYS,
       checkedMs,
     );
