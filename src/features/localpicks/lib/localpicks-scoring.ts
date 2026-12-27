@@ -281,11 +281,24 @@ export function scoreAndProjectExperience(
   const reviewSummary = summarizeLocalPickReviews(exp.reviews);
   const internalDistanceKm = computeInternalDistanceKm(exp, filters.originLat, filters.originLng);
 
+  const dataStatus = exp.dataStatus ?? (exp.isDemo || exp.isSynthetic ? "demo" : "unverified");
+  const sourceType = exp.sourceType ?? (exp.isDemo || exp.isSynthetic ? "demo" : "partner");
+
   const passesStatus = exp.status === "approved" && exp.isPublished;
-  const passesBudget = filters.maxBudgetInr === null || exp.costInr <= filters.maxBudgetInr;
+  const passesState = !filters.state || filters.state === "all" || exp.state === filters.state;
+  const passesDataset =
+    !filters.dataset ||
+    filters.dataset === "all" ||
+    (filters.dataset === "official"
+      ? dataStatus === "verified" && !exp.isDemo && !exp.isSynthetic
+      : dataStatus === "demo" || exp.isDemo || exp.isSynthetic);
+  const passesBudget =
+    filters.maxBudgetInr === null || (exp.costInr !== null && exp.costInr <= filters.maxBudgetInr);
   const passesDuration =
-    filters.maxDurationMin === null || exp.durationMin <= filters.maxDurationMin;
-  const passesVerifiedOnly = !filters.verifiedOnly || verification.state === "verified";
+    filters.maxDurationMin === null ||
+    (exp.durationMin !== null && exp.durationMin <= filters.maxDurationMin);
+  const passesVerifiedOnly =
+    !filters.verifiedOnly || verification.state === "verified" || dataStatus === "verified";
   const passesArea =
     filters.area === "all" || exp.area.toLowerCase() === filters.area.toLowerCase();
   const passesCategory =
@@ -297,6 +310,8 @@ export function scoreAndProjectExperience(
 
   const passedHardFilters =
     passesStatus &&
+    passesState &&
+    passesDataset &&
     passesBudget &&
     passesDuration &&
     passesVerifiedOnly &&
@@ -332,7 +347,9 @@ export function scoreAndProjectExperience(
   const budgetMatch = roundScore(
     filters.maxBudgetInr === null || filters.maxBudgetInr === 0
       ? 100
-      : Math.max(0, 100 - (50 * exp.costInr) / filters.maxBudgetInr),
+      : exp.costInr === null
+        ? 50
+        : Math.max(0, 100 - (50 * exp.costInr) / filters.maxBudgetInr),
   );
 
   const distanceScore = roundScore(Math.max(0, 100 - 5 * internalDistanceKm));
@@ -375,7 +392,12 @@ export function scoreAndProjectExperience(
   const publicLongitude = exp.sensitive ? null : exp.publicLongitude;
   const distanceKm = exp.sensitive ? null : roundScore(internalDistanceKm);
 
-  const provenance = exp.isDemo || exp.isSynthetic ? "simulated" : "community-reported";
+  const provenance =
+    dataStatus === "verified" && !exp.isDemo && !exp.isSynthetic
+      ? "verified"
+      : exp.isDemo || exp.isSynthetic
+        ? "simulated"
+        : "community-reported";
 
   const projected: LocalPickPublicExperience = {
     id: exp.id,
@@ -384,6 +406,9 @@ export function scoreAndProjectExperience(
     description: exp.description,
     area: exp.area,
     city: exp.city,
+    state: exp.state ?? null,
+    district: exp.district ?? null,
+    address: exp.address ?? null,
     sensitive: exp.sensitive,
     publicLatitude,
     publicLongitude,
@@ -397,6 +422,14 @@ export function scoreAndProjectExperience(
     capacity: exp.capacity,
     offPeak: exp.offPeak,
     publicMeeting: exp.publicMeeting,
+    officialWebsite: exp.officialWebsite ?? null,
+    openingHours: exp.openingHours ?? null,
+    imageUrl: exp.imageUrl ?? null,
+    sourceName: exp.sourceName ?? null,
+    sourceUrl: exp.sourceUrl ?? null,
+    sourceType,
+    verifiedAt: exp.verifiedAt ?? null,
+    dataStatus,
     category: exp.category,
     tags: [...exp.tags],
     host: {
@@ -422,11 +455,16 @@ export function scoreAndProjectExperience(
     provenance,
     provenanceMeta: {
       provenance,
-      source: exp.isSynthetic ? "synthetic_demo_catalog" : "community_host_catalog",
-      ...(verification.verifiedAt ? { verifiedAt: verification.verifiedAt } : {}),
+      source:
+        exp.sourceName ?? (exp.isSynthetic ? "synthetic_demo_catalog" : "community_host_catalog"),
+      ...((exp.verifiedAt ?? verification.verifiedAt)
+        ? { verifiedAt: exp.verifiedAt ?? verification.verifiedAt ?? undefined }
+        : {}),
       notes: exp.isDemo
         ? "Synthetic demo record; host, crowd observations, and scores are illustrative only."
-        : undefined,
+        : dataStatus === "verified"
+          ? "Official public attraction data. Ticket prices, timings, and availability not explicitly published remain null."
+          : undefined,
     },
   };
 

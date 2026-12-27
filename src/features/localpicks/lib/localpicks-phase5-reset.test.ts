@@ -443,7 +443,9 @@ describe("Local Picks Phase 5: Filter Reset Race & Rapid Filter Regression", () 
     assert.equal(resetUrl, "/features/localpicks");
 
     const resetSearch = resetUrl?.includes("?") ? resetUrl.split("?")[1] : "";
-    const resetFilters = parseLocalPickSearchParams(new URLSearchParams(resetSearch), {
+    const resetParams = new URLSearchParams(resetSearch);
+    resetParams.set("dataset", "demo");
+    const resetFilters = parseLocalPickSearchParams(resetParams, {
       defaultAsOf: new Date().toISOString(),
     });
     const resetRes = await queryRankedLocalPicks(resetFilters, { client });

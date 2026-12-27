@@ -2,16 +2,19 @@ import {
   DEFAULT_LOCALPICKS_ORIGIN,
   LOCALPICKS_AREA_PRESETS,
   LOCALPICKS_DEMO_CLOCK_ISO,
+  LOCALPICKS_VALID_STATE_IDS,
   VALID_LOCALPICKS_CROWD_LEVELS,
 } from "@/features/localpicks/lib/localpicks-constants";
 import type {
   LocalPickCrowdInput,
   LocalPickCrowdLevel,
+  LocalPickDatasetFilter,
   LocalPickHostSubmissionInput,
   LocalPickPreferencesInput,
   LocalPickReviewerType,
   LocalPickReviewInput,
   LocalPickSearchFilters,
+  LocalPickStateFilter,
 } from "@/features/localpicks/types";
 import { AppError } from "@/lib/errors";
 
@@ -165,6 +168,20 @@ export function parseLocalPickSearchParams(
     asOf = new Date(ms).toISOString();
   }
 
+  const rawDataset = (searchParams.get("dataset") ?? "official").trim().toLowerCase();
+  if (rawDataset !== "official" && rawDataset !== "demo" && rawDataset !== "all") {
+    badRequest("Dataset filter must be one of: official, demo, all.");
+  }
+  const dataset = rawDataset as LocalPickDatasetFilter;
+
+  const rawState = (searchParams.get("state") ?? "all").trim().toLowerCase();
+  if (!LOCALPICKS_VALID_STATE_IDS.has(rawState as LocalPickStateFilter)) {
+    badRequest(
+      "State filter must be one of: all, maharashtra, assam, uttar-pradesh, rajasthan, himachal-pradesh, kerala.",
+    );
+  }
+  const state = rawState as LocalPickStateFilter;
+
   return {
     query,
     area,
@@ -178,6 +195,8 @@ export function parseLocalPickSearchParams(
     originLng,
     radiusMeters,
     asOf,
+    dataset,
+    state,
   };
 }
 

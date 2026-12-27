@@ -171,22 +171,71 @@ export function LocalPicksDetailModal({
           {detail && !isLoading ? (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="muted">Synthetic Demo Record</Badge>
-                <Badge
-                  variant={
-                    detail.experience.verificationState === "verified"
-                      ? "success"
-                      : detail.experience.verificationState === "outdated"
-                        ? "danger"
-                        : "muted"
-                  }
-                >
-                  {detail.experience.verificationLabel}
-                </Badge>
+                {detail.experience.dataStatus === "verified" ? (
+                  <Badge variant="success">Official Source Record</Badge>
+                ) : (
+                  <Badge variant="muted">Synthetic Demo Record</Badge>
+                )}
+                {detail.experience.dataStatus !== "verified" ? (
+                  <Badge
+                    variant={
+                      detail.experience.verificationState === "verified"
+                        ? "success"
+                        : detail.experience.verificationState === "outdated"
+                          ? "danger"
+                          : "muted"
+                    }
+                  >
+                    {detail.experience.verificationLabel}
+                  </Badge>
+                ) : null}
                 {detail.experience.sensitive ? (
                   <Badge variant="navy">Sensitive Location · Generalized Area Only</Badge>
                 ) : null}
               </div>
+
+              {detail.experience.dataStatus === "verified" ? (
+                <div className="rounded-xl border border-border-subtle bg-surface p-4 text-xs space-y-1.5">
+                  <p className="font-semibold uppercase tracking-wider text-text-muted">
+                    Official Source &amp; Verification
+                  </p>
+                  <p className="text-text-primary">
+                    <span className="font-medium">Source:</span>{" "}
+                    {detail.experience.sourceUrl ? (
+                      <a
+                        href={detail.experience.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-accent hover:underline"
+                      >
+                        {detail.experience.sourceName ?? detail.experience.sourceUrl}
+                      </a>
+                    ) : (
+                      (detail.experience.sourceName ?? "Official directory")
+                    )}
+                  </p>
+                  {detail.experience.address ? (
+                    <p className="text-text-primary">
+                      <span className="font-medium">Address:</span> {detail.experience.address}
+                    </p>
+                  ) : null}
+                  <p className="text-text-primary">
+                    <span className="font-medium">Hours:</span>{" "}
+                    {detail.experience.openingHours ?? "Not published online — verify on site"}
+                  </p>
+                  <p className="text-text-primary">
+                    <span className="font-medium">Entry fee:</span>{" "}
+                    {detail.experience.costInr !== null
+                      ? `₹${detail.experience.costInr}`
+                      : detail.experience.costIncludes}
+                  </p>
+                  {detail.experience.verifiedAt ? (
+                    <p className="font-mono text-[11px] text-text-muted">
+                      Last verified: {detail.experience.verifiedAt.slice(0, 10)}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
 
               <div className="grid grid-cols-1 gap-4 rounded-xl border border-border-subtle bg-surface p-4 text-sm sm:grid-cols-2">
                 <div>

@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews
 import { CareCompareDrawer } from "@/features/verified-care/components/CareCompareDrawer";
 import { CareFilters } from "@/features/verified-care/components/CareFilters";
 import { CareMapCanvas } from "@/features/verified-care/components/CareMapCanvas";
+import { CareOfficialFacilitiesPanel } from "@/features/verified-care/components/CareOfficialFacilitiesPanel";
 import { CareProviderCard } from "@/features/verified-care/components/CareProviderCard";
 import { CareSafetyBanner } from "@/features/verified-care/components/CareSafetyBanner";
 import {
@@ -341,6 +342,8 @@ export function CareExplorer({ initialData, initialError }: CareExplorerProps) {
         demoAnchorDate={initialData.demoAnchorDate}
         timezone={initialData.timezone}
       />
+
+      <CareOfficialFacilitiesPanel />
 
       <CareFilters
         query={query}

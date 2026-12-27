@@ -7,6 +7,7 @@ import { CloseIcon, SearchIcon } from "@/components/ui/Icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews";
 import { DietaryFilterBar } from "@/features/menulens/components/DietaryFilterBar";
 import { DishAnalysisCard } from "@/features/menulens/components/DishAnalysisCard";
+import { MenuLensOfficialPanel } from "@/features/menulens/components/MenuLensOfficialPanel";
 import { MenuSafetyBanner } from "@/features/menulens/components/MenuSafetyBanner";
 import { MenuUploadReview } from "@/features/menulens/components/MenuUploadReview";
 import { StaffQuestionList } from "@/features/menulens/components/StaffPhraseCard";
@@ -222,6 +223,8 @@ export function MenuLensExplorer({
   return (
     <div className="space-y-6">
       <MenuSafetyBanner />
+
+      <MenuLensOfficialPanel />
 
       {/* Offline & IndexedDB Cache Bar */}
       <section

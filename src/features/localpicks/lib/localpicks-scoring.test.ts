@@ -249,8 +249,8 @@ describe("Local Picks Phase 2: Deterministic Scoring, Filtering & Redaction", ()
       false,
     );
     for (const r of results) {
-      assert.ok(r.costInr <= 500);
-      assert.ok(r.durationMin <= 75);
+      assert.ok(r.costInr !== null && r.costInr <= 500);
+      assert.ok(r.durationMin !== null && r.durationMin <= 75);
     }
 
     const verifiedOnlyResults = rankLocalPickExperiences(
@@ -480,6 +480,8 @@ describe("Local Picks Phase 2: Deterministic Scoring, Filtering & Redaction", ()
     assert.equal(exactMatch[0]?.score.budgetMatch, 50);
 
     // 1 unit below cost/duration excludes the listing
+    assert.ok(exp1.costInr !== null);
+    assert.ok(exp1.durationMin !== null);
     assert.equal(
       rankLocalPickExperiences([exp1], defaultFilters({ maxBudgetInr: exp1.costInr - 1 })).length,
       0,

@@ -64,12 +64,18 @@ export function LocalPicksCard({
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={VERIFICATION_VARIANT[experience.verificationState]}>
-              {experience.verificationLabel}
-            </Badge>
+            {experience.dataStatus === "verified" ? (
+              <Badge variant="success">Official Source</Badge>
+            ) : (
+              <Badge variant={VERIFICATION_VARIANT[experience.verificationState]}>
+                {experience.verificationLabel}
+              </Badge>
+            )}
             <Badge variant={CROWD_VARIANT[experience.crowdLevel]}>{crowdText}</Badge>
             {experience.sensitive ? <Badge variant="navy">Sensitive · Area Only</Badge> : null}
-            <Badge variant="muted">Synthetic Data</Badge>
+            {experience.isDemo || experience.isSynthetic ? (
+              <Badge variant="muted">Synthetic Data</Badge>
+            ) : null}
           </div>
 
           <button
@@ -108,29 +114,31 @@ export function LocalPicksCard({
           <div className="min-w-0">
             <div className="text-text-muted">Cost (per person)</div>
             <div className="mt-0.5 font-mono font-semibold text-text-primary tabular-nums">
-              ₹{experience.costInr}
+              {experience.costInr !== null ? `₹${experience.costInr}` : "Not published"}
             </div>
           </div>
           <div className="min-w-0">
             <div className="text-text-muted">Duration</div>
             <div className="mt-0.5 font-mono font-semibold text-text-primary tabular-nums">
-              {experience.durationMin} min
+              {experience.durationMin !== null ? `${experience.durationMin} min` : "Not listed"}
             </div>
           </div>
           <div className="min-w-0">
-            <div className="text-text-muted">Capacity / Off-peak</div>
+            <div className="text-text-muted">
+              {experience.dataStatus === "verified" ? "Opening Hours" : "Capacity / Off-peak"}
+            </div>
             <div className="mt-0.5 truncate font-medium text-text-primary">
-              {experience.capacity ? `Max ${experience.capacity}` : "Open"} ·{" "}
-              {experience.offPeak || "Flex"}
+              {experience.dataStatus === "verified"
+                ? (experience.openingHours ?? "Check official source")
+                : `${experience.capacity ? `Max ${experience.capacity}` : "Open"} · ${experience.offPeak || "Flex"}`}
             </div>
           </div>
           <div className="min-w-0">
-            <div className="text-text-muted">Reviews (self-reported)</div>
-            <div className="mt-0.5 font-mono font-semibold text-text-primary tabular-nums">
-              {experience.reviewSummary.averageRating !== null
-                ? `${experience.reviewSummary.averageRating}/5`
-                : "—"}{" "}
-              ({experience.reviewSummary.localCount} local / {experience.reviewSummary.totalCount})
+            <div className="text-text-muted">Reviews</div>
+            <div className="mt-0.5 font-medium text-text-primary tabular-nums">
+              {experience.reviewSummary.totalCount === 0
+                ? "No community reviews yet."
+                : `${experience.reviewSummary.averageRating ?? "—"}/5 (${experience.reviewSummary.localCount} local / ${experience.reviewSummary.totalCount})`}
             </div>
           </div>
         </div>
@@ -157,8 +165,28 @@ export function LocalPicksCard({
 
       <CardFooter>
         <div className="min-w-0 text-xs text-text-muted">
-          <span className="font-medium text-text-primary">{experience.host.displayName}</span> ·{" "}
-          <span className="truncate">{experience.costIncludes}</span>
+          {experience.dataStatus === "verified" && experience.sourceUrl ? (
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <a
+                href={experience.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent hover:underline"
+              >
+                {experience.sourceName ?? "Official source"}
+              </a>
+              {experience.verifiedAt ? (
+                <span className="font-mono text-[11px]">
+                  · Verified {experience.verifiedAt.slice(0, 10)}
+                </span>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <span className="font-medium text-text-primary">{experience.host.displayName}</span> ·{" "}
+              <span className="truncate">{experience.costIncludes}</span>
+            </>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

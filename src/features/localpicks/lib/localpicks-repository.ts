@@ -351,19 +351,35 @@ export function hydrateLocalPickCatalog(params: {
       tags: tagsByExperience.get(row.id) ?? [],
       area: row.area,
       city: row.city,
+      state: row.state ?? null,
+      district: row.district ?? null,
+      address: row.address ?? null,
       sensitive: isSensitive,
       // Enforce sensitive coordinate redaction right at hydration boundary.
       publicLatitude: isSensitive ? null : row.public_latitude,
       publicLongitude: isSensitive ? null : row.public_longitude,
       areaCentroidLatitude: row.area_centroid_latitude,
       areaCentroidLongitude: row.area_centroid_longitude,
-      costInr: typeof row.cost_inr === "number" ? row.cost_inr : Number(row.cost_inr),
+      costInr:
+        row.cost_inr === null || row.cost_inr === undefined
+          ? null
+          : typeof row.cost_inr === "number"
+            ? row.cost_inr
+            : Number(row.cost_inr),
       costIncludes: row.cost_includes,
-      durationMin: row.duration_min,
+      durationMin: row.duration_min ?? null,
       status: row.status,
       capacity: row.capacity,
       offPeak: row.off_peak,
       publicMeeting: row.public_meeting,
+      officialWebsite: row.official_website ?? null,
+      openingHours: row.opening_hours ?? null,
+      imageUrl: row.image_url ?? null,
+      sourceName: row.source_name ?? null,
+      sourceUrl: row.source_url ?? null,
+      sourceType: row.source_type ?? null,
+      verifiedAt: row.verified_at ?? null,
+      dataStatus: row.data_status ?? (row.is_demo || row.is_synthetic ? "demo" : "unverified"),
       reviews: reviewsByExperience.get(row.id) ?? [],
       crowdObservations: crowdByExperience.get(row.id) ?? [],
       precomputedDistanceMeters: rpcDistance,
@@ -387,6 +403,51 @@ export async function getLocalPickCatalog(
   deps?: LocalPicksRepositoryDeps,
 ): Promise<LocalPickCatalogData> {
   const client = await resolveClient(deps);
+
+  const fetchExperiencesWithOptionalProvenance = async () => {
+    const withState = await client
+      .from("localpicks_experiences")
+      .select(
+        "id, slug, title, description, host_id, category_id, state, district, area, city, address, sensitive, public_latitude, public_longitude, area_centroid_latitude, area_centroid_longitude, cost_inr, cost_includes, duration_min, status, capacity, off_peak, public_meeting, official_website, opening_hours, image_url, source_name, source_url, source_type, verified_at, data_status, is_synthetic, is_demo, is_published",
+      )
+      .eq("is_published", true)
+      .eq("status", "approved")
+      .order("id", { ascending: true });
+
+    if (
+      !withState.error ||
+      (withState.error.code !== "42703" &&
+        !withState.error.message?.toLowerCase().includes("column"))
+    ) {
+      return withState;
+    }
+
+    // Graceful compatibility before Migration 009 (state column) is applied.
+    const extended = await client
+      .from("localpicks_experiences")
+      .select(
+        "id, slug, title, description, host_id, category_id, area, city, district, address, sensitive, public_latitude, public_longitude, area_centroid_latitude, area_centroid_longitude, cost_inr, cost_includes, duration_min, status, capacity, off_peak, public_meeting, official_website, opening_hours, image_url, source_name, source_url, source_type, verified_at, data_status, is_synthetic, is_demo, is_published",
+      )
+      .eq("is_published", true)
+      .eq("status", "approved")
+      .order("id", { ascending: true });
+
+    // Graceful compatibility before Migration 008 is manually applied on remote Supabase.
+    if (
+      extended.error &&
+      (extended.error.code === "42703" || extended.error.message?.toLowerCase().includes("column"))
+    ) {
+      return client
+        .from("localpicks_experiences")
+        .select(
+          "id, slug, title, description, host_id, category_id, area, city, sensitive, public_latitude, public_longitude, area_centroid_latitude, area_centroid_longitude, cost_inr, cost_includes, duration_min, status, capacity, off_peak, public_meeting, is_synthetic, is_demo, is_published",
+        )
+        .eq("is_published", true)
+        .eq("status", "approved")
+        .order("id", { ascending: true });
+    }
+    return extended;
+  };
 
   const [
     hostsRes,
@@ -419,14 +480,7 @@ export async function getLocalPickCatalog(
       .select("id, slug, name, is_cultural")
       .eq("is_published", true)
       .order("id", { ascending: true }),
-    client
-      .from("localpicks_experiences")
-      .select(
-        "id, slug, title, description, host_id, category_id, area, city, sensitive, public_latitude, public_longitude, area_centroid_latitude, area_centroid_longitude, cost_inr, cost_includes, duration_min, status, capacity, off_peak, public_meeting, is_synthetic, is_demo, is_published",
-      )
-      .eq("is_published", true)
-      .eq("status", "approved")
-      .order("id", { ascending: true }),
+    fetchExperiencesWithOptionalProvenance(),
     client
       .from("localpicks_experience_tags")
       .select("experience_id, tag_id")

@@ -9,6 +9,7 @@ import { ConnectivityCard } from "@/features/connectivity/components/Connectivit
 import { ConnectivityFilters } from "@/features/connectivity/components/ConnectivityFilters";
 import { ConnectivityGuides } from "@/features/connectivity/components/ConnectivityGuides";
 import { ConnectivityMap } from "@/features/connectivity/components/ConnectivityMap";
+import { ConnectivityOfficialPanel } from "@/features/connectivity/components/ConnectivityOfficialPanel";
 import {
   isConnectivityFilter,
   PUNE_MAP_CENTER,
@@ -246,6 +247,8 @@ export function ConnectivityFinder({
         </p>
         <Badge variant="amber">Simulated Data</Badge>
       </div>
+
+      <ConnectivityOfficialPanel />
 
       <div className="space-y-3">
         <ConnectivityFilters

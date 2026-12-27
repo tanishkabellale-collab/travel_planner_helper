@@ -14,7 +14,9 @@ import { LocalPicksMapCanvas } from "@/features/localpicks/components/LocalPicks
 import { LocalPicksSafetyBanner } from "@/features/localpicks/components/LocalPicksSafetyBanner";
 import {
   DEFAULT_LOCALPICKS_ORIGIN,
+  getLocalPickStateCenter,
   LOCALPICKS_DEMO_CLOCK_ISO,
+  LOCALPICKS_SUPPORTED_STATES,
 } from "@/features/localpicks/lib/localpicks-constants";
 import {
   createLocalPickUrlController,
@@ -24,9 +26,11 @@ import { getLocalPickAreaPreset } from "@/features/localpicks/lib/localpicks-val
 import type {
   LocalPickCatalogResponse,
   LocalPickCrowdLevel,
+  LocalPickDatasetFilter,
   LocalPickPreferencesInput,
   LocalPickPreferencesRecord,
   LocalPickSavedExperienceItem,
+  LocalPickStateFilter,
 } from "@/features/localpicks/types";
 import type { ApiResponse } from "@/types";
 
@@ -82,6 +86,15 @@ export function LocalPicksExplorer({
   const urlLat = searchParams.get("lat");
   const urlLng = searchParams.get("lng");
   const urlAsOf = searchParams.get("asOf");
+  const rawUrlState = (searchParams.get("state") ?? "all").trim().toLowerCase();
+  const urlState: LocalPickStateFilter = LOCALPICKS_SUPPORTED_STATES.some(
+    (s) => s.id === rawUrlState,
+  )
+    ? (rawUrlState as LocalPickStateFilter)
+    : "all";
+  const rawUrlDataset = (searchParams.get("dataset") ?? "official").trim().toLowerCase();
+  const urlDataset: LocalPickDatasetFilter =
+    rawUrlDataset === "demo" || rawUrlDataset === "all" ? rawUrlDataset : "official";
 
   const selectedTagIds = useMemo(() => parseTagIdsParam(urlTagsRaw), [urlTagsRaw]);
   const useDemoClock = Boolean(urlAsOf && urlAsOf.trim().length > 0);
@@ -421,28 +434,102 @@ export function LocalPicksExplorer({
     setPrefsStatusMessage(null);
   }, [urlController]);
 
-  // Map origin coordinates follow URL lat/lng if provided, otherwise area preset
-  const preset = getLocalPickAreaPreset(urlArea);
+  // Map origin coordinates follow URL lat/lng if provided, then explicit area preset, then selected state center (never universal Pune)
+  const stateCenter = getLocalPickStateCenter(urlState);
+  const preset = urlArea !== "all" ? getLocalPickAreaPreset(urlArea) : null;
   const originLat =
     urlLat !== null && Number.isFinite(Number(urlLat))
       ? Number(urlLat)
-      : (catalog?.filters.originLat ?? preset?.lat ?? DEFAULT_LOCALPICKS_ORIGIN.lat);
+      : (preset?.lat ?? stateCenter.lat ?? DEFAULT_LOCALPICKS_ORIGIN.lat);
   const originLng =
     urlLng !== null && Number.isFinite(Number(urlLng))
       ? Number(urlLng)
-      : (catalog?.filters.originLng ?? preset?.lng ?? DEFAULT_LOCALPICKS_ORIGIN.lng);
+      : (preset?.lng ?? stateCenter.lng ?? DEFAULT_LOCALPICKS_ORIGIN.lng);
 
   const experiences = catalog?.experiences ?? [];
   const categories = catalog?.categories ?? [];
   const tags = catalog?.tags ?? [];
   const areas = catalog?.areas ?? [];
+  const hasOfficialRecords = experiences.some((exp) => exp.dataStatus === "verified");
+  const hasDemoRecords = experiences.some((exp) => exp.isDemo || exp.isSynthetic);
 
   return (
     <div className="space-y-6">
       <LocalPicksSafetyBanner
         spatialEngine={catalog?.spatialEngine ?? "haversine_fallback"}
         evaluatedAt={catalog?.evaluatedAt ?? LOCALPICKS_DEMO_CLOCK_ISO}
+        hasOfficialRecords={hasOfficialRecords}
+        hasDemoRecords={hasDemoRecords}
       />
+
+      {/* State & Dataset Scope Bar (URL-first, strictly scoped to LocalPicks) */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-border-subtle bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between">
+        <fieldset className="m-0 flex flex-wrap gap-1.5 border-0 p-0">
+          <legend className="sr-only">Filter Local Experiences by Indian state</legend>
+          {LOCALPICKS_SUPPORTED_STATES.map((st) => {
+            const active = urlState === st.id;
+            return (
+              <button
+                key={st.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  urlController.updateImmediate((next) => {
+                    if (st.id === "all") {
+                      next.delete("state");
+                    } else {
+                      next.set("state", st.id);
+                    }
+                    next.delete("area");
+                    next.delete("lat");
+                    next.delete("lng");
+                  });
+                }}
+                className={[
+                  "min-h-[34px] rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
+                  active
+                    ? "border-navy-brand bg-navy-brand text-white"
+                    : "border-border-subtle bg-surface text-text-primary hover:border-accent",
+                ].join(" ")}
+              >
+                {st.label}
+              </button>
+            );
+          })}
+        </fieldset>
+
+        <fieldset className="m-0 flex shrink-0 items-center gap-1.5 border-0 p-0">
+          <legend className="sr-only">Select official or synthetic demo dataset</legend>
+          {(["official", "demo", "all"] as const).map((mode) => {
+            const active = urlDataset === mode;
+            const label = mode === "official" ? "Official" : mode === "demo" ? "Demo" : "All";
+            return (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  urlController.updateImmediate((next) => {
+                    if (mode === "official") {
+                      next.delete("dataset");
+                    } else {
+                      next.set("dataset", mode);
+                    }
+                  });
+                }}
+                className={[
+                  "min-h-[34px] rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+                  active
+                    ? "border-accent bg-accent text-white"
+                    : "border-border-subtle bg-surface text-text-muted hover:text-text-primary",
+                ].join(" ")}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </fieldset>
+      </div>
 
       <LocalPicksFilters
         query={queryInput}
@@ -605,11 +692,15 @@ export function LocalPicksExplorer({
           onRetry={() => void fetchCatalog(currentQueryString)}
         />
       ) : isLoading && !catalog ? (
-        <LoadingState label="Scoring Pune-region Local Picks" rows={5} />
+        <LoadingState label="Loading Local Experiences" rows={5} />
       ) : experiences.length === 0 ? (
         <EmptyState
-          title="No Local Picks match these filters"
-          description="Try broadening your budget, duration, radius, or verification filter to view synthetic demo experiences."
+          title="No Local Experiences match these filters"
+          description={
+            urlDataset === "official"
+              ? "No officially verified records matched the selected state or filters. Safar Go does not silently fall back to synthetic demo data."
+              : "Try broadening your state, budget, duration, radius, or verification filters."
+          }
           actionLabel="Reset filters"
           onAction={handleResetFilters}
         />

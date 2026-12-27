@@ -427,7 +427,7 @@ describe("Local Picks Phase 3: Repository, Auth Guards & API Contracts", () => {
   it("queries catalog with live server time, integrates PostGIS distances, hides pending, and redacts sensitive coords", async () => {
     const { client } = createMockDb(null);
     const liveServerNow = "2026-12-26T15:00:00.000Z";
-    const filters = parseLocalPickSearchParams(new URLSearchParams("tags=1,11"), {
+    const filters = parseLocalPickSearchParams(new URLSearchParams("tags=1,11&dataset=demo"), {
       defaultAsOf: liveServerNow,
     });
 

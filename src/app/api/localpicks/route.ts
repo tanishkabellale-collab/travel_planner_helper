@@ -11,11 +11,16 @@ export async function GET(request: NextRequest) {
       defaultAsOf: new Date().toISOString(),
     });
     const result = await queryRankedLocalPicks(filters);
+    const hasOfficialVerified = result.experiences.some((exp) => exp.dataStatus === "verified");
     const hasCommunityRecords = result.experiences.some((exp) => !exp.isDemo);
 
     return apiSuccess(result, {
       status: 200,
-      provenance: hasCommunityRecords ? "community-reported" : "simulated",
+      provenance: hasOfficialVerified
+        ? "verified"
+        : hasCommunityRecords
+          ? "community-reported"
+          : "simulated",
       headers: {
         "Cache-Control": "no-store",
       },

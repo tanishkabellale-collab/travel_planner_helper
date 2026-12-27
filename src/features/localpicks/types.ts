@@ -1,3 +1,4 @@
+import type { SupportedStateId } from "@/lib/state-theme";
 import type { DataProvenance, ProvenanceMetadata } from "@/types";
 
 /**
@@ -14,6 +15,10 @@ export type LocalPickVerificationRecordStatus = "approved" | "pending" | "reject
 export type LocalPickVerificationState = "verified" | "outdated" | "unverified";
 export type LocalPickReviewerType = "local" | "visitor";
 export type LocalPickSubmissionStatus = "pending" | "approved" | "rejected";
+export type LocalPickSourceType = "government" | "official-provider" | "partner" | "demo";
+export type LocalPickDataStatus = "verified" | "unverified" | "demo";
+export type LocalPickDatasetFilter = "official" | "demo" | "all";
+export type LocalPickStateFilter = SupportedStateId | "all";
 
 export interface LocalPickHost {
   id: number;
@@ -86,18 +91,29 @@ export interface LocalPickExperienceInput {
   tags: readonly LocalPickTag[];
   area: string;
   city: string;
+  state?: SupportedStateId | null;
+  district?: string | null;
+  address?: string | null;
   sensitive: boolean;
   publicLatitude: number | null;
   publicLongitude: number | null;
   areaCentroidLatitude: number;
   areaCentroidLongitude: number;
-  costInr: number;
+  costInr: number | null;
   costIncludes: string;
-  durationMin: number;
+  durationMin: number | null;
   status: LocalPickListingStatus;
   capacity: number | null;
   offPeak: string;
   publicMeeting: string;
+  officialWebsite?: string | null;
+  openingHours?: string | null;
+  imageUrl?: string | null;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  sourceType?: LocalPickSourceType | null;
+  verifiedAt?: string | null;
+  dataStatus?: LocalPickDataStatus;
   reviews: readonly LocalPickReview[];
   crowdObservations: readonly LocalPickCrowdObservation[];
   /**
@@ -123,6 +139,8 @@ export interface LocalPickSearchFilters {
   originLng: number;
   radiusMeters: number | null;
   asOf: string;
+  dataset?: LocalPickDatasetFilter;
+  state?: LocalPickStateFilter;
 }
 
 export interface LocalPickScoreBreakdown {
@@ -154,6 +172,9 @@ export interface LocalPickPublicExperience {
   description: string;
   area: string;
   city: string;
+  state: SupportedStateId | null;
+  district: string | null;
+  address: string | null;
   sensitive: boolean;
   publicLatitude: number | null;
   publicLongitude: number | null;
@@ -161,12 +182,20 @@ export interface LocalPickPublicExperience {
   areaCentroidLongitude: number;
   coordinateDisclosure: "public_meeting_point" | "generalized_area_only";
   distanceKm: number | null;
-  costInr: number;
+  costInr: number | null;
   costIncludes: string;
-  durationMin: number;
+  durationMin: number | null;
   capacity: number | null;
   offPeak: string;
   publicMeeting: string;
+  officialWebsite: string | null;
+  openingHours: string | null;
+  imageUrl: string | null;
+  sourceName: string | null;
+  sourceUrl: string | null;
+  sourceType: LocalPickSourceType;
+  verifiedAt: string | null;
+  dataStatus: LocalPickDataStatus;
   category: LocalPickCategory;
   tags: LocalPickTag[];
   host: Pick<LocalPickHost, "id" | "slug" | "displayName" | "bio" | "homeArea">;
@@ -276,18 +305,29 @@ export interface LocalPickExperienceRow {
   category_id: number;
   area: string;
   city: string;
+  state?: SupportedStateId | null;
+  district?: string | null;
+  address?: string | null;
   sensitive: boolean;
   public_latitude: number | null;
   public_longitude: number | null;
   area_centroid_latitude: number;
   area_centroid_longitude: number;
-  cost_inr: number | string;
+  cost_inr: number | string | null;
   cost_includes: string;
-  duration_min: number;
+  duration_min: number | null;
   status: LocalPickListingStatus;
   capacity: number | null;
   off_peak: string;
   public_meeting: string;
+  official_website?: string | null;
+  opening_hours?: string | null;
+  image_url?: string | null;
+  source_name?: string | null;
+  source_url?: string | null;
+  source_type?: LocalPickSourceType | null;
+  verified_at?: string | null;
+  data_status?: LocalPickDataStatus | null;
   is_synthetic: boolean;
   is_demo: boolean;
   is_published: boolean;

@@ -1,4 +1,36 @@
-import type { LocalPickCrowdLevel } from "@/features/localpicks/types";
+import type { LocalPickCrowdLevel, LocalPickStateFilter } from "@/features/localpicks/types";
+
+export const LOCALPICKS_SUPPORTED_STATES: readonly {
+  id: LocalPickStateFilter;
+  label: string;
+  lat: number;
+  lng: number;
+  zoom: number;
+}[] = [
+  { id: "all", label: "All States", lat: 22.5, lng: 79.0, zoom: 5 },
+  { id: "maharashtra", label: "Maharashtra", lat: 19.3, lng: 75.5, zoom: 6 },
+  { id: "assam", label: "Assam", lat: 26.2, lng: 92.9, zoom: 7 },
+  { id: "uttar-pradesh", label: "Uttar Pradesh", lat: 26.85, lng: 80.9, zoom: 6 },
+  { id: "rajasthan", label: "Rajasthan", lat: 26.5, lng: 73.8, zoom: 6 },
+  { id: "himachal-pradesh", label: "Himachal Pradesh", lat: 31.8, lng: 77.1, zoom: 7 },
+  { id: "kerala", label: "Kerala", lat: 10.35, lng: 76.27, zoom: 7 },
+] as const;
+
+export const LOCALPICKS_VALID_STATE_IDS = new Set<LocalPickStateFilter>(
+  LOCALPICKS_SUPPORTED_STATES.map((s) => s.id),
+);
+
+export function getLocalPickStateCenter(state: LocalPickStateFilter = "all") {
+  return (
+    LOCALPICKS_SUPPORTED_STATES.find((s) => s.id === state) ?? {
+      id: "all" as const,
+      label: "All States",
+      lat: 22.5,
+      lng: 79.0,
+      zoom: 5,
+    }
+  );
+}
 
 export const LOCALPICKS_DEMO_CLOCK_ISO = "2026-12-25T12:00:00Z";
 export const LOCALPICKS_CROWD_TTL_DAYS = 30;

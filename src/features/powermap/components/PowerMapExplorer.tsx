@@ -9,6 +9,7 @@ import { CountryPlugGuideSection } from "@/features/powermap/components/CountryP
 import { PowerMapCanvas } from "@/features/powermap/components/PowerMapCanvas";
 import { PowerMapCard } from "@/features/powermap/components/PowerMapCard";
 import { PowerMapFilters } from "@/features/powermap/components/PowerMapFilters";
+import { PowerMapOfficialEvPanel } from "@/features/powermap/components/PowerMapOfficialEvPanel";
 import {
   isAccessFilter,
   isPortFilter,
@@ -307,6 +308,8 @@ export function PowerMapExplorer({
         </p>
         <Badge variant="amber">Simulated Data</Badge>
       </div>
+
+      <PowerMapOfficialEvPanel />
 
       <div className="space-y-2">
         <PowerMapFilters
