@@ -45,8 +45,8 @@ export function AppShell({
             locally.
           </span>
           <span className="font-mono text-[#756F66]">
-            Active Modules: Connectivity, Safety, PowerMap, VerifiedCare, MenuLens, LocalPicks
-            (Demo), Currency &amp; Fees, Visa &amp; Entry, Flight Assist &amp; Insurance
+            Active Modules: Connectivity, Safety, PowerMap, VerifiedCare, MenuLens, LocalPicks,
+            Phrasebook, Currency &amp; Fees, Visa &amp; Entry, Flight Assist &amp; Insurance
           </span>
         </div>
       </footer>

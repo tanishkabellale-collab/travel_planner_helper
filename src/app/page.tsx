@@ -4,10 +4,12 @@ import { CategoryExplorerSection } from "@/components/landing/CategoryExplorerSe
 import { DiscoverMaharashtraSection } from "@/components/landing/DiscoverMaharashtraSection";
 import { HelpNowSection } from "@/components/landing/HelpNowSection";
 import { MaharashtraHero } from "@/components/landing/MaharashtraHero";
+import { NationalHomepage } from "@/components/landing/NationalHomepage";
+import { ScaffoldedStateBanner } from "@/components/landing/ScaffoldedStateBanner";
 import { TrustPhilosophySection } from "@/components/landing/TrustPhilosophySection";
 import { AppShell } from "@/components/layout/AppShell";
 import { LinkButton } from "@/components/ui/Button";
-import { resolveSupportedState } from "@/lib/state-theme";
+import { resolveEffectiveState } from "@/lib/state-server";
 import { getCurrentUser } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -18,12 +20,16 @@ interface HomePageProps {
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const params = searchParams ? await searchParams : {};
-  const activeState = resolveSupportedState(params.state);
+  const { explicitState, themeState } = await resolveEffectiveState(params.state);
   const { isConfigured, user, sessionExpired } = await getCurrentUser();
   const userEmail = user?.email ?? null;
 
   return (
-    <AppShell userEmail={userEmail} isAuthConfigured={isConfigured} stateTheme={activeState}>
+    <AppShell
+      userEmail={userEmail}
+      isAuthConfigured={isConfigured}
+      stateTheme={explicitState ?? themeState}
+    >
       {sessionExpired ? (
         <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6">
           <div
@@ -40,23 +46,33 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </div>
       ) : null}
 
-      {activeState === "assam" ? (
+      {explicitState === null ? (
+        <NationalHomepage />
+      ) : explicitState === "assam" ? (
         <>
           <AssamHero userEmail={userEmail} />
           <CategoryExplorerSection />
-          <DiscoverMaharashtraSection key={activeState} stateId={activeState} />
+          <DiscoverMaharashtraSection key={explicitState} stateId={explicitState} />
           <AssamRiverStorySection />
+          <TrustPhilosophySection />
+          <HelpNowSection />
+        </>
+      ) : explicitState === "maharashtra" ? (
+        <>
+          <MaharashtraHero userEmail={userEmail} />
+          <DiscoverMaharashtraSection key={explicitState} stateId={explicitState} />
+          <CategoryExplorerSection />
+          <TrustPhilosophySection />
+          <HelpNowSection />
         </>
       ) : (
         <>
-          <MaharashtraHero userEmail={userEmail} />
-          <DiscoverMaharashtraSection key={activeState} stateId={activeState} />
+          <ScaffoldedStateBanner stateId={explicitState} />
           <CategoryExplorerSection />
+          <TrustPhilosophySection />
+          <HelpNowSection />
         </>
       )}
-
-      <TrustPhilosophySection />
-      <HelpNowSection />
     </AppShell>
   );
 }

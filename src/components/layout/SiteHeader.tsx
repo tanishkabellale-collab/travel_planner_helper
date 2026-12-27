@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import { useSafarState } from "@/components/state/StateContext";
 import { Badge } from "@/components/ui/Badge";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/Button";
@@ -24,6 +26,8 @@ export function SiteHeader({
   onOpenMobileNav,
   onOpenHelpNow,
 }: SiteHeaderProps) {
+  const router = useRouter();
+  const { selectedState, stateConfig, clearSelectedState } = useSafarState();
   const [openCategory, setOpenCategory] = useState<NavCategoryId | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -258,6 +262,39 @@ export function SiteHeader({
             </div>
           </div>
         </section>
+      ) : null}
+      {selectedState !== null ? (
+        <div className="hidden border-t border-border-subtle bg-surface/85 lg:block">
+          <div className="mx-auto flex h-9 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+            <p className="flex items-center gap-2 text-xs font-medium text-text-muted">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: stateConfig?.accentHex ?? "#C65D21" }}
+              />
+              <span>
+                Region:{" "}
+                <strong className="font-semibold text-text-primary">
+                  {stateConfig?.name ?? selectedState}
+                </strong>
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setOpenCategory(null);
+                setProfileOpen(false);
+                clearSelectedState();
+                router.push("/");
+                router.refresh();
+              }}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border-subtle bg-surface-elevated px-3 py-0.5 text-xs font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Explore India</span>
+            </button>
+          </div>
+        </div>
       ) : null}
     </header>
   );

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import { useSafarState } from "@/components/state/StateContext";
 import { Badge } from "@/components/ui/Badge";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/Button";
@@ -24,6 +26,8 @@ export function MobileNav({
   isConfigured,
   onOpenHelpNow,
 }: MobileNavProps) {
+  const router = useRouter();
+  const { selectedState, stateConfig, clearSelectedState } = useSafarState();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [expandedCategory, setExpandedCategory] = useState<NavCategoryId | null>("plan");
 
@@ -81,6 +85,24 @@ export function MobileNav({
         </div>
 
         <nav aria-label="Expandable category navigation" className="flex-1 overflow-y-auto p-4">
+          {selectedState !== null ? (
+            <button
+              type="button"
+              onClick={() => {
+                clearSelectedState();
+                onClose();
+                router.push("/");
+                router.refresh();
+              }}
+              className="mb-3 flex min-h-[42px] w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-4 py-2 text-xs font-semibold text-text-primary transition-colors hover:border-accent hover:bg-surface-muted"
+            >
+              <span>← Explore India</span>
+              <span className="font-mono text-[11px] text-text-muted">
+                {stateConfig?.name ?? selectedState}
+              </span>
+            </button>
+          ) : null}
+
           <button
             type="button"
             onClick={() => {

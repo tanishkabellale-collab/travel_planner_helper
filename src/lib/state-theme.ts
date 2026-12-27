@@ -14,6 +14,48 @@ export interface StateThemeConfig {
 
 export const DEFAULT_SAFAR_STATE: SupportedStateId = "maharashtra";
 
+export const SAFAR_STATE_COOKIE_NAME = "safar_go_state";
+export const SAFAR_STATE_STORAGE_KEY = "safar_go_selected_state";
+export const SAFAR_STATE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+
+export const SUPPORTED_STATE_IDS: readonly SupportedStateId[] = [
+  "maharashtra",
+  "assam",
+  "kerala",
+  "uttar-pradesh",
+  "rajasthan",
+  "himachal-pradesh",
+] as const;
+
+const SUPPORTED_STATE_SET = new Set<string>(SUPPORTED_STATE_IDS);
+
+/**
+ * Strictly validates a raw state value against all six supported states.
+ * Returns null when missing, empty, outdated, or invalid (never silently defaults to Maharashtra).
+ */
+export function parseSupportedState(rawState?: string | null): SupportedStateId | null {
+  const normalized = (rawState ?? "").trim().toLowerCase();
+  if (!normalized || !SUPPORTED_STATE_SET.has(normalized)) {
+    return null;
+  }
+  return normalized as SupportedStateId;
+}
+
+/**
+ * Resolves the active state from URL query param first, then persisted cookie/storage.
+ * Returns null when neither contains a valid supported state.
+ */
+export function pickEffectiveState(
+  queryState?: string | null,
+  persistedState?: string | null,
+): SupportedStateId | null {
+  return parseSupportedState(queryState) ?? parseSupportedState(persistedState);
+}
+
+/**
+ * Resolves the currently active detailed UI theme (Maharashtra or Assam).
+ * Preserves existing landing behavior until detailed UIs for the other four states ship.
+ */
 export function resolveSupportedState(rawState?: string | null): SupportedStateId {
   const normalized = (rawState ?? "").trim().toLowerCase();
   if (normalized === "assam") {
