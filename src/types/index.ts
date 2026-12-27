@@ -60,6 +60,7 @@ export type FeatureSlug =
   | "verified-care"
   | "menulens"
   | "localpicks"
+  | "language-helper"
   | "currency-helper"
   | "visa-checker"
   | "flight-assist"
@@ -69,7 +70,7 @@ export type FeatureStatus = "planned" | "in-progress" | "active";
 
 export interface FeatureDefinition {
   slug: FeatureSlug;
-  number: 1 | 2 | 3 | 4 | 5 | 6 | 12 | 14 | 15 | 17;
+  number: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 12 | 14 | 15 | 17;
   name: string;
   shortLabel: string;
   description: string;

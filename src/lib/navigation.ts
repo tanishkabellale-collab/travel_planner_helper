@@ -12,7 +12,7 @@ export interface NavItem {
   href: string | null;
   plannedHref: string;
   status: "active" | FeatureStatus;
-  featureNumber?: 1 | 2 | 3 | 4 | 5 | 6 | 12 | 14 | 15 | 17;
+  featureNumber?: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 12 | 14 | 15 | 17;
 }
 
 const CORE_NAV_ITEMS: readonly NavItem[] = [
@@ -224,15 +224,18 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["move"],
     expectedProvenance: "Official source / Estimated",
   }),
-  buildPlannedCatalogItem("language-helper", {
+  {
     number: 9,
     id: "language-helper",
     title: "Language & Phrase Helper",
     description:
-      "Essential Marathi and regional travel phrases with native-review verification indicators.",
+      "Essential travel, dietary, medical, and emergency phrases with pronunciation, Show-Local cards, and native-review indicators.",
     categories: ["move"],
+    href: "/features/language-helper",
+    isAvailable: true,
     expectedProvenance: "Needs verification",
-  }),
+    linkedModuleSlug: "language-helper",
+  },
   buildPlannedCatalogItem("trip-planner", {
     number: 10,
     id: "trip-planner",

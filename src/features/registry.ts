@@ -2,6 +2,7 @@ import type { FeatureDefinition, FeatureSlug } from "@/types";
 import { connectivityFeature } from "./connectivity";
 import { currencyHelperFeature } from "./currency-helper";
 import { flightAssistFeature } from "./flight-assist";
+import { languageHelperFeature } from "./language-helper";
 import { localPicksFeature } from "./localpicks";
 import { menuLensFeature } from "./menulens";
 import { powerMapFeature } from "./powermap";
@@ -21,6 +22,7 @@ export const FEATURE_MODULES: readonly FeatureDefinition[] = [
   verifiedCareFeature,
   menuLensFeature,
   localPicksFeature,
+  languageHelperFeature,
   currencyHelperFeature,
   visaCheckerFeature,
   flightAssistFeature,
