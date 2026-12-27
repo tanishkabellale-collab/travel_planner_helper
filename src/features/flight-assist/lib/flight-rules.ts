@@ -748,20 +748,22 @@ export function evaluateFlightRights(input: FlightRuleInput): FlightRuleResult {
       entitlement:
         "Report immediately at the arrivals baggage desk and obtain a Property Irregularity Report (PIR) before leaving the baggage hall.",
       compensationRule:
-        "Needs verification: Official ICAO Montreal Convention liability review could not be verified automatically (HTTP 403). Check ICAO directly or review your airline's Conditions of Carriage for applicable treaty limits.",
+        "Up to 1,519 SDR per passenger for destruction, loss, damage, or delay of baggage (Montreal Convention 1999, Article 22(2), effective 28 Dec 2024). Passenger delay cap is 6,303 SDR (Article 22(1)). Actual INR value fluctuates with IMF SDR exchange rates.",
       citation:
-        "Montreal Convention 1999, Article 22(2) — official limit Needs verification (ICAO source unverified)",
+        "Montreal Convention 1999, Article 22(2) — 2024 review (verified via Canadian Transportation Agency)",
       sourceId: "montreal_convention",
       sourceUrl: montrealSource.sourceUrl,
-      status: "needs_verification",
+      status: "verified_official",
       evidenceToKeep: BAGGAGE_EVIDENCE,
       complaintSteps: COMMON_STEPS,
       exceptions: [
         "Written claim deadlines under international carriage rules are short — file the PIR before exiting customs/arrivals and send written notice immediately.",
         "Do not pack valuables, cash, medication, passports, or lithium batteries in checked luggage.",
+        "Applies to Montreal Convention routes; check your airline's Conditions of Carriage for route-specific applicability and special declarations.",
       ],
       eligibilityNotes: [
-        "Verify exact SDR / currency liability limits directly with your operating carrier or on the official ICAO website.",
+        ...scopeNotes,
+        "1,519 SDR is a statutory ceiling (not an automatic flat payout) — keep receipts to substantiate loss or reasonable interim expenses.",
       ],
     };
   }

@@ -38,7 +38,7 @@ export default async function CurrencyHelperPage({ searchParams }: CurrencyHelpe
         <PageHeader
           eyebrow="Feature 12 · Money & Help"
           title="Currency & Payment Helper"
-          description="Estimate card forex charges using official HDFC/ICICI schedules, review DCC warnings, RBI LRS caps, and check UPI International verification notes."
+          description="Estimate card forex charges using official HDFC/ICICI/SBI schedules, live indicative rates (incl. AED), RBI LRS & TCS rules, and UPI verification notes."
           actions={<Badge variant="accent">Official RBI &amp; Bank Schedules</Badge>}
         />
 

@@ -38,7 +38,7 @@ export default async function TravelInsurancePage({ searchParams }: TravelInsura
         <PageHeader
           eyebrow="Feature 17 · Safety & Health"
           title="Travel Insurance Guide & Wording Comparison"
-          description="Plain-language comparison extracted from three official Indian insurer policy wordings. No premiums, rankings, recommendations, or sales."
+          description="Plain-language comparison extracted from five official Indian insurer policy wordings (older/UAT copies flagged for verification). No premiums, rankings, recommendations, or sales."
           actions={<Badge variant="accent">Official Policy Wordings &amp; IRDAI</Badge>}
         />
 

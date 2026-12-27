@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { CurrencyIcon, ShieldIcon } from "@/components/ui/Icons";
 import { PAYMENT_RULES_STALE_DAYS, PAYMENTS_OFFICIAL } from "../data/payments-official-data";
@@ -11,7 +12,26 @@ interface CurrencyHelperExplorerProps {
   evaluatedAtIso: string;
 }
 
-const CURRENCY_OPTIONS = ["USD", "EUR", "GBP", "JPY", "AED", "SGD"] as const;
+interface LiveFxData {
+  date: string;
+  provider: string;
+  provider_url: string;
+  attribution: string;
+  rates_inr_per_unit: Record<string, number>;
+}
+
+const CURRENCY_OPTIONS = [
+  "USD",
+  "EUR",
+  "GBP",
+  "JPY",
+  "AED",
+  "SGD",
+  "AUD",
+  "CAD",
+  "CHF",
+  "THB",
+] as const;
 
 export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplorerProps) {
   const [selectedBankId, setSelectedBankId] = useState("hdfc-debit-standard");
@@ -19,10 +39,44 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
   const [currencyCode, setCurrencyCode] = useState<string>("USD");
   const [userRate, setUserRate] = useState("");
   const [rateDate, setRateDate] = useState("");
+  const [liveFx, setLiveFx] = useState<LiveFxData | null>(null);
+  const [fxLoading, setFxLoading] = useState(false);
+  const [fxError, setFxError] = useState<string | null>(null);
   const [isAtmWithdrawal, setIsAtmWithdrawal] = useState(false);
   const [useDcc, setUseDcc] = useState(false);
   const [customMarkupPct, setCustomMarkupPct] = useState("3.5");
   const [customFlatInr, setCustomFlatInr] = useState("0");
+
+  const fetchLiveFx = useCallback(async (signal?: AbortSignal) => {
+    setFxLoading(true);
+    setFxError(null);
+    try {
+      const response = await fetch("/api/fx", { signal });
+      if (!response.ok) throw new Error("unavailable");
+      const data = (await response.json()) as LiveFxData;
+      setLiveFx(data);
+      setRateDate(data.date);
+    } catch (error) {
+      if ((error as Error)?.name === "AbortError") return;
+      setFxError("Live rate unavailable right now — enter a rate manually from your bank.");
+    } finally {
+      setFxLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => void fetchLiveFx(controller.signal), 0);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [fetchLiveFx]);
+
+  const effectiveRate = useMemo(() => {
+    if (userRate && Number(userRate) > 0) return Number(userRate);
+    return liveFx?.rates_inr_per_unit[currencyCode] ?? null;
+  }, [userRate, liveFx, currencyCode]);
 
   const nowMs = useMemo(() => {
     const parsed = new Date(evaluatedAtIso).getTime();
@@ -36,8 +90,8 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
 
   const calc = useMemo(() => {
     const amt = Number.isFinite(foreignAmount) && foreignAmount > 0 ? foreignAmount : 0;
-    const rate = Number(userRate);
-    if (!userRate || !Number.isFinite(rate) || rate <= 0) {
+    const rate = effectiveRate;
+    if (!rate || !Number.isFinite(rate) || rate <= 0) {
       return null;
     }
     const baseInr = amt * rate;
@@ -63,7 +117,7 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
     };
   }, [
     foreignAmount,
-    userRate,
+    effectiveRate,
     selectedBank,
     useDcc,
     isAtmWithdrawal,
@@ -102,18 +156,50 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
               <div className="min-w-0">
                 <CardTitle>Currency converter &amp; fee estimate</CardTitle>
                 <CardDescription>
-                  Enter a live bank/FBIL rate manually — official forex fee math is calculated using
-                  fetched HDFC / ICICI bank schedules.
+                  Live indicative rates load automatically (ECB via Frankfurter; AED by Exchange
+                  Rate API), or enter your bank&apos;s rate manually.
                 </CardDescription>
               </div>
             </div>
-            <Badge variant="muted">Live FBIL feed: Unknown (rate refresh daily)</Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              {liveFx ? (
+                <Badge variant="success">Live rate · {liveFx.date}</Badge>
+              ) : (
+                <Badge variant="muted">
+                  {fxLoading ? "Fetching live rate…" : "Manual rate mode"}
+                </Badge>
+              )}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={fxLoading}
+                onClick={() => void fetchLiveFx()}
+              >
+                Refresh
+              </Button>
+            </div>
           </div>
         </CardHeader>
 
         <CardContent className="space-y-5">
           <p className="text-xs leading-relaxed text-text-muted">
-            {PAYMENTS_OFFICIAL.reference_rates.note}
+            {liveFx ? (
+              <>
+                Source:{" "}
+                <a
+                  href={liveFx.provider_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline"
+                >
+                  {liveFx.attribution}
+                </a>
+                . Indicative mid-market rate; your bank sets final settlement rates.
+              </>
+            ) : (
+              fxError || PAYMENTS_OFFICIAL.reference_rates.note
+            )}
           </p>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -137,7 +223,10 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
               </span>
               <select
                 value={currencyCode}
-                onChange={(event) => setCurrencyCode(event.target.value)}
+                onChange={(event) => {
+                  setCurrencyCode(event.target.value);
+                  setUserRate("");
+                }}
                 className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {CURRENCY_OPTIONS.map((code) => (
@@ -150,13 +239,18 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
 
             <label className="block min-w-0 space-y-2">
               <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
-                INR per 1 {currencyCode} (enter rate)
+                INR per 1 {currencyCode}{" "}
+                {liveFx?.rates_inr_per_unit[currencyCode] && !userRate ? "(live)" : "(override)"}
               </span>
               <input
                 type="number"
                 min={0}
                 step="any"
-                placeholder="e.g. check bank/FBIL"
+                placeholder={
+                  liveFx?.rates_inr_per_unit[currencyCode]
+                    ? String(liveFx.rates_inr_per_unit[currencyCode])
+                    : "Enter bank/FX rate"
+                }
                 value={userRate}
                 onChange={(event) => setUserRate(event.target.value)}
                 className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

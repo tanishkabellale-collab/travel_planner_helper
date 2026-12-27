@@ -162,12 +162,63 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
         </a>
       </div>
 
-      {/* Verified official helplines directory */}
+      {/* All-India emergency & safety helplines (deduplicated) */}
       <Card>
         <CardHeader>
-          <CardTitle>Verified official helplines (Pune &amp; India)</CardTitle>
+          <CardTitle>All-India emergency &amp; safety helplines</CardTitle>
           <CardDescription>
-            Tap any number to place a direct call, or inspect the linked government source.
+            Tap any number to place a direct call, or check its linked government source.
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {SAFETY_OFFICIAL.national_helplines.map((helpline) => {
+              const statusMeta = SAFETY_STATUS_META[helpline.status];
+              return (
+                <li
+                  key={helpline.id}
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-border-subtle bg-surface p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-navy-brand">{helpline.label}</p>
+                      <p className="mt-0.5 text-xs text-text-muted">{helpline.scope}</p>
+                    </div>
+                    <a
+                      href={`tel:${helpline.number}`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-border-subtle bg-surface-elevated px-3 font-mono text-sm font-semibold tabular-nums text-accent transition-colors hover:border-[var(--card-hover-border)] hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {helpline.number}
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
+                    <a
+                      href={helpline.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-hover focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <span>Source</span>
+                      <ExternalLinkIcon className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+      </Card>
+
+      {/* District-specific extras (Pune — zero duplicates of national numbers) */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Local district extras (Pune example)</CardTitle>
+          <CardDescription>
+            District-only numbers not listed above. More states will be added as official
+            directories are verified.
           </CardDescription>
         </CardHeader>
 
@@ -296,8 +347,8 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
             <div className="min-w-0">
               <CardTitle>Trusted contacts (stored only on this device)</CardTitle>
               <CardDescription>
-                Stored locally in your browser&apos;s `localStorage` only — never sent to Safar Go
-                servers. Remove individual entries or delete all at any time.
+                Stored locally in your browser only — never sent to Safar Go servers. Remove
+                individual entries or delete all at any time.
               </CardDescription>
             </div>
             {contacts.length > 0 ? (

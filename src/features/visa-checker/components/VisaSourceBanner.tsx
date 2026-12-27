@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
-import { VISA_RULES_STALE_DAYS } from "../data/visas-official-data";
+import { VISA_RULES_STALE_DAYS } from "../lib/visa-constants";
 import { formatVisaCheckedDate, isVisaRecordStale } from "../lib/visa-freshness";
 import type { VisaSourceStatus } from "../types";
 

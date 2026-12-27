@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ExternalLinkIcon, PlaneIcon } from "@/components/ui/Icons";
+import { DGCA_OTP_SUMMARY } from "../data/dgca-otp-summary";
 import { AIRSEWA_PORTAL_URL, FLIGHT_OFFICIAL_SOURCES } from "../data/flights-official-data";
 import {
   DEFAULT_FLIGHT_INPUT,
@@ -470,6 +471,98 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
             sourceRecord={sourceRecord}
             nowMs={nowMs}
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <CardTitle>Airline on-time performance (historical reference)</CardTitle>
+              <CardDescription>
+                Daily DGCA India figures aggregated under {DGCA_OTP_SUMMARY.licence} for{" "}
+                {DGCA_OTP_SUMMARY.data_period[0]} to {DGCA_OTP_SUMMARY.data_period[1]}. Historical
+                estimate only — never a promise for your flight.
+              </CardDescription>
+            </div>
+            <Badge variant="neutral">Axis: 40%–100%</Badge>
+          </div>
+        </CardHeader>
+
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {DGCA_OTP_SUMMARY.airlines.map((carrier) => (
+              <div
+                key={carrier.airline}
+                className="min-w-0 space-y-3 rounded-xl border border-border-subtle bg-surface p-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-navy-brand">{carrier.airline}</h3>
+                    <p className="text-xs text-text-muted">
+                      12-month avg:{" "}
+                      <span className="font-mono font-semibold text-text-primary tabular-nums">
+                        {carrier.mean_otp_12m.toFixed(1)}%
+                      </span>
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs text-text-muted tabular-nums">
+                    {carrier.overall_days.toLocaleString("en-IN")} days logged
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-end gap-1.5 pt-2" role="img" aria-label={`${carrier.airline} 6-month on-time performance from ${carrier.trend_6m.map((p) => `${p.month} ${p.otp_pct}%`).join(", ")}`}>
+                    {carrier.trend_6m.map((pt) => {
+                      const scaledPct = Math.max(4, Math.min(100, ((pt.otp_pct - 40) / 60) * 100));
+                      return (
+                        <div key={pt.month} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                          <span className="font-mono text-[10px] text-text-muted tabular-nums">
+                            {pt.otp_pct.toFixed(0)}%
+                          </span>
+                          <div className="flex h-16 w-full items-end rounded-sm bg-surface-elevated">
+                            <div
+                              className="w-full rounded-sm bg-accent"
+                              style={{ height: `${scaledPct}%` }}
+                              title={`${pt.month}: ${pt.otp_pct}% (${pt.days} day${pt.days === 1 ? "" : "s"} reported)`}
+                            />
+                          </div>
+                          <span className="font-mono text-[10px] text-text-muted tabular-nums">
+                            {pt.month.slice(5)}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-text-muted">
+                  Latest bar ({carrier.trend_6m[carrier.trend_6m.length - 1]?.month}) reflects only{" "}
+                  {carrier.days_reported_latest} reported day
+                  {carrier.days_reported_latest === 1 ? "" : "s"}; rely on the 12-month average for
+                  stability.
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-subtle bg-surface-elevated px-3 py-2 text-xs text-text-muted">
+            <span>
+              Source:{" "}
+              <a
+                href={DGCA_OTP_SUMMARY.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline underline-offset-2 hover:text-accent-hover focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {DGCA_OTP_SUMMARY.publisher}
+              </a>{" "}
+              ({DGCA_OTP_SUMMARY.licence}). Defunct/merged carriers excluded.
+            </span>
+            <span className="font-mono tabular-nums">
+              Fetched: {DGCA_OTP_SUMMARY.fetched_at.slice(0, 10)}
+            </span>
+          </div>
         </CardContent>
       </Card>
 

@@ -43,14 +43,15 @@ export const FLIGHT_OFFICIAL_SOURCES: Record<FlightSourceKey, FlightSourceRecord
   },
   montreal_convention: {
     id: "montreal_convention",
-    citation: "Montreal Convention 1999, Article 22(2) (2024 ICAO review)",
-    sourceUrl:
-      "https://www.icao.int/secretariat/legal/Pages/2024-Review-of-Limits-of-Liability.aspx",
-    publisher: "International Civil Aviation Organization (ICAO)",
-    licence: "UN/ICAO treaty publication",
-    publishedDate: "2024-12-28",
-    fetchedAt: null,
-    status: "needs_verification",
-    note: "Direct ICAO page fetch returned HTTP 403 Forbidden (not obtained as raw file). International baggage compensation limits are marked Needs verification and must be checked directly on ICAO or your airline's Conditions of Carriage.",
+    citation:
+      "Montreal Convention 1999, Article 22(2) (2024 review, effective 28 Dec 2024 — published by Canadian Transportation Agency)",
+    sourceUrl: "https://otc-cta.gc.ca/eng/limits-liability-passengers-and-goods",
+    publisher: "Canadian Transportation Agency (Government of Canada regulator) / ICAO treaty",
+    licence: "Government public regulatory notice",
+    publishedDate: "2024-12-27",
+    effectiveDate: "2024-12-28",
+    fetchedAt: "2026-12-26T18:57:00.000Z",
+    status: "verified_official",
+    note: "Verified from official Canadian Transportation Agency table: checked/unchecked baggage cap is 1,519 SDR per passenger (Article 22(2)) and passenger delay cap is 6,303 SDR (Article 22(1)), effective 28 Dec 2024. Actual SDR-to-INR value depends on IMF daily exchange rates.",
   },
 };

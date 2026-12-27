@@ -1,10 +1,11 @@
 export const INSURANCE_OFFICIAL_RAW = {
   regulator: {
     irdai_url: "https://irdai.gov.in/",
-    irdai_note: "irdai.gov.in robots.txt has Disallow: /, so we did not scrape it.",
+    irdai_note:
+      "Official regulator portal for insurance circulars, rules, and consumer notices. Verify the latest IRDAI wording updates directly on irdai.gov.in.",
     bima_bharosa_url: "https://bimabharosa.irdai.gov.in/",
     bima_bharosa_note:
-      "IRDAI Bima Bharosa Grievance Redressal Portal (HTTP 200 fetched). Escalate here after insurer GRO response.",
+      "IRDAI Bima Bharosa Grievance Redressal Portal. Escalate here if an insurer's Grievance Redressal Officer does not resolve your claim.",
     fetched_at: "2026-12-26T14:03:33.099Z",
     status: "verified_official",
   },
@@ -109,6 +110,68 @@ export const INSURANCE_OFFICIAL_RAW = {
       published_date: "2023-24",
       fetched_at: "2026-12-26T14:06:33.430Z",
       status: "verified_official",
+    },
+    {
+      id: "sbi-general-travel",
+      insurer: "SBI General Insurance Company Limited",
+      product: "Travel Insurance (Business and Holiday) Policy",
+      uin: "IRDA/HLT/SBIGI/P-T/V.11/36/16-17",
+      irdai_reg_no: "144",
+      document_type: "Full Policy Wording (9 pages — older 2016-17 version)",
+      pre_existing_lookback:
+        "48 months prior to the first policy issued by the insurer (verify current wording for latest IRDAI period).",
+      free_look_period:
+        "At least 15 days from date of receipt of policy document (older wording; verify current endorsement).",
+      covered_highlights: [
+        "Emergency medical care and cashless facility (subject to schedule limits & deductible)",
+        "Loss of Checked Baggage (market value up to schedule limit)",
+        "Personal Accident (Accidental Death 100%, Permanent Total Disability)",
+        "Personal Liability and Home Burglary (India address, per Policy Schedule)",
+      ],
+      key_exclusions: [
+        "Pre-existing diseases within 48 months prior to first policy issued",
+        "Being under the influence or abuse of drugs, alcohol, or intoxicants (unless prescribed)",
+        "Participation in felony, riot, crime, misdemeanor, or civil commotion",
+        "Travelling against physician advice or while awaiting declared medical treatment",
+      ],
+      grievance_and_claims:
+        "Toll-free 1800 22 1111 / 1800 102 1111. Escalation: Insurance Ombudsman or IRDAI Bima Bharosa (https://bimabharosa.irdai.gov.in/).",
+      source_url: "https://content.sbigeneral.in/uploads/b9b320ab5352464092c22d27d03d0b96.pdf",
+      publisher: "SBI General Insurance Company Limited",
+      licence: "Insurer public policy wording PDF",
+      published_date: "2016-17",
+      fetched_at: "2026-12-26T14:06:33.430Z",
+      status: "needs_verification",
+    },
+    {
+      id: "reliance-general-schengen",
+      insurer: "Reliance General Insurance Company Limited",
+      product: "Reliance Travel Care Policy – Schengen Plan",
+      uin: "Not printed in PDF (CIN: U66603MH2000PLC128300)",
+      irdai_reg_no: null,
+      document_type: "Full Policy Wording (12 pages — UAT-hosted copy; verify live schedule)",
+      pre_existing_lookback:
+        "48 months prior to first policy (emergency life-saving stabilization covered per wording until medically stable).",
+      free_look_period: "Not stated in this PDF — verify on your current Policy Schedule.",
+      covered_highlights: [
+        "Benefit 1 – Medical Expenses, Evacuation, and Repatriation of Mortal Remains",
+        "Benefit 3 – Loss of Passport",
+        "Benefit 4 – Total Loss of Checked-In Baggage",
+      ],
+      key_exclusions: [
+        "Pre-existing diseases within 48 months prior to first policy (except emergency stabilization clauses)",
+        "Whilst under the influence of intoxication, liquor, or drugs (except as medically prescribed)",
+        "Mental disorder, anxiety, stress, depression, venereal disease, HIV/AIDS, or war/warlike events",
+      ],
+      grievance_and_claims:
+        "Toll-free 1800-3009 / services.rgicl@rcap.co.in. Grievance Cell: Turbhe, Navi Mumbai 400705. Escalation: Insurance Ombudsman or Bima Bharosa.",
+      source_url:
+        "https://websiteuat.reliancegeneral.co.in/Downloads/Reliance%20Travel%20Care%20Policy%20-%20Schengen%20Plan.pdf",
+      publisher: "Reliance General Insurance Company Limited",
+      licence: "Insurer public policy wording PDF",
+      published_date: null,
+      fetched_at: "2026-12-26T14:06:33.430Z",
+      status: "needs_verification",
     },
   ],
   supplementary_faq: {

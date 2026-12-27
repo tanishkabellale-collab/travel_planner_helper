@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-27",
+  "note": "ALL models are OFF by default (enabled: false) and completely separate from the Next.js web app. Only reproducible models that already exist are included; untrained models are intentionally excluded.",
+  "models": {
+    "airline_trend_forecast": {
+      "number": 3,
+      "feature": "#15",
+      "type": "ml",
+      "enabled": false,
+      "status": "reproduced_beats_baseline",
+      "version": "1.0.0",
+      "dir": "ml/airline_trend_forecast",
+      "metrics": {
+        "metric": "MAE (OTP percentage points, latest 12m)",
+        "ridge": 4.811,
+        "last_month_baseline": 5.009,
+        "same_month_last_year_baseline": 8.742
+      },
+      "reason": "Reproduced on DGCA daily OTP (7,768 obs, 2021-07-29 to 2026-09-20, ODbL-1.0). Kept off by default as an optional Python microservice; Next.js app displays static historical OTP directly."
+    },
+    "spam_abuse_filter": {
+      "number": 6,
+      "feature": "#2,shared",
+      "type": "ml",
+      "enabled": false,
+      "status": "reproduced_en_hi_only",
+      "version": "0.2.0",
+      "dir": "ml/spam_abuse_filter",
+      "metrics": {
+        "metric": "macro-F1 (stratified holdout n=1973)",
+        "tfidf_linearsvc_overall": 0.9453,
+        "en": 0.9449,
+        "hi_devanagari": 0.9456,
+        "dummy_baseline": 0.3359
+      },
+      "reason": "Trained and reproduced on textdetox EN + Hindi Devanagari only (OpenRAIL++). No Hinglish claim or coverage. Flag-only aid for human moderators; kept OFF by default."
+    },
+    "rule_search": {
+      "number": 8,
+      "feature": "#14,#15,#17",
+      "type": "pretrained_retrieval",
+      "enabled": false,
+      "status": "provisional_awaiting_human_eval",
+      "version": "0.1.0",
+      "dir": "ml/rule_search",
+      "metrics": {
+        "metric": "Recall@3 (100 human questions)",
+        "value": null
+      },
+      "reason": "Pretrained intfloat/multilingual-e5-small (MIT) over official Stage 1 corpus. Returns verbatim passages >= 0.78 cosine similarity or found=false. Kept OFF by default until 100-question human Recall@3 benchmark completes."
+    }
+  }
+}

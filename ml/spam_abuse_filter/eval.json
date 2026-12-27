@@ -1,0 +1,173 @@
+{
+  "model": "spam_abuse_filter",
+  "source": "textdetox/multilingual_toxicity_dataset (Hugging Face, OpenRAIL++)",
+  "counts": {
+    "en_rows": 4900,
+    "hi_rows": 4963,
+    "train_rows": 7890,
+    "test_rows": 1973
+  },
+  "results": {
+    "dummy_baseline": {
+      "overall": {
+        "n": 1973,
+        "precision_toxic": 0.0,
+        "recall_toxic": 0.0,
+        "f1_toxic": 0.0,
+        "macro_f1": 0.3359,
+        "confusion_matrix": [
+          [
+            998,
+            0
+          ],
+          [
+            975,
+            0
+          ]
+        ]
+      },
+      "en": {
+        "n": 980,
+        "precision_toxic": 0.0,
+        "recall_toxic": 0.0,
+        "f1_toxic": 0.0,
+        "macro_f1": 0.3378,
+        "confusion_matrix": [
+          [
+            500,
+            0
+          ],
+          [
+            480,
+            0
+          ]
+        ]
+      },
+      "hi": {
+        "n": 993,
+        "precision_toxic": 0.0,
+        "recall_toxic": 0.0,
+        "f1_toxic": 0.0,
+        "macro_f1": 0.334,
+        "confusion_matrix": [
+          [
+            498,
+            0
+          ],
+          [
+            495,
+            0
+          ]
+        ]
+      }
+    },
+    "tfidf_logreg": {
+      "overall": {
+        "n": 1973,
+        "precision_toxic": 0.94,
+        "recall_toxic": 0.9159,
+        "f1_toxic": 0.9278,
+        "macro_f1": 0.9295,
+        "confusion_matrix": [
+          [
+            941,
+            57
+          ],
+          [
+            82,
+            893
+          ]
+        ]
+      },
+      "en": {
+        "n": 980,
+        "precision_toxic": 0.9599,
+        "recall_toxic": 0.8979,
+        "f1_toxic": 0.9279,
+        "macro_f1": 0.9314,
+        "confusion_matrix": [
+          [
+            482,
+            18
+          ],
+          [
+            49,
+            431
+          ]
+        ]
+      },
+      "hi": {
+        "n": 993,
+        "precision_toxic": 0.9222,
+        "recall_toxic": 0.9333,
+        "f1_toxic": 0.9277,
+        "macro_f1": 0.9275,
+        "confusion_matrix": [
+          [
+            459,
+            39
+          ],
+          [
+            33,
+            462
+          ]
+        ]
+      }
+    },
+    "tfidf_linearsvc": {
+      "overall": {
+        "n": 1973,
+        "precision_toxic": 0.9464,
+        "recall_toxic": 0.9426,
+        "f1_toxic": 0.9445,
+        "macro_f1": 0.9453,
+        "confusion_matrix": [
+          [
+            946,
+            52
+          ],
+          [
+            56,
+            919
+          ]
+        ]
+      },
+      "en": {
+        "n": 980,
+        "precision_toxic": 0.9513,
+        "recall_toxic": 0.9354,
+        "f1_toxic": 0.9433,
+        "macro_f1": 0.9449,
+        "confusion_matrix": [
+          [
+            477,
+            23
+          ],
+          [
+            31,
+            449
+          ]
+        ]
+      },
+      "hi": {
+        "n": 993,
+        "precision_toxic": 0.9419,
+        "recall_toxic": 0.9495,
+        "f1_toxic": 0.9457,
+        "macro_f1": 0.9456,
+        "confusion_matrix": [
+          [
+            469,
+            29
+          ],
+          [
+            25,
+            470
+          ]
+        ]
+      }
+    }
+  },
+  "hinglish_audit": "NOT EVALUATED YET \u2014 dataset contains English and Hindi Devanagari only; Hinglish error audit required before production moderation.",
+  "policy": "Flag-only aid for human moderators. Never blocks emergency keywords or auto-deletes reports."
+}
