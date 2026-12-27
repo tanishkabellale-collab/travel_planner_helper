@@ -5,7 +5,10 @@ import { INSURANCE_OFFICIAL } from "../data/insurance-official-data";
 describe("Feature #17 Travel Insurance — official policy wordings & hygiene", () => {
   it("contains zero scraper/robots.txt/HTTP jargon or invented premium estimates", () => {
     const serialized = JSON.stringify(INSURANCE_OFFICIAL);
-    assert.doesNotMatch(serialized, /robots\.txt|Disallow:|HTTP 200|HTTP 403|NOT OBTAINED|CAPTCHA/i);
+    assert.doesNotMatch(
+      serialized,
+      /robots\.txt|Disallow:|HTTP 200|HTTP 403|NOT OBTAINED|CAPTCHA/i,
+    );
     assert.doesNotMatch(serialized, /Rs\.\s*\d+\s*\/\s*day|premium\s*[:=]\s*₹/i);
   });
 
@@ -32,7 +35,10 @@ describe("Feature #17 Travel Insurance — official policy wordings & hygiene", 
   });
 
   it("uses official IRDAI Bima Bharosa escalation link", () => {
-    assert.equal(INSURANCE_OFFICIAL.regulator.bima_bharosa_url, "https://bimabharosa.irdai.gov.in/");
+    assert.equal(
+      INSURANCE_OFFICIAL.regulator.bima_bharosa_url,
+      "https://bimabharosa.irdai.gov.in/",
+    );
     assert.equal(INSURANCE_OFFICIAL.regulator.irdai_url, "https://irdai.gov.in/");
   });
 });

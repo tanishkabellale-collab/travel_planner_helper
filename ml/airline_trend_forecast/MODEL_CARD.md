@@ -7,7 +7,7 @@
 - **Results (MAE in OTP percentage points — lower is better):**
   - `last_month` baseline (`lag_1`): **`5.009`**
   - `same_month_last_year` baseline (`lag_12`): **`8.742`**
-  - `seasonal_blend`: `5.452` *(did not beat baseline)*
-  - `lightgbm`: `5.269` *(did not beat baseline)*
+  - `seasonal_blend`: `5.452` _(did not beat baseline)_
+  - `lightgbm`: `5.269` _(did not beat baseline)_
   - **`ridge`:** **`4.811`** ✅ **beats best baseline (`-0.198` pp)**
 - **Display rule:** Always shown as a historical monthly estimate with its data period, never as a promise for an individual flight.

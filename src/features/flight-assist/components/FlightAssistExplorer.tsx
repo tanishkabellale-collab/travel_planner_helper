@@ -512,11 +512,18 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-end gap-1.5 pt-2" role="img" aria-label={`${carrier.airline} 6-month on-time performance from ${carrier.trend_6m.map((p) => `${p.month} ${p.otp_pct}%`).join(", ")}`}>
+                  <div
+                    className="flex items-end gap-1.5 pt-2"
+                    role="img"
+                    aria-label={`${carrier.airline} 6-month on-time performance from ${carrier.trend_6m.map((p) => `${p.month} ${p.otp_pct}%`).join(", ")}`}
+                  >
                     {carrier.trend_6m.map((pt) => {
                       const scaledPct = Math.max(4, Math.min(100, ((pt.otp_pct - 40) / 60) * 100));
                       return (
-                        <div key={pt.month} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                        <div
+                          key={pt.month}
+                          className="flex min-w-0 flex-1 flex-col items-center gap-1"
+                        >
                           <span className="font-mono text-[10px] text-text-muted tabular-nums">
                             {pt.otp_pct.toFixed(0)}%
                           </span>

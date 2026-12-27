@@ -84,8 +84,13 @@ export function TravelInsuranceExplorer({ evaluatedAtIso }: TravelInsuranceExplo
                 <tr className="border-b border-border-subtle text-text-muted">
                   <th className="py-3 pr-4 font-semibold text-navy-brand">Clause</th>
                   {INSURANCE_OFFICIAL.policies.map((policy) => (
-                    <th key={policy.id} className="py-3 pr-4 align-top font-semibold text-navy-brand">
-                      <div className="text-[11px] font-medium text-text-muted">{policy.insurer}</div>
+                    <th
+                      key={policy.id}
+                      className="py-3 pr-4 align-top font-semibold text-navy-brand"
+                    >
+                      <div className="text-[11px] font-medium text-text-muted">
+                        {policy.insurer}
+                      </div>
                       <div>{policy.product}</div>
                       <div className="mt-0.5 font-mono text-xs font-normal text-text-muted">
                         UIN: {policy.uin}

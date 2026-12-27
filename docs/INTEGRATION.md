@@ -10,23 +10,26 @@
 ## Phase 0 Baseline (`origin/main` @ `f6c9798`)
 
 ### Commits Since `f233244` on `origin/main` (`VERIFIED`)
+
 - `f6c9798` (`2026-12-27 00:12 +0530`, Tanishka Bellale) — `feat: refine Maharashtra UI, enlarge logo, remove fort trail section` (does NOT touch `#2`, `#12`, `#14`, `#15`, or `#17`).
 - `f233244` (`2026-12-26 23:43 +0530`, Tanishka Bellale) — **already integrated all 5 of our Stage 1/2 features** into `origin/main` as isolated Safar Go modules (`women-safety`, `currency-helper`, `visa-checker`, `flight-assist`, `travel-insurance`).
 
 ### Project Rules & Guardrails Read (`VERIFIED`)
+
 - `docs/IMPLEMENTATION_RULES.md`: Protect `#1, #3, #4, #5, #6`; zero cross-feature imports under `src/features/`; additive migrations only (`008+`; current are `202612250001..0007`); reuse `AppShell`, `PageContainer`, `PageHeader`, `Badge`, `Button`, `Card`, `ErrorBoundary`, `StateViews`; explicit provenance labels; no fake safety/fee/visa claims; phase gate approval required.
 - `docs/development-guide.md`: `strict: true`, `noUncheckedIndexedAccess: true`, `@/*` alias, Biome (`biome.json`), `apiSuccess`/`apiError` helpers.
 - `package.json`: Next `^16.5.3`, React `^19.3.1`, Leaflet `^1.9.4`, `tesseract.js` `^7.0.0`, `@supabase/ssr` `^0.12.7`, `@supabase/supabase-js` `^2.121.0`, `@biomejs/biome` `^2.6.12`. **No `"test"` script and no test runner package (`vitest`/`tsx`) installed.**
 
 ### Baseline Commands Run on `e:\Software\travel-integration` (`VERIFIED`)
-| Check | Command | Exit | Notes |
-| --- | --- | ---: | --- |
-| Install | `npm install` (Node `v22.24.0`) | `0` | 85 packages added, `0` vulnerabilities |
-| Type check | `npm run typecheck` (`tsc --noEmit`) | `0` | Clean pass |
-| Lint (full) | `npm run lint` (`biome check .`) | `1` | Fails on **Windows CRLF (`␍`) formatting** diffs across checked-out files |
-| Lint (`src/` rules only) | `biome check --formatter-enabled=false src` | `0` | **0 lint errors across 213 files in `src/`** |
-| Tests (11 `*.test.ts`) | `node --test --experimental-strip-types ...` | `1` | All 11 fail to load under bare Node (`ERR_MODULE_NOT_FOUND` on extensionless `../index` and `@/lib` alias). No test runner (`tsx`/`vitest`) is in `package.json`. |
-| Production build | `npm run build` (`next build`) | `0` | Next.js `16.5.3` Turbopack, **41 routes** built cleanly |
+
+| Check                    | Command                                      | Exit | Notes                                                                                                                                                             |
+| ------------------------ | -------------------------------------------- | ---: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Install                  | `npm install` (Node `v22.24.0`)              |  `0` | 85 packages added, `0` vulnerabilities                                                                                                                            |
+| Type check               | `npm run typecheck` (`tsc --noEmit`)         |  `0` | Clean pass                                                                                                                                                        |
+| Lint (full)              | `npm run lint` (`biome check .`)             |  `1` | Fails on **Windows CRLF (`␍`) formatting** diffs across checked-out files                                                                                         |
+| Lint (`src/` rules only) | `biome check --formatter-enabled=false src`  |  `0` | **0 lint errors across 213 files in `src/`**                                                                                                                      |
+| Tests (11 `*.test.ts`)   | `node --test --experimental-strip-types ...` |  `1` | All 11 fail to load under bare Node (`ERR_MODULE_NOT_FOUND` on extensionless `../index` and `@/lib` alias). No test runner (`tsx`/`vitest`) is in `package.json`. |
+| Production build         | `npm run build` (`next build`)               |  `0` | Next.js `16.5.3` Turbopack, **41 routes** built cleanly                                                                                                           |
 
 ---
 
@@ -73,13 +76,13 @@ Every path below is `VERIFIED` on disk inside `e:\Software\travel-integration`:
 
 ## `origin/main` vs Local `models` (`efc8639`) Comparison (`VERIFIED`)
 
-| Feature | `origin/main` (SaferGo) | Local `models` (`efc8639`) | Who Is Better & Why |
-| --- | --- | --- | --- |
-| **#2 Safety** | Exact Stage 1 copy (`5,668 B`), `localStorage` key `safargo_trusted_contacts`, clean UI, **no** all-India `1930`/`1363`/`139`/`102`/`101`, **leaks `"Travelerly"` (`safety-data-raw.ts:132`)** and `HTTP 403`/`NOT OBTAINED` (`3` hits) | All-India helpline grid added, Pune separated, DPDP clear-all button; still has duplicate `112/181/1091/1098/108` and literal backticks | **Base = theirs**, fix copy/brand leak & add non-duplicate all-India helplines (`1930`, `1363`, `139`, `102`, `101`). |
-| **#12 Currency** | Exact Stage 1 copy (`6,018 B`), **`8` raw scraper error strings** (`CAPTCHA`, `robots.txt`, `HTTP 403`, `NOT OBTAINED`), **NO live FX**, **`AED` in dropdown (`CurrencyHelperExplorer.tsx:14`) with no live rate** | Live `GET /api/fx` (Frankfurter ECB, 6h cache, `open.er-api.com` fallback), Refresh button; still omits `AED` from Frankfurter filter | **Base = theirs**, port `GET /api/fx` (with `AED` fetched via `open.er-api.com` fallback!) and scrub developer strings. |
-| **#14 Visas** | **Superior logic & tests** (`visa-lookup.ts`, `visa-lookup.test.ts`): HTML entity decoding (`&rsquo;`), Bangladesh missing-fee handling, URL query sync, input validation. **Downside:** `visas-evisa-data.ts` (`139 KB`) + `visas-mea-data.ts` (`89 KB`) imported into `"use client"`! | Has MIT `passport-index` (`39,402` pairs, `912 KB`) secondary fallback — **but** leaked `891 KB` into client bundle | **Keep theirs** (`visa-lookup.ts`). Optionally add **server-only** `GET /api/visas` if we add MIT fallback or shrink client JS. |
-| **#15 Flights** | **Superior logic & tests** (`flight-rules.ts` `790` lines, `flight-rules.test.ts` `387` lines, URL query sync, validation). No DGCA OTP panel. | Has **real DGCA daily OTP summary** (`7,768` obs, `2021-07-29 → 2026-09-20`, `ODbL-1.0`) + Model 3 (`Ridge` MAE `4.811` vs `5.009` baseline) | **Keep theirs**, port **only** `dgca-otp-summary.json` as an optional historical OTP panel (plain English, no `"Model 3"`/`"Ridge MAE"` jargon, properly scaled chart!). |
-| **#17 Insurance** | Exact Stage 1 copy (`6,546 B`, `3` full PDFs + FAQ + Bima Bharosa), `1` `robots.txt` string | Same `3` displayed + **2 extra local PDFs** fetched (`SBI General`, `Reliance Schengen` — not yet parsed into comparison table!) | **Keep theirs**, parse SBI General + Reliance PDFs in Phase 2 to expand from `3 → 5` real insurer wordings. |
+| Feature           | `origin/main` (SaferGo)                                                                                                                                                                                                                                                                 | Local `models` (`efc8639`)                                                                                                                   | Who Is Better & Why                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **#2 Safety**     | Exact Stage 1 copy (`5,668 B`), `localStorage` key `safargo_trusted_contacts`, clean UI, **no** all-India `1930`/`1363`/`139`/`102`/`101`, **leaks `"Travelerly"` (`safety-data-raw.ts:132`)** and `HTTP 403`/`NOT OBTAINED` (`3` hits)                                                 | All-India helpline grid added, Pune separated, DPDP clear-all button; still has duplicate `112/181/1091/1098/108` and literal backticks      | **Base = theirs**, fix copy/brand leak & add non-duplicate all-India helplines (`1930`, `1363`, `139`, `102`, `101`).                                                    |
+| **#12 Currency**  | Exact Stage 1 copy (`6,018 B`), **`8` raw scraper error strings** (`CAPTCHA`, `robots.txt`, `HTTP 403`, `NOT OBTAINED`), **NO live FX**, **`AED` in dropdown (`CurrencyHelperExplorer.tsx:14`) with no live rate**                                                                      | Live `GET /api/fx` (Frankfurter ECB, 6h cache, `open.er-api.com` fallback), Refresh button; still omits `AED` from Frankfurter filter        | **Base = theirs**, port `GET /api/fx` (with `AED` fetched via `open.er-api.com` fallback!) and scrub developer strings.                                                  |
+| **#14 Visas**     | **Superior logic & tests** (`visa-lookup.ts`, `visa-lookup.test.ts`): HTML entity decoding (`&rsquo;`), Bangladesh missing-fee handling, URL query sync, input validation. **Downside:** `visas-evisa-data.ts` (`139 KB`) + `visas-mea-data.ts` (`89 KB`) imported into `"use client"`! | Has MIT `passport-index` (`39,402` pairs, `912 KB`) secondary fallback — **but** leaked `891 KB` into client bundle                          | **Keep theirs** (`visa-lookup.ts`). Optionally add **server-only** `GET /api/visas` if we add MIT fallback or shrink client JS.                                          |
+| **#15 Flights**   | **Superior logic & tests** (`flight-rules.ts` `790` lines, `flight-rules.test.ts` `387` lines, URL query sync, validation). No DGCA OTP panel.                                                                                                                                          | Has **real DGCA daily OTP summary** (`7,768` obs, `2021-07-29 → 2026-09-20`, `ODbL-1.0`) + Model 3 (`Ridge` MAE `4.811` vs `5.009` baseline) | **Keep theirs**, port **only** `dgca-otp-summary.json` as an optional historical OTP panel (plain English, no `"Model 3"`/`"Ridge MAE"` jargon, properly scaled chart!). |
+| **#17 Insurance** | Exact Stage 1 copy (`6,546 B`, `3` full PDFs + FAQ + Bima Bharosa), `1` `robots.txt` string                                                                                                                                                                                             | Same `3` displayed + **2 extra local PDFs** fetched (`SBI General`, `Reliance Schengen` — not yet parsed into comparison table!)             | **Keep theirs**, parse SBI General + Reliance PDFs in Phase 2 to expand from `3 → 5` real insurer wordings.                                                              |
 
 ---
 
@@ -116,14 +119,14 @@ Every path below is `VERIFIED` on disk inside `e:\Software\travel-integration`:
 
 ## Recommendations Per Item (Phase 2 Plan — Awaiting Your OK)
 
-| Item | Decision | Target Files | Risk |
-| --- | --- | --- | --- |
-| `#2` Brand leak (`"Travelerly"`), scraper strings, duplicate `112` risk, add `1930/1363/139/102/101`, clarify `104 vs 101` | **Fix theirs** | `src/features/women-safety/data/safety-data-raw.ts`, `WomenSafetyExplorer.tsx` | Low (isolated to `#2`) |
-| `#12` Port live `/api/fx` (Frankfurter ECB + `open.er-api.com` for `AED`!) + scrub `8` scraper strings + parse newly reachable **ITD TCS 2026 PDF** | **Fix theirs + port `/api/fx`** | `src/app/api/fx/route.ts` (new), `src/features/currency-helper/**` | Low |
-| `#14` Keep `visa-lookup.ts` & `visa-lookup.test.ts`; optionally move `visas-evisa-data.ts` & `visas-mea-data.ts` behind server route `GET /api/visas` + fix clean `"Not available"` wording for blank MEA rows | **Keep theirs, thin fix** | `src/features/visa-checker/**`, optional `src/app/api/visas/route.ts` | Low–Medium |
-| `#15` Keep `flight-rules.ts` & `flight-rules.test.ts`; optionally add historical DGCA OTP card (plain English, properly scaled `40–100%` chart, data period shown) | **Keep theirs + port data JSON** | `src/features/flight-assist/data/dgca-otp-summary.ts` (new), `FlightAssistExplorer.tsx` | Low |
-| `#17` Keep `TravelInsuranceExplorer.tsx`; scrub `robots.txt` string; parse **SBI General** + **Reliance Schengen** PDFs (`3 → 5` wordings) | **Fix theirs** | `src/features/travel-insurance/data/insurance-data-raw.ts` | Low |
-| Shared `package.json` / Biome CRLF | **Ask first** | `package.json` (do NOT add test runner without OK), `.gitattributes` | Shared file — needs owner OK |
+| Item                                                                                                                                                                                                           | Decision                         | Target Files                                                                            | Risk                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------- |
+| `#2` Brand leak (`"Travelerly"`), scraper strings, duplicate `112` risk, add `1930/1363/139/102/101`, clarify `104 vs 101`                                                                                     | **Fix theirs**                   | `src/features/women-safety/data/safety-data-raw.ts`, `WomenSafetyExplorer.tsx`          | Low (isolated to `#2`)       |
+| `#12` Port live `/api/fx` (Frankfurter ECB + `open.er-api.com` for `AED`!) + scrub `8` scraper strings + parse newly reachable **ITD TCS 2026 PDF**                                                            | **Fix theirs + port `/api/fx`**  | `src/app/api/fx/route.ts` (new), `src/features/currency-helper/**`                      | Low                          |
+| `#14` Keep `visa-lookup.ts` & `visa-lookup.test.ts`; optionally move `visas-evisa-data.ts` & `visas-mea-data.ts` behind server route `GET /api/visas` + fix clean `"Not available"` wording for blank MEA rows | **Keep theirs, thin fix**        | `src/features/visa-checker/**`, optional `src/app/api/visas/route.ts`                   | Low–Medium                   |
+| `#15` Keep `flight-rules.ts` & `flight-rules.test.ts`; optionally add historical DGCA OTP card (plain English, properly scaled `40–100%` chart, data period shown)                                             | **Keep theirs + port data JSON** | `src/features/flight-assist/data/dgca-otp-summary.ts` (new), `FlightAssistExplorer.tsx` | Low                          |
+| `#17` Keep `TravelInsuranceExplorer.tsx`; scrub `robots.txt` string; parse **SBI General** + **Reliance Schengen** PDFs (`3 → 5` wordings)                                                                     | **Fix theirs**                   | `src/features/travel-insurance/data/insurance-data-raw.ts`                              | Low                          |
+| Shared `package.json` / Biome CRLF                                                                                                                                                                             | **Ask first**                    | `package.json` (do NOT add test runner without OK), `.gitattributes`                    | Shared file — needs owner OK |
 
 ---
 
@@ -149,6 +152,7 @@ Every path below is `VERIFIED` on disk inside `e:\Software\travel-integration`:
 ## Phase 2 & Phase 3 Final Results (`features-integration`, `2026-12-27`)
 
 ### Verified Live Official Unlocks Added
+
 - **Montreal Convention 1999 (Article 22(2), 2024 review):** Verified `HTTP 200` from official Canadian Transportation Agency page (`https://otc-cta.gc.ca/eng/limits-liability-passengers-and-goods`): **`1,519 SDR`** baggage cap (effective `28 Dec 2024`), **`6,303 SDR`** passenger delay cap (Article 22(1)). Scrubbed raw `"HTTP 403"` text from `flight-rules.ts`.
 - **SBI Multi-Currency Foreign Travel Card:** Verified `HTTP 200` official PDF (`https://www.sbitravelcard.com/media/227771/fees-limits.pdf`, read directly via page image): **`3%`** cross-currency fee (+ GST), per-currency ATM fees (`US$1.75 / £1.25 / €1.50 / SG$2.00 / AU$2.50 / CA$2.50 / AED 6.50`), initial load/cash-out `INR 100`, reload `INR 50`.
 - **ITD TCS 2026 PDF:** Verified `HTTP 200` (`Section 206C(1G)`): `threshold_inr: 1000000`.
@@ -156,10 +160,12 @@ Every path below is `VERIFIED` on disk inside `e:\Software\travel-integration`:
 - **Server-side `/api/visas`:** Added `GET /api/visas` + SSR initial props + `AbortController` client fetching. **Important root-cause finding for Tanishka:** `src/features/registry.ts:10` imports `visaCheckerFeature` from `./visa-checker` (whose barrel `index.ts` re-exports `visas-official-data.ts`), so Turbopack still ships `259 KB` (`0gpmt2d2-mo2a.js`) to the client via `registry.ts`. Shared file `src/features/registry.ts` was left untouched per boundary rules; moving `visaCheckerFeature` into a tiny `meta.ts` removes ~228 KB from every page in the app.
 
 ### Headless Chromium Playwright UAT (Production Build, `1440×900` & `375×812`)
+
 - **All 10 checks passed:** `HTTP 200`, **0 console errors**, **0 failed requests**, **0 forbidden strings** (`Travelerly`, `CAPTCHA`, `robots.txt`, `HTTP 403`, `NOT OBTAINED`, `Model 3`, `Ridge MAE`), **0 horizontal overflow** at both `1440px` and `375px` (caught & fixed long badge overflow `438px → 375px` on `/features/visa-checker` mobile!).
 - Confirmed live rendering of: `#2` (`104`, `1930`), `#12` (`AED`, `10 lakh`, live rate), `#15` (`Indigo` + 4 active carriers OTP card), `#17` (all 5 insurers named incl. `SBI General` and `Reliance General`).
 
 ### Phase 3 Optional ML Package (`ml/` — All Default OFF)
+
 - Strictly includes **only** the 3 existing reproducible models (all `enabled: false` by default, separate from Next.js):
   - `airline_trend_forecast`: reproduced `Ridge` MAE **`4.811` pp** vs last-month `5.009` pp & YoY `8.742` pp (`ODbL-1.0`).
   - `spam_abuse_filter`: reproduced `LinearSVC` macro-F1 **`0.9453`** (`EN 0.9449`, `HI 0.9456`, dummy `0.3359`, `OpenRAIL++`). **English & Hindi Devanagari ONLY — NO Hinglish claim.**

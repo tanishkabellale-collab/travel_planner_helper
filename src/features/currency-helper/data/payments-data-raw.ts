@@ -98,7 +98,8 @@ export const PAYMENTS_OFFICIAL_RAW = {
       dcc_note:
         "Not specified separately in PDF — always pay in local currency to avoid merchant DCC markups.",
       decline_fee_inr: null,
-      gst_pct_note: "GST applies on bank fees; initial load INR 100 + GST, reload INR 50 + GST, cash-out INR 100 + GST.",
+      gst_pct_note:
+        "GST applies on bank fees; initial load INR 100 + GST, reload INR 50 + GST, cash-out INR 100 + GST.",
       source_url: "https://www.sbitravelcard.com/media/227771/fees-limits.pdf",
       publisher: "State Bank of India",
       licence: "Bank public schedule of charges PDF",

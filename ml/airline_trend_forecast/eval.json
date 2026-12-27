@@ -1,10 +1,7 @@
 {
   "model": "airline_trend_forecast",
   "source": "Vonter/india-aviation-traffic aggregated/daily.csv (ODbL-1.0, DGCA India)",
-  "data_period": [
-    "2021-07-29",
-    "2026-09-20"
-  ],
+  "data_period": ["2021-07-29", "2026-09-20"],
   "daily_observations": 7768,
   "monthly_rows_total": 360,
   "train_rows": 204,

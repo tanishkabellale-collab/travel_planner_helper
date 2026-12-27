@@ -1,6 +1,6 @@
 # Model 6 — Model Card (`spam_abuse_filter`)
 
-- **Enabled:** `false` *(pending Hinglish error audit)*
+- **Enabled:** `false` _(pending Hinglish error audit)_
 - **Data source:** `textdetox/multilingual_toxicity_dataset` (Hugging Face, **OpenRAIL++**) — `4,900` EN + `4,963` HI deduplicated rows (`7,890` train / `1,973` stratified test)
 - **Results (holdout `n=1,973`):**
   - `dummy_baseline`: macro-F1 `0.3359`

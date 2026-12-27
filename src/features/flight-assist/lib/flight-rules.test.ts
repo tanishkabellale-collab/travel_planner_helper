@@ -375,11 +375,7 @@ describe("Feature #15 Flight & Baggage Assist — deterministic rules engine", (
     assert.equal(expired.stale, true);
     assert.equal(expired.ageDays, 31);
 
-    const missing = isRecordStale(
-      null,
-      FLIGHT_RULES_STALE_DAYS,
-      checkedMs,
-    );
+    const missing = isRecordStale(null, FLIGHT_RULES_STALE_DAYS, checkedMs);
     assert.equal(missing.stale, true);
     assert.equal(missing.ageDays, null);
     assert.equal(formatCheckedDate(null), "Not verified / Unknown");
