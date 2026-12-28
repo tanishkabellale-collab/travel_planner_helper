@@ -26,6 +26,9 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { useApp } from '@/components/app-provider'
+import { PlaceCrowd } from '@/components/place-crowd'
+import { PlaceReviews } from '@/components/place-reviews'
+import { PlaceTransport } from '@/components/place-transport'
 import { StatusBadge } from '@/components/status-badge'
 import {
   ATTRIBUTE_GROUP,
@@ -463,6 +466,16 @@ export function PlaceDetail({ place }: { place: Place }) {
             </ul>
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{DEMO_NOTICE}</p>
           </section>
+
+          <PlaceTransport
+            placeSlug={place.slug}
+            placeName={place.name}
+            regionId={place.regionId ?? 'kerala'}
+          />
+
+          <PlaceCrowd placeSlug={place.slug} placeName={place.name} />
+
+          <PlaceReviews placeSlug={place.slug} placeName={place.name} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-label="Trip planning actions">

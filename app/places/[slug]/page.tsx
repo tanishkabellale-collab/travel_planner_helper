@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PlaceDetail } from '@/components/place-detail'
 import { formatUpdated } from '@/lib/accessibility'
-import { PLACES, getPlace } from '@/lib/places'
+import { ALL_PLACES, getPlaceBySlug } from '@/lib/data/places'
 
 export function generateStaticParams() {
-  return PLACES.map((place) => ({ slug: place.slug }))
+  return ALL_PLACES.map((place) => ({ slug: place.slug }))
 }
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const place = getPlace(slug)
+  const place = getPlaceBySlug(slug)
   if (!place) return { title: 'Place not found' }
   return {
     title: `${place.name} — accessibility details`,
@@ -29,7 +29,7 @@ export async function generateMetadata({
 
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const place = getPlace(slug)
+  const place = getPlaceBySlug(slug)
   if (!place) notFound()
   return <PlaceDetail place={place} />
 }

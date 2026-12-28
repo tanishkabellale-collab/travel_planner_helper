@@ -16,7 +16,7 @@ import {
 import { useApp } from '@/components/app-provider'
 import { StatusBadge } from '@/components/status-badge'
 import { formatUpdated } from '@/lib/accessibility'
-import { PLACES, getPlace } from '@/lib/places'
+import { ALL_PLACES as PLACES, getPlaceBySlug as getPlace } from '@/lib/data/places'
 import { cn } from '@/lib/utils'
 
 export function TripsView() {

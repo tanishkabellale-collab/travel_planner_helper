@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, Heart } from 'lucide-react'
 import { useApp } from '@/components/app-provider'
 import { PlaceCard } from '@/components/place-card'
-import { getPlace } from '@/lib/places'
+import { getPlaceBySlug as getPlace } from '@/lib/data/places'
 
 export function SavedView() {
   const { saved, hydrated } = useApp()

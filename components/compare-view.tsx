@@ -7,7 +7,9 @@ import { ArrowRight, Layers, Plus, X } from 'lucide-react'
 import { useApp } from '@/components/app-provider'
 import { StatusBadge } from '@/components/status-badge'
 import { AVAILABILITY_LABEL, formatUpdatedLong, getAttribute } from '@/lib/accessibility'
-import { getPlace } from '@/lib/places'
+import { CROWD_DATA_TYPE_META, CROWD_LEVEL_META } from '@/lib/crowd/analytics'
+import { getCrowdSummary } from '@/lib/data/crowd'
+import { getPlaceBySlug as getPlace } from '@/lib/data/places'
 import type { FilterKey } from '@/lib/types'
 
 const ROW_GROUPS: { title: string; rows: { key: FilterKey; label: string }[] }[] = [
@@ -208,6 +210,29 @@ export function CompareView() {
                       ))}
                     </Fragment>
                   ))}
+
+                  <tr className="border-t border-border/60 bg-background/60">
+                    <th scope="row" className="px-5 py-4 align-top text-[13px] font-semibold text-ink">
+                      Crowd intelligence
+                    </th>
+                    {places.map((place) => {
+                      const crowd = getCrowdSummary(place!.slug)
+                      const meta = CROWD_LEVEL_META[crowd.currentLevel]
+                      return (
+                        <td key={place!.slug} className="px-5 py-4 align-top text-xs">
+                          <span className={`inline-block rounded-full border px-2.5 py-0.5 font-semibold ${meta.chip}`}>
+                            {meta.label}
+                          </span>
+                          <p className="mt-1.5 text-muted-foreground">
+                            {CROWD_DATA_TYPE_META[crowd.dataType].label}
+                          </p>
+                          {crowd.quietPeriods[0] && (
+                            <p className="mt-1 text-ink/80">Quieter: {crowd.quietPeriods[0]}</p>
+                          )}
+                        </td>
+                      )
+                    })}
+                  </tr>
 
                   <tr className="border-t border-border/60 bg-background/60">
                     <th scope="row" className="px-5 py-4 align-top text-[13px] font-semibold text-ink">
