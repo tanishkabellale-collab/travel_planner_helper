@@ -4,7 +4,9 @@ import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, LocateFixed, MapPin, Search } from 'lucide-react'
 import { useApp } from '@/components/app-provider'
+import { useRegion } from '@/components/region-provider'
 import { cn } from '@/lib/utils'
+import type { RegionId } from '@/lib/types'
 
 export interface SearchSubmitValue {
   query: string
@@ -24,6 +26,7 @@ export function SearchBar({
 }) {
   const router = useRouter()
   const { pushToast } = useApp()
+  const { activeDestinationState, setActiveDestinationState } = useRegion()
   const [query, setQuery] = useState(initialQuery)
   const [locating, setLocating] = useState(false)
 
@@ -34,7 +37,10 @@ export function SearchBar({
       onSubmit({ query: value })
       return
     }
-    router.push(value ? `/accessible-travel?q=${encodeURIComponent(value)}` : '/accessible-travel')
+    const params = new URLSearchParams()
+    if (value) params.set('q', value)
+    params.set('region', activeDestinationState)
+    router.push(`/accessible-travel?${params.toString()}`)
   }
 
   function useMyLocation() {
@@ -101,9 +107,18 @@ export function SearchBar({
       <div className="flex items-center gap-1 border-t border-border/70 px-1.5 pt-2 pb-1 md:border-t-0 md:border-l md:border-border/80 md:py-0 md:pr-1 md:pl-2">
         <div className="relative flex items-center gap-1.5 pl-2">
           <MapPin className="size-[18px] shrink-0 text-gold-deep" aria-hidden="true" />
-          <span className="pr-1 text-sm font-semibold text-ink" title="More destinations are coming in a later phase">
-            <span className="sr-only">Destination: </span>Kerala
-          </span>
+          <label htmlFor={`${id}-region`} className="sr-only">
+            Destination state
+          </label>
+          <select
+            id={`${id}-region`}
+            value={activeDestinationState}
+            onChange={(e) => setActiveDestinationState(e.target.value as RegionId)}
+            className="bg-transparent pr-1 text-sm font-semibold text-ink outline-none"
+          >
+            <option value="kerala">Kerala</option>
+            <option value="uttar-pradesh">Uttar Pradesh</option>
+          </select>
         </div>
         <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden="true" />
         <button

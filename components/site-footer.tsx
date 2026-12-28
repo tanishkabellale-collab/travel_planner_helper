@@ -1,25 +1,45 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { Accessibility, ArrowUpRight, Sparkles } from 'lucide-react'
 import { Logo } from '@/components/logo'
+import { useRegion } from '@/components/region-provider'
 import { DEMO_NOTICE } from '@/lib/accessibility'
 
 const EXPLORE_LINKS = [
   { href: '/accessible-travel', label: 'Accessible Travel' },
+  { href: '/transport', label: 'Local Transport' },
+  { href: '/companions', label: 'Travel Companions & Safety' },
   { href: '/assistant', label: 'AI Travel Assistant' },
   { href: '/saved', label: 'Saved Places' },
   { href: '/trips', label: 'My Trips' },
   { href: '/compare', label: 'Compare Places' },
   { href: '/report', label: 'Report Information' },
+  { href: '/profile', label: 'Profile & Regional Theme' },
+  { href: '/moderator', label: 'Moderation Queue' },
 ]
 
-const SOON_FEATURES = ['Travel Companions', 'Local Transport', 'Review Trust', 'Crowd Intelligence']
+const LIVE_FEATURES = [
+  { href: '/accessible-travel', label: 'Accessible Travel (F16)' },
+  { href: '/transport', label: 'Local Transport (F19)' },
+  { href: '/companions', label: 'Companion Safety (F18)' },
+  { href: '/accessible-travel#places', label: 'Review Trust (F11)' },
+  { href: '/accessible-travel#places', label: 'Crowd Intelligence (F13)' },
+]
 
 export function SiteFooter() {
+  const { effectiveThemeRegion } = useRegion()
+  const isUP = effectiveThemeRegion === 'uttar-pradesh'
+
   return (
     <footer className="relative overflow-hidden bg-forest-deep text-ivory">
       <Image
-        src="/images/kerala/kerala-mural.jpg"
+        src={
+          isUP
+            ? '/images/uttar-pradesh/bara-imambara-lucknow.jpg'
+            : '/images/kerala/kerala-mural.jpg'
+        }
         alt=""
         aria-hidden="true"
         width={560}
@@ -32,12 +52,13 @@ export function SiteFooter() {
         <div>
           <Logo variant="light" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/75">
-            A travel companion for Kerala that puts accessibility information first — clear labels,
-            evidence you can read, and honest gaps.
+            {isUP
+              ? 'An accessible travel companion for Uttar Pradesh and Kerala — evidence-led accessibility, crowd patterns, transport routes and safety.'
+              : 'A travel companion for Kerala and Uttar Pradesh that puts accessibility information first — clear labels, evidence you can read, and honest gaps.'}
           </p>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/5 px-3.5 py-2 text-xs font-medium text-gold-soft">
             <Accessibility className="size-4" aria-hidden="true" />
-            Feature 16 · Accessibility for Travellers
+            {isUP ? 'Uttar Pradesh & Kerala · Travelerly' : 'Kerala & Uttar Pradesh · Travelerly'}
           </div>
         </div>
 
@@ -60,21 +81,15 @@ export function SiteFooter() {
         <div>
           <h2 className="font-display text-lg font-medium text-ivory">Features</h2>
           <ul className="mt-4 space-y-2.5 text-sm text-ivory/75">
-            <li>
-              <Link
-                href="/accessible-travel"
-                className="inline-flex items-center gap-1.5 rounded-md font-medium text-gold-soft transition-colors hover:text-ivory"
-              >
-                Accessible Travel
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </li>
-            {SOON_FEATURES.map((feature) => (
-              <li key={feature} className="flex items-center gap-2 text-ivory/55">
-                {feature}
-                <span className="rounded-full border border-white/15 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-ivory/55">
-                  Soon
-                </span>
+            {LIVE_FEATURES.map((feature) => (
+              <li key={feature.label}>
+                <Link
+                  href={feature.href}
+                  className="inline-flex items-center gap-1.5 rounded-md font-medium text-gold-soft transition-colors hover:text-ivory"
+                >
+                  {feature.label}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>
@@ -83,7 +98,7 @@ export function SiteFooter() {
             className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-ivory/85 transition hover:border-gold/60 hover:text-gold-soft"
           >
             <Sparkles className="size-3.5" aria-hidden="true" />
-            Ask the demo assistant
+            Ask the AI assistant
           </Link>
         </div>
 

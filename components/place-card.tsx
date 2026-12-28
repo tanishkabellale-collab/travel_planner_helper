@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Heart, MapPin } from 'lucide-react'
 import { useApp } from '@/components/app-provider'
+import { useRegion } from '@/components/region-provider'
 import { StatusBadge } from '@/components/status-badge'
 import { CATEGORY_LABEL, formatUpdated } from '@/lib/accessibility'
 import type { Place } from '@/lib/types'
@@ -19,13 +20,20 @@ export function PlaceCard({
   distanceKm?: number
 }) {
   const { saved, toggleSaved, compare, toggleCompare, hydrated } = useApp()
+  const { effectiveThemeRegion } = useRegion()
+  const isUpStyle =
+    place.regionId === 'uttar-pradesh' ||
+    (!place.regionId && effectiveThemeRegion === 'uttar-pradesh')
   const inCompare = hydrated && compare.includes(place.slug)
   const isSaved = hydrated && saved.includes(place.slug)
 
   return (
     <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card shadow-[0_22px_50px_-38px_rgba(20,42,28,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_30px_55px_-32px_rgba(20,42,28,0.45)]',
+        'group flex h-full flex-col overflow-hidden bg-card transition-all duration-300 hover:-translate-y-1',
+        isUpStyle
+          ? 'rounded-t-[1.75rem] rounded-b-xl border-2 border-[#C49A52]/55 shadow-[0_22px_50px_-38px_rgba(124,48,53,0.45)] hover:border-[#B65D43]'
+          : 'rounded-3xl border border-border/80 shadow-[0_22px_50px_-38px_rgba(20,42,28,0.6)] hover:border-forest/25 hover:shadow-[0_30px_55px_-32px_rgba(20,42,28,0.45)]',
         className,
       )}
     >

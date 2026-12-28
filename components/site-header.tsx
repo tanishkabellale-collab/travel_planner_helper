@@ -17,6 +17,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  User,
   Users,
 } from 'lucide-react'
 import {
@@ -28,6 +29,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useApp } from '@/components/app-provider'
+import { REGION_META, useRegion } from '@/components/region-provider'
 import { Logo } from '@/components/logo'
 import { cn } from '@/lib/utils'
 
@@ -41,27 +43,31 @@ const FEATURES = [
   },
   {
     label: 'Travel Companions',
-    description: 'Planned: meet travellers with similar access needs.',
+    description: 'Age-aware safety controls & private family/group planning.',
+    href: '/companions',
     icon: Users,
-    live: false,
+    live: true,
   },
   {
     label: 'Local Transport',
-    description: 'Planned: accessible buses, ferries and auto-rickshaws.',
+    description: 'Accessibility-aware metro, ferry, rail & auto routes.',
+    href: '/transport',
     icon: Bus,
-    live: false,
+    live: true,
   },
   {
     label: 'Review Trust',
-    description: 'Planned: how reviews are sourced, checked and aged.',
+    description: 'Sourced reviews, trust signals & human moderation.',
+    href: '/accessible-travel#places',
     icon: ShieldCheck,
-    live: false,
+    live: true,
   },
   {
     label: 'Crowd Intelligence',
-    description: 'Planned: quieter times to visit.',
+    description: 'Crowd levels, quieter windows & alternatives.',
+    href: '/accessible-travel#places',
     icon: Activity,
-    live: false,
+    live: true,
   },
 ] as const
 
@@ -84,15 +90,18 @@ function isActive(pathname: string, href: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const { pushToast, resetDemo } = useApp()
+  const { resetDemo } = useApp()
+  const {
+    profile,
+    effectiveThemeRegion,
+    setPreferredTheme,
+    setActiveDestinationState,
+  } = useRegion()
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  function announceSoon(label: string) {
-    pushToast({
-      tone: 'info',
-      title: `${label} is coming in a later phase`,
-      description: 'This prototype develops Feature 16, Accessible Travel, only.',
-    })
+  function switchRegionalUI(region: 'kerala' | 'uttar-pradesh') {
+    setPreferredTheme(region)
+    setActiveDestinationState(region)
   }
 
   return (
@@ -143,54 +152,28 @@ export function SiteHeader() {
               <p className="px-3 pt-1.5 pb-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 Travelerly features
               </p>
-              {FEATURES.map((feature) => {
-                const content = (
-                  <>
-                    <span
-                      className={cn(
-                        'mt-0.5 grid size-8 shrink-0 place-items-center rounded-full',
-                        feature.live ? 'bg-forest text-ivory' : 'bg-sand text-gold-deep',
-                      )}
-                    >
-                      <feature.icon className="size-4" aria-hidden="true" />
-                    </span>
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                        {feature.label}
-                        {feature.live ? (
-                          <span className="rounded-full bg-leaf px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-forest">
-                            Live
-                          </span>
-                        ) : (
-                          <span className="rounded-full bg-sand px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-gold-deep">
-                            Soon
-                          </span>
-                        )}
-                      </span>
-                      <span className="text-xs leading-relaxed text-muted-foreground">
-                        {feature.description}
+              {FEATURES.map((feature) => (
+                <DropdownMenuItem
+                  key={feature.label}
+                  render={<Link href={feature.href} />}
+                  className="cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 focus:bg-leaf"
+                >
+                  <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-forest text-ivory">
+                    <feature.icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      {feature.label}
+                      <span className="rounded-full bg-leaf px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-forest">
+                        Live
                       </span>
                     </span>
-                  </>
-                )
-                return feature.live ? (
-                  <DropdownMenuItem
-                    key={feature.label}
-                    render={<Link href={feature.href} />}
-                    className="cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 focus:bg-leaf"
-                  >
-                    {content}
-                  </DropdownMenuItem>
-                ) : (
-                  <DropdownMenuItem
-                    key={feature.label}
-                    onClick={() => announceSoon(feature.label)}
-                    className="cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 focus:bg-sand"
-                  >
-                    {content}
-                  </DropdownMenuItem>
-                )
-              })}
+                    <span className="text-xs leading-relaxed text-muted-foreground">
+                      {feature.description}
+                    </span>
+                  </span>
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -216,6 +199,37 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Regional UI switcher"
+            className="hidden items-center rounded-full border border-border bg-sand/70 p-0.5 sm:inline-flex"
+          >
+            {(
+              [
+                ['kerala', 'Kerala'],
+                ['uttar-pradesh', 'Uttar Pradesh'],
+              ] as const
+            ).map(([regionId, label]) => {
+              const selected = effectiveThemeRegion === regionId
+              return (
+                <button
+                  key={regionId}
+                  type="button"
+                  onClick={() => switchRegionalUI(regionId)}
+                  aria-pressed={selected}
+                  className={cn(
+                    'rounded-full px-3 py-1 text-xs font-semibold transition',
+                    selected
+                      ? 'bg-forest text-ivory shadow-xs'
+                      : 'text-ink/80 hover:text-forest-deep',
+                  )}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
@@ -237,11 +251,19 @@ export function SiteHeader() {
                   G
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-ink">Guest</p>
-                  <p className="truncate text-xs text-muted-foreground">Not signed in · demo</p>
+                  <p className="truncate text-sm font-semibold text-ink">{profile.displayName}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {REGION_META[effectiveThemeRegion].name} UI · local demo
+                  </p>
                 </div>
               </div>
               <DropdownMenuSeparator />
+              <DropdownMenuItem render={<Link href="/profile" />} className="cursor-pointer rounded-lg px-2.5 py-2 focus:bg-leaf">
+                <User className="size-4" aria-hidden="true" /> Profile &amp; regional theme
+              </DropdownMenuItem>
+              <DropdownMenuItem render={<Link href="/moderator" />} className="cursor-pointer rounded-lg px-2.5 py-2 focus:bg-leaf">
+                <ShieldCheck className="size-4" aria-hidden="true" /> Moderation queue
+              </DropdownMenuItem>
               <DropdownMenuItem render={<Link href="/saved" />} className="cursor-pointer rounded-lg px-2.5 py-2 focus:bg-leaf">
                 <Bookmark className="size-4" aria-hidden="true" /> Saved places
               </DropdownMenuItem>
@@ -286,6 +308,38 @@ export function SiteHeader() {
             <Logo />
           </SheetHeader>
           <nav aria-label="Mobile" className="scroll-slim flex-1 overflow-y-auto px-4 py-4">
+            <div className="mb-4 rounded-2xl border border-border/70 bg-sand/50 p-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                Regional UI
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {(
+                  [
+                    ['kerala', 'Kerala'],
+                    ['uttar-pradesh', 'Uttar Pradesh'],
+                  ] as const
+                ).map(([regionId, label]) => {
+                  const selected = effectiveThemeRegion === regionId
+                  return (
+                    <button
+                      key={regionId}
+                      type="button"
+                      onClick={() => switchRegionalUI(regionId)}
+                      aria-pressed={selected}
+                      className={cn(
+                        'rounded-xl px-3 py-2 text-xs font-semibold transition',
+                        selected
+                          ? 'bg-forest text-ivory'
+                          : 'border border-border bg-card text-ink',
+                      )}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
             <div className="flex flex-col gap-1">
               {[...NAV_LINKS, ...NAV_LINKS_END].map((item) => {
                 const active = isActive(pathname, item.href)
@@ -311,58 +365,29 @@ export function SiteHeader() {
               Features
             </p>
             <div className="flex flex-col gap-1">
-              {FEATURES.map((feature) => {
-                const inner = (
-                  <>
-                    <span
-                      className={cn(
-                        'grid size-9 shrink-0 place-items-center rounded-full',
-                        feature.live ? 'bg-forest text-ivory' : 'bg-sand text-gold-deep',
-                      )}
-                    >
-                      <feature.icon className="size-4" aria-hidden="true" />
-                    </span>
-                    <span className="flex-1">
-                      <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                        {feature.label}
-                        <span
-                          className={cn(
-                            'rounded-full px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide',
-                            feature.live ? 'bg-leaf text-forest' : 'bg-sand text-gold-deep',
-                          )}
-                        >
-                          {feature.live ? 'Live' : 'Soon'}
-                        </span>
-                      </span>
-                      <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                        {feature.description}
+              {FEATURES.map((feature) => (
+                <Link
+                  key={feature.label}
+                  href={feature.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-start gap-3 rounded-xl bg-leaf/60 px-3 py-3"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-forest text-ivory">
+                    <feature.icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      {feature.label}
+                      <span className="rounded-full bg-leaf px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-forest">
+                        Live
                       </span>
                     </span>
-                  </>
-                )
-                return feature.live ? (
-                  <Link
-                    key={feature.label}
-                    href={feature.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-start gap-3 rounded-xl bg-leaf/60 px-3 py-3"
-                  >
-                    {inner}
-                  </Link>
-                ) : (
-                  <button
-                    key={feature.label}
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false)
-                      announceSoon(feature.label)
-                    }}
-                    className="flex items-start gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-sand"
-                  >
-                    {inner}
-                  </button>
-                )
-              })}
+                    <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                      {feature.description}
+                    </span>
+                  </span>
+                </Link>
+              ))}
             </div>
           </nav>
           <div className="border-t border-border/70 px-5 py-4">
