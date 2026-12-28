@@ -12,7 +12,7 @@ export interface NavItem {
   href: string | null;
   plannedHref: string;
   status: "active" | FeatureStatus;
-  featureNumber?: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 12 | 14 | 15 | 17;
+  featureNumber?: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
 }
 
 const CORE_NAV_ITEMS: readonly NavItem[] = [
@@ -245,12 +245,12 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["plan"],
     expectedProvenance: "Estimated",
   }),
-  buildPlannedCatalogItem("verified-reviews", {
+  buildCatalogFeatureFromModule("verified-reviews", {
     number: 11,
     id: "verified-reviews",
     title: "Verified Reviews & Trust Score",
     description:
-      "Cross-platform Safar Trust Score breakdown separating verified facts from unverified claims.",
+      "Heuristic review trust signals flagging burst activity, duplicate text, and rating anomalies for human review.",
     categories: ["eat-explore"],
     expectedProvenance: "Verified information / Community reported",
   }),
@@ -263,12 +263,12 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["money-help"],
     expectedProvenance: "Official RBI & Bank Schedules / Needs verification",
   }),
-  buildPlannedCatalogItem("crowd-guide", {
+  buildCatalogFeatureFromModule("crowd-guide", {
     number: 13,
     id: "crowd-guide",
     title: "Crowd & Overtourism Guide",
     description:
-      "Off-peak timing windows and seasonal crowd pressure advisories for forts and town centers.",
+      "Freshness-gated crowd levels and sample-count thresholds separating live data from historical patterns.",
     categories: ["plan"],
     expectedProvenance: "Community reported / Estimated",
   }),
@@ -290,13 +290,13 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["move"],
     expectedProvenance: "Official DGCA CAR / AirSewa / Needs verification",
   }),
-  buildPlannedCatalogItem("accessibility", {
+  buildCatalogFeatureFromModule("accessibility", {
     number: 16,
     id: "accessibility",
     title: "Accessibility Finder",
     description:
-      "Step counts, steep-climb alerts (essential for hill forts), and accessible facility notes.",
-    categories: ["stay-connect"],
+      "17 mobility, vision, hearing, and sensory accessibility criteria with explicit verification status badges.",
+    categories: ["safety-health", "stay-connect"],
     expectedProvenance: "Needs verification",
   }),
   buildCatalogFeatureFromModule("travel-insurance", {
@@ -308,21 +308,21 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["safety-health"],
     expectedProvenance: "Official Policy Wordings & IRDAI / Needs verification",
   }),
-  buildPlannedCatalogItem("solo-companions", {
+  buildCatalogFeatureFromModule("solo-companions", {
     number: 18,
     id: "solo-companions",
     title: "Solo Traveler Companions",
     description:
-      "Opt-in verified heritage walk groups and check-in safety guidelines for solo travelers.",
+      "Age-aware safety gate for opt-in adult companion discovery with strict minor protection.",
     categories: ["safety-health"],
     expectedProvenance: "Needs verification",
   }),
-  buildPlannedCatalogItem("local-transport", {
+  buildCatalogFeatureFromModule("local-transport", {
     number: 19,
     id: "local-transport",
     title: "Local Transport & Navigation",
     description:
-      "State bus, suburban rail, ferry, and last-mile transport context with offline fallbacks.",
+      "Accessible local transit route planner across 8 modes with live vs. schedule/demo provenance.",
     categories: ["move"],
     expectedProvenance: "Official source / Community reported",
   }),

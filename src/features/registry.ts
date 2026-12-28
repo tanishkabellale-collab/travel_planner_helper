@@ -1,13 +1,18 @@
 import type { FeatureDefinition, FeatureSlug } from "@/types";
+import { accessibilityFeature } from "./accessibility";
 import { connectivityFeature } from "./connectivity";
+import { crowdGuideFeature } from "./crowd-guide";
 import { currencyHelperFeature } from "./currency-helper";
 import { flightAssistFeature } from "./flight-assist";
 import { languageHelperFeature } from "./language-helper";
+import { localTransportFeature } from "./local-transport";
 import { localPicksFeature } from "./localpicks";
 import { menuLensFeature } from "./menulens";
 import { powerMapFeature } from "./powermap";
+import { soloCompanionsFeature } from "./solo-companions";
 import { travelInsuranceFeature } from "./travel-insurance";
 import { verifiedCareFeature } from "./verified-care";
+import { verifiedReviewsFeature } from "./verified-reviews";
 import { visaCheckerFeature } from "./visa-checker";
 import { womenSafetyFeature } from "./women-safety";
 
@@ -23,10 +28,15 @@ export const FEATURE_MODULES: readonly FeatureDefinition[] = [
   menuLensFeature,
   localPicksFeature,
   languageHelperFeature,
+  verifiedReviewsFeature,
   currencyHelperFeature,
+  crowdGuideFeature,
   visaCheckerFeature,
   flightAssistFeature,
+  accessibilityFeature,
   travelInsuranceFeature,
+  soloCompanionsFeature,
+  localTransportFeature,
 ];
 
 export function getFeatureBySlug(slug: FeatureSlug): FeatureDefinition | undefined {

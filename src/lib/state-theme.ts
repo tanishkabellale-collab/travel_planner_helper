@@ -93,8 +93,8 @@ export const STATE_THEMES: readonly StateThemeConfig[] = [
     eyebrow: "KERALA · BACKWATERS · COASTAL HERITAGE",
     accentHex: "#C49A3A",
     forestHex: "#143326",
-    isLiveTheme: false,
-    statusLabel: "Theme Ready · Coming Soon",
+    isLiveTheme: true,
+    statusLabel: "Active State Identity",
     heritageSummary: "Backwater canals, spice hills, and coastal towns.",
   },
   {
@@ -103,8 +103,8 @@ export const STATE_THEMES: readonly StateThemeConfig[] = [
     eyebrow: "UTTAR PRADESH · HERITAGE ARCHITECTURE",
     accentHex: "#8C2F39",
     forestHex: "#2B211E",
-    isLiveTheme: false,
-    statusLabel: "Theme Ready · Coming Soon",
+    isLiveTheme: true,
+    statusLabel: "Active State Identity",
     heritageSummary: "Historic riverfronts, stonework monuments, and sacred circuits.",
   },
   {

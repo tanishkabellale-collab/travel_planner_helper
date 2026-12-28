@@ -69,11 +69,11 @@ describe("Safar Go State Themes (Maharashtra & Assam) & 20-Feature Navigation Re
     assert.equal(planLocal.linkedModuleSlug, "localpicks");
   });
 
-  it("marks features #1, #2, #3, #4, #5, #6, #9, #12, #14, #15, and #17 as live and routes remaining 9 features to Coming Soon previews", () => {
+  it("marks all 16 integrated features as live and routes remaining 4 features to Coming Soon previews", () => {
     const liveNumbers = CATALOG_FEATURES.filter((f) => f.isAvailable)
       .map((f) => f.number)
       .sort((a, b) => a - b);
-    assert.deepEqual(liveNumbers, [1, 2, 3, 4, 5, 6, 9, 12, 14, 15, 17]);
+    assert.deepEqual(liveNumbers, [1, 2, 3, 4, 5, 6, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
 
     const womenSafety = getCatalogFeaturesByCategory("safety-health").find((f) => f.number === 2);
     assert.ok(womenSafety);
@@ -103,7 +103,7 @@ describe("Safar Go State Themes (Maharashtra & Assam) & 20-Feature Navigation Re
     assert.equal(travelInsurance.linkedModuleSlug, "travel-insurance");
 
     const previewItems = CATALOG_FEATURES.filter((f) => !f.isAvailable);
-    assert.equal(previewItems.length, 9);
+    assert.equal(previewItems.length, 4);
     for (const item of previewItems) {
       assert.ok(item.previewSlug);
       const resolved = getPreviewFeatureBySlug(item.previewSlug);

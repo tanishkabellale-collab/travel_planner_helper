@@ -28,6 +28,14 @@ const VERIFIED_STATE_IMAGES: Partial<Record<SupportedStateId, { src: string; alt
     src: "/images/states/assam-brahmaputra-sunrise.jpg",
     alt: "Calm sunrise reflection over the Brahmaputra river in Assam",
   },
+  kerala: {
+    src: "/images/kerala/alappuzha-houseboat.jpg",
+    alt: "Traditional houseboat gliding across the calm backwaters of Alappuzha, Kerala",
+  },
+  "uttar-pradesh": {
+    src: "/images/uttar-pradesh/taj-mahal-agra.jpg",
+    alt: "Taj Mahal in Agra, Uttar Pradesh under soft daylight",
+  },
 };
 
 const STATE_MONOGRAM: Record<SupportedStateId, string> = {
@@ -305,12 +313,12 @@ export function NationalHomepage() {
                 Every tool you need for the journey
               </h2>
               <p className="text-sm text-[#524D45] sm:text-base">
-                11 features are live today and 9 are on the roadmap as Coming Soon previews.
+                16 features are live today and 4 are on the roadmap as Coming Soon previews.
               </p>
             </div>
             <div className="flex gap-2">
-              <Badge variant="success">11 Live</Badge>
-              <Badge variant="muted">9 Coming Soon</Badge>
+              <Badge variant="success">16 Live</Badge>
+              <Badge variant="muted">4 Coming Soon</Badge>
             </div>
           </div>
 

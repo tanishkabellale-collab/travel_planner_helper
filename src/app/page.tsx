@@ -3,10 +3,12 @@ import { AssamRiverStorySection } from "@/components/landing/AssamRiverStorySect
 import { CategoryExplorerSection } from "@/components/landing/CategoryExplorerSection";
 import { DiscoverMaharashtraSection } from "@/components/landing/DiscoverMaharashtraSection";
 import { HelpNowSection } from "@/components/landing/HelpNowSection";
+import { KeralaHero } from "@/components/landing/KeralaHero";
 import { MaharashtraHero } from "@/components/landing/MaharashtraHero";
 import { NationalHomepage } from "@/components/landing/NationalHomepage";
 import { ScaffoldedStateBanner } from "@/components/landing/ScaffoldedStateBanner";
 import { TrustPhilosophySection } from "@/components/landing/TrustPhilosophySection";
+import { UttarPradeshHero } from "@/components/landing/UttarPradeshHero";
 import { AppShell } from "@/components/layout/AppShell";
 import { LinkButton } from "@/components/ui/Button";
 import { resolveEffectiveState } from "@/lib/state-server";
@@ -61,6 +63,20 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <>
           <MaharashtraHero userEmail={userEmail} />
           <DiscoverMaharashtraSection key={explicitState} stateId={explicitState} />
+          <CategoryExplorerSection />
+          <TrustPhilosophySection />
+          <HelpNowSection />
+        </>
+      ) : explicitState === "kerala" ? (
+        <>
+          <KeralaHero userEmail={userEmail} />
+          <CategoryExplorerSection />
+          <TrustPhilosophySection />
+          <HelpNowSection />
+        </>
+      ) : explicitState === "uttar-pradesh" ? (
+        <>
+          <UttarPradeshHero userEmail={userEmail} />
           <CategoryExplorerSection />
           <TrustPhilosophySection />
           <HelpNowSection />

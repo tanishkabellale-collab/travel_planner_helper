@@ -61,16 +61,21 @@ export type FeatureSlug =
   | "menulens"
   | "localpicks"
   | "language-helper"
+  | "verified-reviews"
   | "currency-helper"
+  | "crowd-guide"
   | "visa-checker"
   | "flight-assist"
-  | "travel-insurance";
+  | "accessibility"
+  | "travel-insurance"
+  | "solo-companions"
+  | "local-transport";
 
 export type FeatureStatus = "planned" | "in-progress" | "active";
 
 export interface FeatureDefinition {
   slug: FeatureSlug;
-  number: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 12 | 14 | 15 | 17;
+  number: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
   name: string;
   shortLabel: string;
   description: string;
