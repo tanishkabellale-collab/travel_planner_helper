@@ -14,7 +14,7 @@ import {
 } from 'react'
 import { CheckCircle2, Info, TriangleAlert, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { getPlace } from '@/lib/places'
+import { getPlaceBySlug as getPlace } from '@/lib/data/places'
 import { parseState, type PersistedState } from '@/lib/storage'
 import type { ReportSubmission, Trip } from '@/lib/types'
 

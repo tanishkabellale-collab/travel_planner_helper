@@ -1,4 +1,4 @@
-import { getPlace } from './places'
+import { getPlaceBySlug } from './data/places'
 import type { ReportSubmission, Trip } from './types'
 
 export interface PersistedState {
@@ -13,7 +13,7 @@ type Loose = Record<string, unknown>
 const isObject = (value: unknown): value is Loose => typeof value === 'object' && value !== null
 const text = (value: unknown, fallback = '') => (typeof value === 'string' ? value : fallback)
 const slugs = (value: unknown): string[] =>
-  Array.isArray(value) ? [...new Set(value.filter((v): v is string => typeof v === 'string' && Boolean(getPlace(v))))] : []
+  Array.isArray(value) ? [...new Set(value.filter((v): v is string => typeof v === 'string' && Boolean(getPlaceBySlug(v))))] : []
 
 /** Turns whatever is in browser storage into safe state, dropping broken items. */
 export function parseState(raw: string | null, fallback: PersistedState): PersistedState | null {
@@ -39,7 +39,7 @@ export function parseState(raw: string | null, fallback: PersistedState): Persis
   const reports = Array.isArray(data.reports)
     ? data.reports
         .filter(isObject)
-        .filter((r) => typeof r.id === 'string' && typeof r.placeSlug === 'string' && Boolean(getPlace(r.placeSlug)))
+        .filter((r) => typeof r.id === 'string' && typeof r.placeSlug === 'string' && Boolean(getPlaceBySlug(r.placeSlug)))
         .map((r) => ({
           id: text(r.id),
           reference: text(r.reference),
