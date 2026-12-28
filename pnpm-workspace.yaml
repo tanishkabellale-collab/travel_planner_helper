@@ -1,0 +1,12 @@
+pmOnFail: ignore
+
+minimumReleaseAgeExclude:
+  - '@next/*'
+  - next
+
+# Security patches for transitive packages (checked with `pnpm audit`).
+overrides:
+  'cross-spawn@<7.1.1': '^7.1.1'
+  'zod@<4.6.6': '^4.6.6'
+  'semver@<6.3.2': '^6.3.2'
+  'semver@>=7.0.0 <7.8.6': '^7.8.6'
