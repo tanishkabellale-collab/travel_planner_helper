@@ -10,18 +10,18 @@
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ivory: #fffef8;
-  --color-paper: #fffdf5;
-  --color-forest: #356b4a;
-  --color-forest-deep: #244b36;
-  --color-forest-night: #142a1c;
-  --color-gold: #c69b55;
-  --color-gold-soft: #f0e2c8;
-  --color-gold-deep: #76571f;
-  --color-leaf: #eaf1e9;
-  --color-sand: #f4efe3;
-  --color-ink: #26352c;
-  --color-ink-soft: #55665a;
+  --color-ivory: var(--region-ivory);
+  --color-paper: var(--region-paper);
+  --color-forest: var(--region-forest);
+  --color-forest-deep: var(--region-forest-deep);
+  --color-forest-night: var(--region-forest-night);
+  --color-gold: var(--region-gold);
+  --color-gold-soft: var(--region-gold-soft);
+  --color-gold-deep: var(--region-gold-deep);
+  --color-leaf: var(--region-leaf);
+  --color-sand: var(--region-sand);
+  --color-ink: var(--region-ink);
+  --color-ink-soft: var(--region-ink-soft);
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -66,6 +66,19 @@
 
 :root {
   color-scheme: light;
+  --region-ivory: #fffef8;
+  --region-paper: #fffdf5;
+  --region-forest: #356b4a;
+  --region-forest-deep: #244b36;
+  --region-forest-night: #142a1c;
+  --region-gold: #c69b55;
+  --region-gold-soft: #f0e2c8;
+  --region-gold-deep: #76571f;
+  --region-leaf: #eaf1e9;
+  --region-sand: #f4efe3;
+  --region-ink: #26352c;
+  --region-ink-soft: #55665a;
+
   --background: #fffef8;
   --foreground: #26352c;
   --card: #fffefb;
@@ -98,6 +111,48 @@
   --sidebar-accent-foreground: #244b36;
   --sidebar-border: #e3dccb;
   --sidebar-ring: #356b4a;
+}
+
+/* Uttar Pradesh Regional Theme (Ivory #FFFCF4, Terracotta #B65D43, Deep Red #7C3035, Gold #C49A52, Soft Cream #F2E9D9, Warm Blush #F1E2D9, Text #392D29) */
+[data-region='uttar-pradesh'] {
+  --region-ivory: #fffcf4;
+  --region-paper: #fffaf0;
+  --region-forest: #b65d43;
+  --region-forest-deep: #7c3035;
+  --region-forest-night: #4a1a1d;
+  --region-gold: #c49a52;
+  --region-gold-soft: #f2e9d9;
+  --region-gold-deep: #7a581f;
+  --region-leaf: #f1e2d9;
+  --region-sand: #f2e9d9;
+  --region-ink: #392d29;
+  --region-ink-soft: #644d49;
+
+  --background: #fffcf4;
+  --foreground: #392d29;
+  --card: #fffdf8;
+  --card-foreground: #392d29;
+  --popover: #fffcf4;
+  --popover-foreground: #392d29;
+  --primary: #b65d43;
+  --primary-foreground: #fffcf4;
+  --secondary: #f1e2d9;
+  --secondary-foreground: #7c3035;
+  --muted: #f2e9d9;
+  --muted-foreground: #644d49;
+  --accent: #f1e2d9;
+  --accent-foreground: #7c3035;
+  --border: #e7d8cc;
+  --input: #dac7b9;
+  --ring: #b65d43;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #392d29;
+  --sidebar-primary: #b65d43;
+  --sidebar-primary-foreground: #fffcf4;
+  --sidebar-accent: #f1e2d9;
+  --sidebar-accent-foreground: #7c3035;
+  --sidebar-border: #e7d8cc;
+  --sidebar-ring: #b65d43;
 }
 
 @layer base {
