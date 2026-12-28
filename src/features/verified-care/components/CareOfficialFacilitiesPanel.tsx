@@ -139,12 +139,15 @@ export function CareOfficialFacilitiesPanel() {
                   <p className="text-xs leading-relaxed text-text-muted">{facility.address}</p>
                 ) : null}
                 <p className="text-[11px] text-text-subtle">
-                  Phone: {facility.contactPhone ?? "Not verified"} · Emergency:{" "}
+                  Phone: {facility.contactPhone ?? "Information unavailable"} · Emergency:{" "}
                   {facility.emergencyAvailable === null
-                    ? "Check hospital directly"
+                    ? "Information unavailable"
                     : facility.emergencyAvailable
                       ? "Available"
                       : "Not available"}
+                </p>
+                <p className="text-[11px] text-text-subtle">
+                  Doctors, fees, appointment slots &amp; reviews: Information unavailable
                 </p>
               </div>
 

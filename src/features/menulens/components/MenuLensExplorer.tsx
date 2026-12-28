@@ -68,7 +68,7 @@ export function MenuLensExplorer({
     message: "Checking IndexedDB offline cache...",
   });
 
-  const [activeTab, setActiveTab] = useState<ExplorerTab>("demo");
+  const [activeTab, setActiveTab] = useState<ExplorerTab>("scan");
   const [selectedMenuId, setSelectedMenuId] = useState<number>(initialCatalog?.menus[0]?.id ?? 1);
   const [searchQuery, setSearchQuery] = useState("");
   const [displayLanguage, setDisplayLanguage] = useState<TranslationLanguage>("en");
@@ -306,10 +306,10 @@ export function MenuLensExplorer({
               <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Menu Lens tools">
                 {(
                   [
-                    { id: "demo", label: "Demo Menus (A / B / C)" },
                     { id: "scan", label: "Scan / Upload Menu" },
-                    { id: "dishes", label: `Curated Dishes (${catalog.dishes.length})` },
                     { id: "phrases", label: `Staff Questions (${catalog.staffPhrases.length})` },
+                    { id: "dishes", label: `Curated Dishes (${catalog.dishes.length})` },
+                    { id: "demo", label: "Demo Simulator (Menus A/B/C)" },
                   ] as const
                 ).map((tab) => {
                   const active = activeTab === tab.id;

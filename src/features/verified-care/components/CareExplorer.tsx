@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
+import { DemoSimulatorDisclosure } from "@/components/ui/DemoSimulatorDisclosure";
 import { ListIcon, MapIcon } from "@/components/ui/Icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews";
 import { CareCompareDrawer } from "@/features/verified-care/components/CareCompareDrawer";
@@ -338,170 +339,177 @@ export function CareExplorer({ initialData, initialError }: CareExplorerProps) {
 
   return (
     <div className="space-y-6">
-      <CareSafetyBanner
-        demoAnchorDate={initialData.demoAnchorDate}
-        timezone={initialData.timezone}
-      />
-
       <CareOfficialFacilitiesPanel />
 
-      <CareFilters
-        query={query}
-        onQueryChange={setQuery}
-        specialties={specialties}
-        specialtySlug={specialtySlug}
-        onSpecialtyChange={setSpecialtySlug}
-        areaId={areaId}
-        onAreaChange={handleAreaChange}
-        usingCustomGeo={usingCustomGeo}
-        onRequestBrowserLocation={handleRequestBrowserLocation}
-        radius={radius}
-        onRadiusChange={setRadius}
-        budgetInput={budgetInput}
-        onBudgetInputChange={setBudgetInput}
-        includeUnknownFees={includeUnknownFees}
-        onIncludeUnknownFeesChange={setIncludeUnknownFees}
-        dayOffset={dayOffset}
-        onDayOffsetChange={setDayOffset}
-        timeSlot={timeSlot}
-        onTimeSlotChange={setTimeSlot}
-        verificationFilter={verificationFilter}
-        onVerificationFilterChange={setVerificationFilter}
-        totalCount={results.length}
-        onResetFilters={handleResetFilters}
-      />
-
-      {budgetInput.trim() !== "" && (excludedOverBudgetCount > 0 || excludedUnknownFeeCount > 0) ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-subtle bg-surface-elevated px-4 py-2.5 text-xs text-text-muted">
-          <span>
-            Budget filter active (max INR {budgetInput}): excluded{" "}
-            <strong className="text-text-primary">{excludedOverBudgetCount}</strong> over-budget and{" "}
-            <strong className="text-text-primary">{excludedUnknownFeeCount}</strong>{" "}
-            incomplete/unknown fee profiles.
-          </span>
-          <Badge variant="navy">Spatial: {spatialEngine}</Badge>
-        </div>
-      ) : null}
-
-      <CareCompareDrawer
-        providers={comparedProviders}
-        onRemove={(id) => setCompareIds((prev) => prev.filter((item) => item !== id))}
-        onClear={() => setCompareIds([])}
-      />
-
-      <div className="flex items-center justify-between gap-3 lg:hidden">
-        <span className="font-mono text-xs text-text-muted">
-          {results.length} matching {results.length === 1 ? "profile" : "profiles"}
-        </span>
-
-        <div className="inline-flex rounded-xl border border-border-subtle bg-surface-elevated p-1">
-          <button
-            type="button"
-            onClick={() => setMobileView("list")}
-            aria-pressed={mobileView === "list"}
-            className={[
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
-              mobileView === "list"
-                ? "bg-accent text-white"
-                : "text-text-muted hover:text-text-primary",
-            ].join(" ")}
-          >
-            <ListIcon className="h-3.5 w-3.5" />
-            <span>List</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileView("map")}
-            aria-pressed={mobileView === "map"}
-            className={[
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
-              mobileView === "map"
-                ? "bg-accent text-white"
-                : "text-text-muted hover:text-text-primary",
-            ].join(" ")}
-          >
-            <MapIcon className="h-3.5 w-3.5" />
-            <span>Map</span>
-          </button>
-        </div>
-      </div>
-
-      {error ? (
-        <ErrorState
-          title="Verified Care directory unavailable"
-          message={error}
-          onRetry={() =>
-            void fetchProviders({
-              query,
-              specialtySlug,
-              areaId,
-              usingCustomGeo,
-              coords: originCoords,
-              radius,
-              budgetInput,
-              includeUnknownFees,
-              dayOffset,
-              timeSlot,
-              verificationFilter,
-            })
-          }
+      <DemoSimulatorDisclosure
+        title="Demo Simulator: Synthetic Doctors, Fees, Slots & Reviews"
+        description="Verified doctors, consultation fees, live appointment slots, and patient reviews are unavailable from open government directories. Expand only to preview the simulated ranking and fee-breakdown prototype."
+      >
+        <CareSafetyBanner
+          demoAnchorDate={initialData.demoAnchorDate}
+          timezone={initialData.timezone}
         />
-      ) : null}
 
-      {!error ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div
-            className={["lg:col-span-5", mobileView === "list" ? "hidden lg:block" : "block"].join(
-              " ",
-            )}
-          >
-            <div className="lg:sticky lg:top-20">
-              <CareMapCanvas
-                providers={results}
-                originLat={originCoords.lat}
-                originLng={originCoords.lng}
-                selectedId={selectedId}
-                onSelect={(id) => {
-                  setSelectedId(id);
-                  setMobileView("list");
-                }}
-              />
+        <CareFilters
+          query={query}
+          onQueryChange={setQuery}
+          specialties={specialties}
+          specialtySlug={specialtySlug}
+          onSpecialtyChange={setSpecialtySlug}
+          areaId={areaId}
+          onAreaChange={handleAreaChange}
+          usingCustomGeo={usingCustomGeo}
+          onRequestBrowserLocation={handleRequestBrowserLocation}
+          radius={radius}
+          onRadiusChange={setRadius}
+          budgetInput={budgetInput}
+          onBudgetInputChange={setBudgetInput}
+          includeUnknownFees={includeUnknownFees}
+          onIncludeUnknownFeesChange={setIncludeUnknownFees}
+          dayOffset={dayOffset}
+          onDayOffsetChange={setDayOffset}
+          timeSlot={timeSlot}
+          onTimeSlotChange={setTimeSlot}
+          verificationFilter={verificationFilter}
+          onVerificationFilterChange={setVerificationFilter}
+          totalCount={results.length}
+          onResetFilters={handleResetFilters}
+        />
+
+        {budgetInput.trim() !== "" &&
+        (excludedOverBudgetCount > 0 || excludedUnknownFeeCount > 0) ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-subtle bg-surface-elevated px-4 py-2.5 text-xs text-text-muted">
+            <span>
+              Budget filter active (max INR {budgetInput}): excluded{" "}
+              <strong className="text-text-primary">{excludedOverBudgetCount}</strong> over-budget
+              and <strong className="text-text-primary">{excludedUnknownFeeCount}</strong>{" "}
+              incomplete/unknown fee profiles.
+            </span>
+            <Badge variant="navy">Spatial: {spatialEngine}</Badge>
+          </div>
+        ) : null}
+
+        <CareCompareDrawer
+          providers={comparedProviders}
+          onRemove={(id) => setCompareIds((prev) => prev.filter((item) => item !== id))}
+          onClear={() => setCompareIds([])}
+        />
+
+        <div className="flex items-center justify-between gap-3 lg:hidden">
+          <span className="font-mono text-xs text-text-muted">
+            {results.length} matching {results.length === 1 ? "profile" : "profiles"}
+          </span>
+
+          <div className="inline-flex rounded-xl border border-border-subtle bg-surface-elevated p-1">
+            <button
+              type="button"
+              onClick={() => setMobileView("list")}
+              aria-pressed={mobileView === "list"}
+              className={[
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
+                mobileView === "list"
+                  ? "bg-accent text-white"
+                  : "text-text-muted hover:text-text-primary",
+              ].join(" ")}
+            >
+              <ListIcon className="h-3.5 w-3.5" />
+              <span>List</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileView("map")}
+              aria-pressed={mobileView === "map"}
+              className={[
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
+                mobileView === "map"
+                  ? "bg-accent text-white"
+                  : "text-text-muted hover:text-text-primary",
+              ].join(" ")}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              <span>Map</span>
+            </button>
+          </div>
+        </div>
+
+        {error ? (
+          <ErrorState
+            title="Verified Care directory unavailable"
+            message={error}
+            onRetry={() =>
+              void fetchProviders({
+                query,
+                specialtySlug,
+                areaId,
+                usingCustomGeo,
+                coords: originCoords,
+                radius,
+                budgetInput,
+                includeUnknownFees,
+                dayOffset,
+                timeSlot,
+                verificationFilter,
+              })
+            }
+          />
+        ) : null}
+
+        {!error ? (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div
+              className={[
+                "lg:col-span-5",
+                mobileView === "list" ? "hidden lg:block" : "block",
+              ].join(" ")}
+            >
+              <div className="lg:sticky lg:top-20">
+                <CareMapCanvas
+                  providers={results}
+                  originLat={originCoords.lat}
+                  originLng={originCoords.lng}
+                  selectedId={selectedId}
+                  onSelect={(id) => {
+                    setSelectedId(id);
+                    setMobileView("list");
+                  }}
+                />
+              </div>
+            </div>
+
+            <div
+              className={["lg:col-span-7", mobileView === "map" ? "hidden lg:block" : "block"].join(
+                " ",
+              )}
+            >
+              {isLoading ? (
+                <LoadingState label="Recalculating Verified Care ranking" rows={5} />
+              ) : results.length === 0 ? (
+                <EmptyState
+                  title="No simulated doctors match your current filters"
+                  description="Try expanding your distance radius, increasing your INR budget cap, clearing the slot time filter, or resetting specialty filters."
+                  actionLabel="Reset Filters & Show Results"
+                  onAction={handleResetFilters}
+                />
+              ) : (
+                <div className="space-y-4">
+                  {results.map((provider) => (
+                    <CareProviderCard
+                      key={provider.id}
+                      provider={provider}
+                      isSelected={provider.id === selectedId}
+                      isCompared={compareIds.includes(provider.id)}
+                      canAddCompare={compareIds.length < 3}
+                      onSelect={(id) => setSelectedId(id)}
+                      onToggleCompare={handleToggleCompare}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-
-          <div
-            className={["lg:col-span-7", mobileView === "map" ? "hidden lg:block" : "block"].join(
-              " ",
-            )}
-          >
-            {isLoading ? (
-              <LoadingState label="Recalculating Verified Care ranking" rows={5} />
-            ) : results.length === 0 ? (
-              <EmptyState
-                title="No simulated doctors match your current filters"
-                description="Try expanding your distance radius, increasing your INR budget cap, clearing the slot time filter, or resetting specialty filters."
-                actionLabel="Reset Filters & Show Results"
-                onAction={handleResetFilters}
-              />
-            ) : (
-              <div className="space-y-4">
-                {results.map((provider) => (
-                  <CareProviderCard
-                    key={provider.id}
-                    provider={provider}
-                    isSelected={provider.id === selectedId}
-                    isCompared={compareIds.includes(provider.id)}
-                    canAddCompare={compareIds.length < 3}
-                    onSelect={(id) => setSelectedId(id)}
-                    onToggleCompare={handleToggleCompare}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      ) : null}
+        ) : null}
+      </DemoSimulatorDisclosure>
     </div>
   );
 }
