@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import { useApp } from '@/components/app-provider'
 import { StatusBadge } from '@/components/status-badge'
-import { PLACES, getPlace } from '@/lib/places'
+import { ALL_PLACES as PLACES, getPlaceBySlug as getPlace } from '@/lib/data/places'
 import { reportTypeLabel } from '@/lib/accessibility'
 import type { ReportSubmission, ReportType } from '@/lib/types'
 import { cn } from '@/lib/utils'

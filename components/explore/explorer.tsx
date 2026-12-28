@@ -21,6 +21,7 @@ import { AssistantChat, type AssistantSeed } from '@/components/assistant/assist
 import { CategoryCards } from '@/components/category-cards'
 import { FilterPanel } from '@/components/explore/filter-panel'
 import { PlaceCard } from '@/components/place-card'
+import { useRegion } from '@/components/region-provider'
 import { SearchBar, type SearchSubmitValue } from '@/components/search-bar'
 import { STATUS_DOT } from '@/components/status-badge'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
@@ -34,8 +35,8 @@ import {
   SORT_OPTIONS,
   STATUS_META,
 } from '@/lib/accessibility'
-import { PLACES } from '@/lib/places'
-import type { AccessibilityStatus, CategoryId, Place, SortId } from '@/lib/types'
+import { ALL_PLACES } from '@/lib/data/places'
+import type { AccessibilityStatus, CategoryId, Place, RegionId, SortId } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const MapView = dynamic(() => import('./map-view'), {
@@ -63,8 +64,24 @@ function parseNear(value: string | null): { lat: number; lng: number } | null {
   return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
 }
 
-function findPlaces(query: string, category: CategoryId | 'all', filterKey: string, sort: SortId, nearParam: string | null) {
-  const base = filterPlaces(PLACES, { query, category, filters: filterKey ? filterKey.split(',') : [], sort })
+function findPlaces(
+  query: string,
+  category: CategoryId | 'all',
+  filterKey: string,
+  sort: SortId,
+  nearParam: string | null,
+  region: RegionId | 'all',
+) {
+  const regionPool =
+    region === 'all'
+      ? ALL_PLACES
+      : ALL_PLACES.filter((p) => (p.regionId ?? 'kerala') === region)
+  const base = filterPlaces(regionPool, {
+    query,
+    category,
+    filters: filterKey ? filterKey.split(',') : [],
+    sort,
+  })
   const near = parseNear(nearParam)
   if (!near || sort !== 'relevant') return base
   return [...base].sort((a, b) => distanceKm(near, a.coords) - distanceKm(near, b.coords))
@@ -73,8 +90,14 @@ function findPlaces(query: string, category: CategoryId | 'all', filterKey: stri
 export function Explorer() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const { activeDestinationState, setActiveDestinationState } = useRegion()
 
   // Search state lives in the address, so Back and header links behave.
+  const rawRegion = searchParams.get('region')
+  const region: RegionId | 'all' =
+    rawRegion === 'kerala' || rawRegion === 'uttar-pradesh' || rawRegion === 'all'
+      ? rawRegion
+      : activeDestinationState
   const query = searchParams.get('q') ?? ''
   const rawCategory = searchParams.get('category')
   const category: CategoryId | 'all' = CATEGORIES.some((item) => item.id === rawCategory)
@@ -153,10 +176,14 @@ export function Explorer() {
   }
 
   const filterKey = filters.join()
-  const results = findPlaces(query, category, filterKey, sort, nearParam)
+  const results = findPlaces(query, category, filterKey, sort, nearParam, region)
 
+  const regionTotal =
+    region === 'all'
+      ? ALL_PLACES.length
+      : ALL_PLACES.filter((p) => (p.regionId ?? 'kerala') === region).length
   const near = parseNear(nearParam)
-  const outsideKerala = near !== null && Math.min(...PLACES.map((place) => distanceKm(near, place.coords))) > 200
+  const outsideKerala = near !== null && Math.min(...ALL_PLACES.map((place) => distanceKm(near, place.coords))) > 200
 
   const activeFilterLabels = filters
     .filter((key) => ALL_FILTER_KEYS.has(key))
@@ -170,15 +197,21 @@ export function Explorer() {
 
   const categoryLabel = category === 'all' ? null : CATEGORIES.find((item) => item.id === category)?.label
   const countText = query.trim()
-    ? `${results.length} of ${PLACES.length} sample places match “${query.trim()}”`
+    ? `${results.length} of ${regionTotal} sample places match “${query.trim()}”`
     : `${results.length} ${results.length === 1 ? 'place' : 'places'} shown`
+
+  const isUPHero = region === 'uttar-pradesh'
 
   return (
     <>
       <section className="relative isolate overflow-hidden bg-forest-night">
         <Image
-          src="/images/kerala/alappuzha-houseboat.jpg"
-          alt="A traditional thatched houseboat gliding through the Alappuzha backwaters, lined with coconut palms"
+          src={isUPHero ? '/images/uttar-pradesh/taj-mahal-agra.jpg' : '/images/kerala/alappuzha-houseboat.jpg'}
+          alt={
+            isUPHero
+              ? 'Taj Mahal reflected in the Charbagh pool in Agra, Uttar Pradesh'
+              : 'A traditional thatched houseboat gliding through the Alappuzha backwaters, lined with coconut palms'
+          }
           fill
           priority
           sizes="100vw"
@@ -197,7 +230,12 @@ export function Explorer() {
           <div className="max-w-3xl text-ivory">
             <p className="eyebrow animate-rise text-gold-soft">
               <span className="h-px w-8 bg-gold" aria-hidden="true" />
-              Accessibility for Travellers · Kerala
+              Accessibility for Travellers ·{' '}
+              {region === 'uttar-pradesh'
+                ? 'Uttar Pradesh'
+                : region === 'kerala'
+                  ? 'Kerala'
+                  : 'Kerala & Uttar Pradesh'}
             </p>
             <h1
               className="animate-rise mt-5 font-display text-[2.65rem] leading-[1.04] font-semibold tracking-[-0.02em] text-balance sm:text-6xl lg:text-[4.1rem]"
@@ -222,7 +260,40 @@ export function Explorer() {
                 <Info className="size-3.5" aria-hidden="true" />
                 Demonstration data · sample records only
               </span>
-              <span>{PLACES.length} places across Kerala</span>
+              <span>
+                {regionTotal} places in{' '}
+                {region === 'uttar-pradesh'
+                  ? 'Uttar Pradesh'
+                  : region === 'kerala'
+                    ? 'Kerala'
+                    : 'both states'}
+              </span>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {(
+                [
+                  ['kerala', 'Kerala'],
+                  ['uttar-pradesh', 'Uttar Pradesh'],
+                  ['all', 'All states'],
+                ] as const
+              ).map(([rId, label]) => (
+                <button
+                  key={rId}
+                  type="button"
+                  onClick={() => {
+                    setParams({ region: rId })
+                    if (rId !== 'all') setActiveDestinationState(rId)
+                  }}
+                  className={cn(
+                    'rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                    region === rId
+                      ? 'bg-gold text-forest-night'
+                      : 'border border-white/25 bg-white/10 text-ivory hover:bg-white/20',
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -269,7 +340,7 @@ export function Explorer() {
                   onToggle={toggleFilter}
                   onClear={clearFilters}
                   onApply={applyFilters}
-                  places={PLACES}
+                  places={ALL_PLACES}
                   category={category}
                   resultCount={results.length}
                 />
@@ -486,9 +557,9 @@ export function Explorer() {
 
               {results.length > 0 && (
                 <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-                  {PLACES.length} demonstration records across {CATEGORIES.length} categories · Latest
+                  {ALL_PLACES.length} demonstration records across {CATEGORIES.length} categories · Latest
                   sample update {formatUpdated(
-                    [...PLACES].sort((a, b) => b.updated.localeCompare(a.updated))[0].updated,
+                    [...ALL_PLACES].sort((a, b) => b.updated.localeCompare(a.updated))[0].updated,
                   )}{' '}
                   · {category === 'all' ? 'All categories' : CATEGORY_LABEL[category]}
                 </p>
@@ -584,7 +655,7 @@ export function Explorer() {
             onToggle={toggleFilter}
             onClear={clearFilters}
             onApply={applyFilters}
-            places={PLACES}
+            places={ALL_PLACES}
             category={category}
             resultCount={results.length}
           />
