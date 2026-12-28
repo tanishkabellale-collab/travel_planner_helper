@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { AssistantChat, type AssistantSeed } from '@/components/assistant/assistant-chat'
 import { StatusBadge } from '@/components/status-badge'
-import { getPlace } from '@/lib/places'
+import { getPlaceBySlug as getPlace } from '@/lib/data/places'
 
 const CAPABILITIES = [
   {
@@ -58,15 +58,15 @@ export function AssistantPage() {
           <div className="max-w-3xl">
             <p className="eyebrow text-gold-deep">
               <Sparkles className="size-3.5" aria-hidden="true" />
-              AI Travel Assistant · Demonstration
+              Central AI Travel Assistant · Kerala &amp; Uttar Pradesh
             </p>
             <h1 className="mt-3 font-display text-[2.4rem] leading-[1.06] font-semibold tracking-[-0.015em] text-forest-deep text-balance sm:text-5xl">
-              Ask about access before you go.
+              Ask about access, transport, crowds &amp; reviews.
             </h1>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/80">
-              A mock assistant that works only from the sample accessibility records in this
-              prototype. It explains each match, points out missing information and suggests
-              alternatives. No live AI service is connected.
+              One central assistant grounded in Travelerly&apos;s shared records for Kerala and
+              Uttar Pradesh. Uses Google Gemini when configured on the server, or a deterministic
+              grounded fallback — never inventing missing facilities, fares, or live queues.
             </p>
           </div>
         </div>
@@ -86,11 +86,11 @@ export function AssistantPage() {
                 Find places that match your accessibility needs.
               </h2>
               <p className="mt-1 text-xs text-ivory/70">
-                Demo assistant · mock answers from sample records · Kerala only
+                Grounded assistant · Kerala &amp; Uttar Pradesh · Accessibility, Transport, Crowd &amp; Reviews
               </p>
             </div>
             <span className="hidden shrink-0 rounded-full border border-white/20 px-2.5 py-1 text-xs font-bold tracking-[0.14em] text-gold-soft uppercase sm:inline-flex">
-              Mock
+              Grounded
             </span>
           </header>
 
