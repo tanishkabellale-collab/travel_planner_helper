@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type Dispatch, type FormEvent, type SetStateAction } from 'react'
 import { ArrowUp, RotateCcw, Sparkles } from 'lucide-react'
 import { AssistantReplyView } from '@/components/assistant/reply-view'
+import { useRegion } from '@/components/region-provider'
 import { ASSISTANT_INTRO, getAssistantReply } from '@/lib/assistant'
 import { SUGGESTED_PROMPTS } from '@/lib/accessibility'
 import type { AssistantReply, ChatMessage } from '@/lib/types'
@@ -40,12 +41,36 @@ export function AssistantChat({
 }) {
   const own = useState<ChatMessage[]>([])
   const [messages, setMessages] = store ?? own
+  const { activeDestinationState } = useRegion()
   const [input, setInput] = useState('')
   const [thinking, setThinking] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
 
-  function send(text: string) {
+  async function requestAssistantReply(prompt: string): Promise<AssistantReply> {
+    try {
+      const response = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt,
+          region: activeDestinationState,
+          placeSlug: contextPlaceSlug,
+        }),
+      })
+      const data = (await response.json()) as { ok?: boolean; reply?: AssistantReply; error?: string }
+      if (response.ok && data.ok && data.reply) {
+        return data.reply
+      }
+      return {
+        answer: data.error ?? 'The assistant could not process that request.',
+        disclaimer: 'Please try rephrasing your travel question.',
+      }
+    } catch {
+      return getAssistantReply(prompt, { placeSlug: contextPlaceSlug })
+    }
+  }
+
+  async function send(text: string) {
     const prompt = text.trim()
     if (!prompt || thinking) return
     setInput('')
@@ -54,11 +79,9 @@ export function AssistantChat({
       { id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, role: 'user', text: prompt },
     ])
     setThinking(true)
-    timerRef.current = setTimeout(() => {
-      const reply = getAssistantReply(prompt, { placeSlug: contextPlaceSlug })
-      setMessages((current) => [...current, makeReplyMessage(reply)])
-      setThinking(false)
-    }, 650)
+    const reply = await requestAssistantReply(prompt)
+    setMessages((current) => [...current, makeReplyMessage(reply)])
+    setThinking(false)
   }
 
   useEffect(() => {
@@ -71,10 +94,12 @@ export function AssistantChat({
         ? current
         : [...current, { id: seedId, role: 'user', text: prompt }],
     )
+    let cancelled = false
     // Shows the typing indicator for a prompt sent from outside this component.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setThinking(true)
-    const timer = setTimeout(() => {
+    void requestAssistantReply(prompt).then((reply) => {
+      if (cancelled) return
       const replyId = `assistant-${seedId}`
       setMessages((current) =>
         current.some((message) => message.id === replyId)
@@ -84,24 +109,18 @@ export function AssistantChat({
               {
                 id: replyId,
                 role: 'assistant',
-                reply: getAssistantReply(prompt, { placeSlug: contextPlaceSlug }),
+                reply,
               },
             ],
       )
       setThinking(false)
-    }, 650)
-    return () => clearTimeout(timer)
+    })
+    return () => {
+      cancelled = true
+    }
     // The seed nonce identifies one request; each new nonce starts a new answer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seed?.nonce])
-
-  useEffect(() => {
-    return () => {
-      // A reply held by the parent should still arrive after the panel closes.
-      if (!store && timerRef.current) clearTimeout(timerRef.current)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   useEffect(() => {
     const node = scrollRef.current
@@ -195,7 +214,6 @@ export function AssistantChat({
           <button
             type="button"
             onClick={() => {
-              if (timerRef.current) clearTimeout(timerRef.current)
               setThinking(false)
               setMessages([])
             }}
