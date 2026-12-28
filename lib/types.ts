@@ -1,3 +1,11 @@
+export type RegionId = 'kerala' | 'uttar-pradesh'
+
+export type NativeStateOption = RegionId | 'other'
+
+export type ThemePreference = 'auto' | RegionId
+
+export type DataOrigin = 'demo' | 'real' | 'estimate'
+
 export type AccessibilityStatus =
   | 'verified'
   | 'provider'
@@ -64,6 +72,8 @@ export interface PlaceImage {
 
 export interface Place {
   slug: string
+  regionId?: RegionId
+  dataOrigin?: DataOrigin
   name: string
   category: CategoryId
   area: string
@@ -109,6 +119,23 @@ export interface AssistantMatch {
   missing?: string[]
 }
 
+export interface EditableItineraryItem {
+  placeSlug: string
+  placeName: string
+  note: string
+  accessibilityHint: string
+  transportHint: string
+  crowdHint: string
+}
+
+export interface EditableItinerary {
+  title: string
+  regionId: RegionId
+  when: string
+  items: EditableItineraryItem[]
+  sources: string[]
+}
+
 export interface AssistantReply {
   answer: string
   matches?: AssistantMatch[]
@@ -116,6 +143,8 @@ export interface AssistantReply {
   sources?: string[]
   alternatives?: AssistantMatch[]
   followUps?: string[]
+  itinerary?: EditableItinerary
+  providerMode?: 'gemini' | 'grounded-fallback'
   disclaimer: string
 }
 
@@ -136,6 +165,8 @@ export interface Trip {
 
 export type ReportType = 'temporary' | 'update' | 'missing' | 'incorrect'
 
+export type ModerationStatus = 'pending' | 'approved' | 'rejected' | 'needs_clarification'
+
 export interface ReportSubmission {
   id: string
   reference: string
@@ -147,5 +178,219 @@ export interface ReportSubmission {
   photos: string[]
   contributorName: string
   createdAt: number
-  status: 'pending'
+  status: ModerationStatus
+  moderationNotes?: string
+}
+
+// --- Feature 11: Review Trust ---
+export type ReviewSignalType =
+  | 'burst_activity'
+  | 'duplicate_text'
+  | 'rating_anomaly'
+  | 'missing_evidence'
+  | 'repetitive_activity'
+
+export type SignalSeverity = 'low' | 'medium' | 'high'
+
+export interface ReviewTrustSignal {
+  signalType: ReviewSignalType
+  severity: SignalSeverity
+  reason: string
+}
+
+export interface PlaceReview {
+  id: string
+  placeSlug: string
+  authorName: string
+  rating: number
+  title: string
+  body: string
+  visitDate: string | null
+  hasEvidence: boolean
+  visitVerified: boolean
+  moderationStatus: ModerationStatus
+  moderationNotes?: string
+  signals: ReviewTrustSignal[]
+  createdAt: string
+  updatedAt: string
+}
+
+// --- Feature 13: Crowd Intelligence ---
+export type CrowdLevel = 'low' | 'moderate' | 'high' | 'very_high' | 'unknown'
+
+export type CrowdDataType =
+  | 'live_observation'
+  | 'historical_pattern'
+  | 'forecast'
+  | 'community_report'
+  | 'demo_data'
+
+export interface CrowdObservation {
+  id: string
+  placeSlug: string
+  crowdLevel: Exclude<CrowdLevel, 'unknown'>
+  observedAt: string
+  note: string
+  moderationStatus: ModerationStatus
+  moderationNotes?: string
+  createdAt: string
+}
+
+export interface QuieterAlternative {
+  slug: string
+  name: string
+  area: string
+  crowdLevel: CrowdLevel
+  dataType: CrowdDataType
+  reason: string
+}
+
+export interface CrowdSummary {
+  placeSlug: string
+  currentLevel: CrowdLevel
+  dataType: CrowdDataType
+  estimatedWaitMinutes: number | null
+  busyPeriods: string[]
+  quietPeriods: string[]
+  forecastNotes: string
+  sourceLabel: string
+  sampleCount: number
+  lastUpdated: string | null
+  isStale: boolean
+  alternatives: QuieterAlternative[]
+}
+
+// --- Feature 19: Local Transport & Navigation ---
+export type TransportMode =
+  | 'bus'
+  | 'metro'
+  | 'train'
+  | 'ferry'
+  | 'auto_rickshaw'
+  | 'taxi'
+  | 'airport_transfer'
+  | 'walking'
+
+export type TransportInfoType =
+  | 'live_info'
+  | 'published_schedule'
+  | 'estimated_info'
+  | 'community_info'
+  | 'demo_data'
+
+export type RouteAccessibilityStatus =
+  | 'accessible'
+  | 'partial'
+  | 'not_accessible'
+  | 'unknown'
+
+export interface TransportStop {
+  id: string
+  name: string
+  area: string
+  city: string
+  lat: number
+  lng: number
+  accessibilityStatus: RouteAccessibilityStatus
+  stepFree: boolean | null
+  liftAvailable: boolean | null
+  rampAvailable: boolean | null
+  accessibilityNotes: string
+}
+
+export interface TransportSegment {
+  order: number
+  from: TransportStop
+  to: TransportStop
+  mode: TransportMode
+  durationMinutes: number | null
+  walkingMeters: number | null
+  accessibilityStatus: RouteAccessibilityStatus
+  notes: string
+}
+
+export interface TransportOption {
+  id: string
+  regionId: RegionId
+  code: string
+  name: string
+  operatorName: string
+  mode: TransportMode
+  infoType: TransportInfoType
+  origin: TransportStop
+  destination: TransportStop
+  destinationPlaceSlug?: string
+  fareNote: string | null
+  durationMinutes: number | null
+  scheduleNote: string | null
+  paymentMethod: string | null
+  accessibilityStatus: RouteAccessibilityStatus
+  accessibilityLimitations: string
+  officialSource: string
+  lastUpdated: string
+  segments: TransportSegment[]
+}
+
+// --- Feature 18: Solo Traveller Support & Companion Safety ---
+export type AgeGroup = 'unknown' | 'minor' | 'adult'
+
+export type AgeAssuranceStatus = 'unverified' | 'self_declared' | 'moderator_verified'
+
+export interface TravelPreferences {
+  preferredRegion: RegionId | null
+  activities: string[]
+  interests: string[]
+  groupActivityTypes: string[]
+  generalDates: string
+  preferredLanguage: string
+  groupSizePref: 'solo' | 'small_2_4' | 'group_5_plus'
+  accessibilityNotes: string
+  discoverable: boolean
+}
+
+export interface CompanionCandidate {
+  userId: string
+  displayName: string
+  preferredRegion: RegionId | null
+  activities: string[]
+  interests: string[]
+  generalDates: string
+  preferredLanguage: string
+  groupSizePref: string
+}
+
+export interface TravelGroup {
+  id: string
+  regionId: RegionId
+  title: string
+  generalDates: string
+  description: string
+  isFamilySafe: boolean
+  membersCount: number
+  createdAt: string
+}
+
+export interface SafetyReport {
+  id: string
+  targetType: 'user' | 'group' | 'content'
+  targetId: string
+  reason: string
+  details: string
+  moderationStatus: ModerationStatus
+  moderationNotes?: string
+  createdAt: string
+}
+
+// --- Local User Profile ---
+export interface LocalProfile {
+  displayName: string
+  email: string
+  nativeState: NativeStateOption
+  activeDestinationState: RegionId
+  preferredTheme: ThemePreference
+  autoSwitchDestinationTheme: boolean
+  ageGroup: AgeGroup
+  ageAssuranceStatus: AgeAssuranceStatus
+  companionOptIn: boolean
+  createdAt: string
 }

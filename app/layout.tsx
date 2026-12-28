@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Fraunces } from 'next/font/google'
 import './globals.css'
 import { AppProvider } from '@/components/app-provider'
+import { FeatureDataProvider } from '@/components/feature-data-provider'
+import { RegionProvider } from '@/components/region-provider'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 
@@ -21,11 +23,11 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: {
-    default: 'Travelerly — Accessible travel in Kerala, planned with confidence',
+    default: 'Travelerly — Accessible travel in Kerala & Uttar Pradesh',
     template: '%s · Travelerly',
   },
   description:
-    'Explore Kerala with clear, honestly labelled accessibility information for attractions, stays, restaurants, facilities and transport. Feature 16: Accessibility for Travellers.',
+    'Explore Kerala and Uttar Pradesh with clear accessibility information, review trust signals, crowd intelligence, local transport and solo-traveller safety.',
   applicationName: 'Travelerly',
   keywords: [
     'Kerala accessible travel',
@@ -66,11 +68,15 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AppProvider>
-          <SiteHeader />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
+          <RegionProvider>
+            <FeatureDataProvider>
+              <SiteHeader />
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+            </FeatureDataProvider>
+          </RegionProvider>
         </AppProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
