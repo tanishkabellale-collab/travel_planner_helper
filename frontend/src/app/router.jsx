@@ -26,6 +26,12 @@ import { TransportFareEstimatorPage } from '../features/fair-price/pages/Transpo
 import { ScamIntelligencePage } from '../features/fair-price/pages/ScamIntelligencePage';
 import { PriceComparisonPage } from '../features/fair-price/pages/PriceComparisonPage';
 import { CommunityReportsPage } from '../features/fair-price/pages/CommunityReportsPage';
+import { TripPlannerProvider } from '../features/trip-planner/context/TripPlannerContext';
+import { TripPlannerShell } from '../features/trip-planner/components/TripPlannerShell';
+import { TripPlannerDashboardPage } from '../features/trip-planner/pages/TripPlannerDashboardPage';
+import { TripFormPage } from '../features/trip-planner/pages/TripFormPage';
+import { TripDetailPage } from '../features/trip-planner/pages/TripDetailPage';
+import { ItineraryBuilderPage } from '../features/trip-planner/pages/ItineraryBuilderPage';
 
 export const router = createBrowserRouter([
   {
@@ -66,6 +72,21 @@ export const router = createBrowserRouter([
           { path: 'scams', element: <ScamIntelligencePage /> },
           { path: 'compare', element: <PriceComparisonPage /> },
           { path: 'reports', element: <CommunityReportsPage /> },
+        ],
+      },
+      {
+        path: '/modules/unified-trip-planner',
+        element: (
+          <TripPlannerProvider>
+            <TripPlannerShell />
+          </TripPlannerProvider>
+        ),
+        children: [
+          { index: true, element: <TripPlannerDashboardPage /> },
+          { path: 'create', element: <TripFormPage /> },
+          { path: ':tripId', element: <TripDetailPage /> },
+          { path: ':tripId/edit', element: <TripFormPage /> },
+          { path: ':tripId/itinerary', element: <ItineraryBuilderPage /> },
         ],
       },
       { path: '/modules/:slug', element: <ModulePlaceholderPage /> },

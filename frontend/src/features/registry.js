@@ -76,8 +76,8 @@ export const TRAVEL_MODULES = Object.freeze([
     title: 'Unified Trip Planner',
     shortTitle: 'Trip Planner',
     path: '/modules/unified-trip-planner',
-    status: 'planned',
-    statusLabel: 'Coming soon',
+    status: 'ui-ready',
+    statusLabel: 'UI ready',
     category: 'Itinerary',
     description:
       'Organize flights, stays, daily activities, and travel notes into one coherent timeline connected to your budget and alerts.',
