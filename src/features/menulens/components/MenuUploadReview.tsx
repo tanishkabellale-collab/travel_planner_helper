@@ -212,10 +212,12 @@ export function MenuUploadReview({
         const next: ExtractedMenuCandidate = { ...item, ...patch, reviewedByUser: true };
         if (recomputeMatch) {
           const match = matchMenuItemToDish(next.originalName, dishesList);
-          next.matchedDishId = match.dish?.id ?? null;
-          next.matchedDishName = match.dish?.name ?? null;
+          next.matchedDishId = match.matchStatus === "confirmed" ? (match.dish?.id ?? null) : null;
+          next.matchedDishName =
+            match.matchStatus === "confirmed" ? (match.dish?.name ?? null) : null;
           next.matchStatus = match.matchStatus;
           next.confidence = match.confidence;
+          next.candidateSuggestions = match.candidates ?? [];
         }
         return next;
       }),
@@ -573,6 +575,53 @@ export function MenuUploadReview({
                       </label>
                     </div>
                   </div>
+
+                  {cand.matchStatus === "uncertain" &&
+                  cand.candidateSuggestions &&
+                  cand.candidateSuggestions.length > 0 ? (
+                    <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-50/70 p-3 text-xs">
+                      <p className="font-semibold text-navy-brand">
+                        Ambiguous match — confirm the exact dish (ingredients are not inferred until
+                        you select one; text similarity is not probability or safety confidence):
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {cand.candidateSuggestions.map((suggestion) => (
+                          <button
+                            key={suggestion.dishId}
+                            type="button"
+                            onClick={() =>
+                              updateCandidate(cand.id, {
+                                matchedDishId: suggestion.dishId,
+                                matchedDishName: suggestion.name,
+                                matchStatus: "confirmed",
+                                confidence: suggestion.score,
+                              })
+                            }
+                            className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-left font-medium text-text-primary transition hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            {suggestion.name}{" "}
+                            <span className="font-mono text-[11px] text-text-muted">
+                              — {Math.round(suggestion.score * 100)}% text similarity
+                            </span>
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateCandidate(cand.id, {
+                              matchedDishId: null,
+                              matchedDishName: null,
+                              matchStatus: "unmatched",
+                              candidateSuggestions: [],
+                            })
+                          }
+                          className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1.5 text-text-muted transition hover:border-danger hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          None of these
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
 
                   {evalResult ? (
                     <div className="rounded-xl border border-border-subtle bg-surface p-3 space-y-1.5">

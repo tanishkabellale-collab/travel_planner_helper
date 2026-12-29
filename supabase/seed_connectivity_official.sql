@@ -134,11 +134,11 @@ values
     array['maharashtra', 'assam', 'uttar-pradesh', 'rajasthan', 'himachal-pradesh', 'kerala'],
     'https://www.myvi.in/prepaid/esim-connection',
     'official-provider',
-    'Returned HTTP 000 on automated GET on 2026-12-27 — kept unverified pending manual browser check.',
+    'Official Vi prepaid eSIM page (HTTP 200 content verified on 2026-12-30; contains eSIM & Vodafone Idea references). Local circle coverage and current pricing must be checked directly on myvi.in.',
     false,
     false,
-    null,
-    'unverified',
+    '2026-12-30T00:00:00Z',
+    'verified',
     true
   )
 on conflict (slug) do update

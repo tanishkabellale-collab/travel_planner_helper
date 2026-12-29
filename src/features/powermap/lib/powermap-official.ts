@@ -1,5 +1,8 @@
 import {
+  isPowerMapVerificationStale,
+  POWERMAP_NETWORK_KINDS,
   POWERMAP_OFFICIAL_STATES,
+  type PowerMapNetworkKindFilter,
   type PowerMapOfficialEvNetwork,
   type PowerMapStateFilter,
 } from "@/features/powermap/lib/powermap-official-constants";
@@ -7,7 +10,22 @@ import { AppError } from "@/lib/errors";
 import type { SupportedStateId } from "@/lib/state-theme";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+export {
+  formatPowerMapVerifiedDate,
+  isPowerMapVerificationStale,
+  POWERMAP_NETWORK_KINDS,
+  POWERMAP_OFFICIAL_STALE_DAYS,
+  POWERMAP_OFFICIAL_STATES,
+  type PowerMapNetworkKind,
+  type PowerMapNetworkKindFilter,
+  type PowerMapOfficialEvNetwork,
+  type PowerMapStateFilter,
+} from "@/features/powermap/lib/powermap-official-constants";
+
 const VALID_STATES = new Set<PowerMapStateFilter>(POWERMAP_OFFICIAL_STATES.map((s) => s.id));
+const VALID_NETWORK_KINDS = new Set<PowerMapNetworkKindFilter>(
+  POWERMAP_NETWORK_KINDS.map((k) => k.id),
+);
 
 interface RawEvNetworkRow {
   id: string;
@@ -37,17 +55,43 @@ export function parsePowerMapStateParam(raw: string | null): PowerMapStateFilter
   return normalized as PowerMapStateFilter;
 }
 
+export function parsePowerMapNetworkKindParam(raw: string | null): PowerMapNetworkKindFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase();
+  if (!VALID_NETWORK_KINDS.has(normalized as PowerMapNetworkKindFilter)) {
+    throw new AppError({
+      code: "BAD_REQUEST",
+      message:
+        "Network kind must be one of: all, government_portal, state_nodal_agency, cpo_operator.",
+      status: 400,
+      expose: true,
+    });
+  }
+  return normalized as PowerMapNetworkKindFilter;
+}
+
 export function filterOfficialEvNetworks(
   networks: readonly PowerMapOfficialEvNetwork[],
   state: PowerMapStateFilter,
+  networkKind: PowerMapNetworkKindFilter = "all",
+  asOfIso: string = new Date().toISOString(),
 ): PowerMapOfficialEvNetwork[] {
-  const verifiedOnly = networks.filter((n) => n.dataStatus === "verified");
-  if (state === "all") return verifiedOnly;
-  return verifiedOnly.filter((n) => n.statesCovered.includes(state));
+  return networks
+    .filter((n) => {
+      if (n.dataStatus !== "verified") return false;
+      if (state !== "all" && !n.statesCovered.includes(state)) return false;
+      if (networkKind !== "all" && n.networkKind !== networkKind) return false;
+      return true;
+    })
+    .map((n) => ({
+      ...n,
+      liveStatusAvailable: false,
+      isVerificationStale: isPowerMapVerificationStale(n.verifiedAt, asOfIso),
+    }));
 }
 
 export async function fetchOfficialEvNetworks(
   state: PowerMapStateFilter,
+  networkKind: PowerMapNetworkKindFilter = "all",
 ): Promise<PowerMapOfficialEvNetwork[]> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
@@ -101,5 +145,5 @@ export async function fetchOfficialEvNetworks(
     dataStatus: row.data_status === "verified" ? "verified" : "unverified",
   }));
 
-  return filterOfficialEvNetworks(mapped, state);
+  return filterOfficialEvNetworks(mapped, state, networkKind);
 }

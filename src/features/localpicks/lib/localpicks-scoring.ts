@@ -8,6 +8,11 @@ import {
   LOCALPICKS_SCORE_WEIGHTS,
   LOCALPICKS_SELF_REPORTED_REVIEW_DISCLAIMER,
 } from "@/features/localpicks/lib/localpicks-constants";
+import {
+  buildTfIdfIndex,
+  scoreQueryDetailsAgainstIndex,
+  type TfIdfQueryScore,
+} from "@/features/localpicks/lib/localpicks-tfidf";
 import type {
   LocalPickCrowdLevel,
   LocalPickCrowdObservation,
@@ -257,33 +262,34 @@ export function buildLocalPickReason(params: {
   return sensitive ? `${base}; generalized area only` : base;
 }
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function containsWholeWord(haystack: string, needle: string): boolean {
+  const pattern = new RegExp(`\\b${escapeRegex(needle)}\\b`, "i");
+  return pattern.test(haystack);
+}
+
 function matchesSearchQuery(exp: LocalPickExperienceInput, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
-  if (exp.title.toLowerCase().includes(q)) return true;
-  if (exp.description.toLowerCase().includes(q)) return true;
-  if (exp.area.toLowerCase().includes(q)) return true;
-  if (exp.category.name.toLowerCase().includes(q)) return true;
-  if (exp.host.displayName.toLowerCase().includes(q)) return true;
-  return exp.tags.some((t) => t.name.toLowerCase().includes(q));
+  if (containsWholeWord(exp.title, q)) return true;
+  if (containsWholeWord(exp.description, q)) return true;
+  if (containsWholeWord(exp.area, q)) return true;
+  if (containsWholeWord(exp.category.name, q)) return true;
+  if (containsWholeWord(exp.host.displayName, q)) return true;
+  return exp.tags.some((t) => containsWholeWord(t.name, q));
 }
 
-export function scoreAndProjectExperience(
-  exp: LocalPickExperienceInput,
-  filters: LocalPickSearchFilters,
-): {
-  passedHardFilters: boolean;
+function passesNonQueryHardFilters(params: {
+  exp: LocalPickExperienceInput;
+  filters: LocalPickSearchFilters;
+  verificationState: LocalPickVerificationState;
+  dataStatus: string;
   internalDistanceKm: number;
-  projected: LocalPickPublicExperience;
-} {
-  const verification = evaluateHostVerification(exp.verification, filters.asOf);
-  const crowd = evaluateCrowdObservation(exp.crowdObservations, filters.asOf);
-  const reviewSummary = summarizeLocalPickReviews(exp.reviews);
-  const internalDistanceKm = computeInternalDistanceKm(exp, filters.originLat, filters.originLng);
-
-  const dataStatus = exp.dataStatus ?? (exp.isDemo || exp.isSynthetic ? "demo" : "unverified");
-  const sourceType = exp.sourceType ?? (exp.isDemo || exp.isSynthetic ? "demo" : "partner");
-
+}): boolean {
+  const { exp, filters, verificationState, dataStatus, internalDistanceKm } = params;
   const passesStatus = exp.status === "approved" && exp.isPublished;
   const passesState = !filters.state || filters.state === "all" || exp.state === filters.state;
   const passesDataset =
@@ -298,17 +304,16 @@ export function scoreAndProjectExperience(
     filters.maxDurationMin === null ||
     (exp.durationMin !== null && exp.durationMin <= filters.maxDurationMin);
   const passesVerifiedOnly =
-    !filters.verifiedOnly || verification.state === "verified" || dataStatus === "verified";
+    !filters.verifiedOnly || verificationState === "verified" || dataStatus === "verified";
   const passesArea =
     filters.area === "all" || exp.area.toLowerCase() === filters.area.toLowerCase();
   const passesCategory =
     filters.categorySlug === "all" ||
     exp.category.slug.toLowerCase() === filters.categorySlug.toLowerCase();
-  const passesQuery = matchesSearchQuery(exp, filters.query);
   const passesRadius =
     filters.radiusMeters === null || internalDistanceKm * 1000 <= filters.radiusMeters;
 
-  const passedHardFilters =
+  return (
     passesStatus &&
     passesState &&
     passesDataset &&
@@ -317,8 +322,58 @@ export function scoreAndProjectExperience(
     passesVerifiedOnly &&
     passesArea &&
     passesCategory &&
-    passesQuery &&
-    passesRadius;
+    passesRadius
+  );
+}
+
+export function scoreAndProjectExperience(
+  exp: LocalPickExperienceInput,
+  filters: LocalPickSearchFilters,
+  tfidfInput?: number | TfIdfQueryScore | null,
+): {
+  passedHardFilters: boolean;
+  internalDistanceKm: number;
+  projected: LocalPickPublicExperience;
+} {
+  const verification = evaluateHostVerification(exp.verification, filters.asOf);
+  const crowd = evaluateCrowdObservation(exp.crowdObservations, filters.asOf);
+  const reviewSummary = summarizeLocalPickReviews(exp.reviews);
+  const internalDistanceKm = computeInternalDistanceKm(exp, filters.originLat, filters.originLng);
+
+  const dataStatus = exp.dataStatus ?? (exp.isDemo || exp.isSynthetic ? "demo" : "unverified");
+  const sourceType = exp.sourceType ?? (exp.isDemo || exp.isSynthetic ? "demo" : "partner");
+
+  const hasQuery = filters.query.trim().length > 0;
+  const tfidfDetail: TfIdfQueryScore | null =
+    typeof tfidfInput === "number"
+      ? Number.isFinite(tfidfInput)
+        ? {
+            score: tfidfInput,
+            matchedTerms: tfidfInput > 0 ? 1 : 0,
+            queryTermCount: 1,
+            coverage: tfidfInput > 0 ? 1 : 0,
+            passesThreshold: tfidfInput > 0,
+          }
+        : null
+      : (tfidfInput ?? null);
+  const hasTfIdfScore = hasQuery && tfidfDetail !== null && Number.isFinite(tfidfDetail.score);
+
+  const passesNonQuery = passesNonQueryHardFilters({
+    exp,
+    filters,
+    verificationState: verification.state,
+    dataStatus,
+    internalDistanceKm,
+  });
+
+  const wholeWordMatch = matchesSearchQuery(exp, filters.query);
+  const passesQuery = hasQuery
+    ? hasTfIdfScore
+      ? tfidfDetail.passesThreshold || (wholeWordMatch && tfidfDetail.score === 0)
+      : wholeWordMatch
+    : true;
+
+  const passedHardFilters = passesNonQuery && passesQuery;
 
   const culturalCount = exp.tags.filter(
     (tag) => tag.isCultural || LOCALPICKS_CULTURAL_TAG_NAMES.has(tag.name),
@@ -333,7 +388,14 @@ export function scoreAndProjectExperience(
     (crowd.level === "high" ? 15 : 0);
   const authenticity = roundScore(clampScore(authenticityRaw));
 
-  const interestMatch = roundScore(wantedCount === 0 ? 50 : (100 * matchedTagCount) / wantedCount);
+  const tagInterestMatch = wantedCount === 0 ? 50 : (100 * matchedTagCount) / wantedCount;
+  const interestMatch = roundScore(
+    hasTfIdfScore
+      ? wantedCount === 0
+        ? clampScore(tfidfDetail.score)
+        : clampScore(0.5 * tagInterestMatch + 0.5 * clampScore(tfidfDetail.score))
+      : tagInterestMatch,
+  );
   const crowdScore = scoreCrowdPreference(crowd.level, filters.crowdPreference);
 
   const hostCredibility = roundScore(
@@ -479,9 +541,35 @@ export function rankLocalPickExperiences(
   experiences: readonly LocalPickExperienceInput[],
   filters: LocalPickSearchFilters,
 ): LocalPickPublicExperience[] {
-  const ranked: LocalPickPublicExperience[] = [];
+  // Build the TF-IDF index strictly over candidates that pass all non-query hard
+  // filters (status, state, dataset, budget, duration, verification, area, category, radius).
+  const candidatePool: LocalPickExperienceInput[] = [];
   for (const exp of experiences) {
-    const { passedHardFilters, projected } = scoreAndProjectExperience(exp, filters);
+    const verification = evaluateHostVerification(exp.verification, filters.asOf);
+    const dataStatus = exp.dataStatus ?? (exp.isDemo || exp.isSynthetic ? "demo" : "unverified");
+    const internalDistanceKm = computeInternalDistanceKm(exp, filters.originLat, filters.originLng);
+    if (
+      passesNonQueryHardFilters({
+        exp,
+        filters,
+        verificationState: verification.state,
+        dataStatus,
+        internalDistanceKm,
+      })
+    ) {
+      candidatePool.push(exp);
+    }
+  }
+
+  const hasQuery = filters.query.trim().length > 0;
+  const tfidfDetails = hasQuery
+    ? scoreQueryDetailsAgainstIndex(filters.query, buildTfIdfIndex(candidatePool))
+    : null;
+
+  const ranked: LocalPickPublicExperience[] = [];
+  for (const exp of candidatePool) {
+    const detail = tfidfDetails ? (tfidfDetails.get(exp.id) ?? null) : null;
+    const { passedHardFilters, projected } = scoreAndProjectExperience(exp, filters, detail);
     if (passedHardFilters) {
       ranked.push(projected);
     }

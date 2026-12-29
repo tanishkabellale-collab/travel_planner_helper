@@ -100,8 +100,9 @@ function collectIngredientFacts(
     }
   }
 
-  // 2. Include curated dish ingredients (including 'optional' roles) when dish is matched
-  if (matchedDish && item.matchStatus !== "unmatched") {
+  // 2. Include curated dish ingredients ONLY when the dish match is explicitly confirmed.
+  // Never infer ingredients from an ambiguous/fuzzy or unmatched dish name alone.
+  if (matchedDish && item.matchStatus === "confirmed") {
     for (const di of matchedDish.ingredients) {
       const ing = context.ingredientsById.get(di.ingredientId);
       if (!ing) continue;
@@ -281,7 +282,11 @@ function evaluateSingleAllergen(
     return { status: "Confirm", findings };
   }
 
-  if (item.matchStatus === "unmatched" || (!item.description && !matchedDish)) {
+  if (
+    item.matchStatus === "unmatched" ||
+    (item.matchStatus === "uncertain" && !item.description) ||
+    (!item.description && !matchedDish)
+  ) {
     findings.push({
       id: `allergen-${exclusion}-unknown-unmatched-${item.id}`,
       category: "allergen",
@@ -290,8 +295,11 @@ function evaluateSingleAllergen(
       source: "unknown",
       ingredientName: null,
       allergenCode: mappedTaxonomyCode,
-      supportingText: "Dish is unmatched and no ingredient description was provided.",
-      summary: `${allergenLabel} status is Unknown — missing ingredient evidence.`,
+      supportingText:
+        item.matchStatus === "uncertain"
+          ? "Dish match is ambiguous and unconfirmed — no recipe ingredients inferred."
+          : "Dish is unmatched and no ingredient description was provided.",
+      summary: "Allergen information unavailable — confirm with the restaurant.",
     });
     return { status: "Unknown", findings };
   }

@@ -1,14 +1,33 @@
 import {
+  CONNECTIVITY_DIRECTORY_KINDS,
   CONNECTIVITY_OFFICIAL_STATES,
+  type ConnectivityDirectoryKindFilter,
   type ConnectivityOfficialSource,
   type ConnectivityStateFilter,
+  isConnectivityVerificationStale,
 } from "@/features/connectivity/lib/connectivity-official-constants";
 import { AppError } from "@/lib/errors";
 import type { SupportedStateId } from "@/lib/state-theme";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+export {
+  CONNECTIVITY_DIRECTORY_KINDS,
+  CONNECTIVITY_OFFICIAL_STALE_DAYS,
+  CONNECTIVITY_OFFICIAL_STATES,
+  type ConnectivityDirectoryKind,
+  type ConnectivityDirectoryKindFilter,
+  type ConnectivityOfficialSource,
+  type ConnectivityStateFilter,
+  formatConnectivityVerifiedDate,
+  isConnectivityVerificationStale,
+} from "@/features/connectivity/lib/connectivity-official-constants";
+
 const VALID_STATES = new Set<ConnectivityStateFilter>(
   CONNECTIVITY_OFFICIAL_STATES.map((s) => s.id),
+);
+
+const VALID_DIRECTORY_KINDS = new Set<ConnectivityDirectoryKindFilter>(
+  CONNECTIVITY_DIRECTORY_KINDS.map((k) => k.id),
 );
 
 interface RawOfficialConnectivityRow {
@@ -40,17 +59,46 @@ export function parseConnectivityStateParam(raw: string | null): ConnectivitySta
   return normalized as ConnectivityStateFilter;
 }
 
+export function parseConnectivityDirectoryKindParam(
+  raw: string | null,
+): ConnectivityDirectoryKindFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase();
+  if (!VALID_DIRECTORY_KINDS.has(normalized as ConnectivityDirectoryKindFilter)) {
+    throw new AppError({
+      code: "BAD_REQUEST",
+      message:
+        "Directory kind must be one of: all, government_regulator, public_wifi_framework, telecom_operator.",
+      status: 400,
+      expose: true,
+    });
+  }
+  return normalized as ConnectivityDirectoryKindFilter;
+}
+
 export function filterOfficialConnectivitySources(
   rows: readonly ConnectivityOfficialSource[],
   state: ConnectivityStateFilter,
+  directoryKind: ConnectivityDirectoryKindFilter = "all",
+  asOfIso: string = new Date().toISOString(),
 ): ConnectivityOfficialSource[] {
-  const verifiedOnly = rows.filter((r) => r.dataStatus === "verified");
-  if (state === "all") return verifiedOnly;
-  return verifiedOnly.filter((r) => r.statesCovered.includes(state));
+  return rows
+    .filter((r) => {
+      if (r.dataStatus !== "verified") return false;
+      if (state !== "all" && !r.statesCovered.includes(state)) return false;
+      if (directoryKind !== "all" && r.directoryKind !== directoryKind) return false;
+      return true;
+    })
+    .map((r) => ({
+      ...r,
+      liveCoverageAvailable: false,
+      pricingAvailable: false,
+      isVerificationStale: isConnectivityVerificationStale(r.verifiedAt, asOfIso),
+    }));
 }
 
 export async function fetchOfficialConnectivitySources(
   state: ConnectivityStateFilter,
+  directoryKind: ConnectivityDirectoryKindFilter = "all",
 ): Promise<ConnectivityOfficialSource[]> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
@@ -106,5 +154,5 @@ export async function fetchOfficialConnectivitySources(
     }),
   );
 
-  return filterOfficialConnectivitySources(mapped, state);
+  return filterOfficialConnectivitySources(mapped, state, directoryKind);
 }

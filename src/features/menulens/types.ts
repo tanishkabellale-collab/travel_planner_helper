@@ -187,11 +187,23 @@ export interface PriceParseResult {
   isUnknown: boolean;
 }
 
+export type DishMatchConfidenceTier = "confident" | "ambiguous" | "unmatched";
+
+export interface DishMatchCandidateSummary {
+  dishId: number;
+  name: string;
+  nameMr: string;
+  score: number;
+  matchedField: "name_en" | "name_mr" | "alias";
+}
+
 export interface DishMatchResult {
   dish: MenuDishDefinition | null;
   matchStatus: MenuMatchStatus;
   confidence: number;
-  matchedVia: "exact_name" | "exact_marathi" | "alias" | "fuzzy_token" | "none";
+  confidenceTier?: DishMatchConfidenceTier;
+  candidates?: readonly DishMatchCandidateSummary[];
+  matchedVia: "exact_name" | "exact_marathi" | "alias" | "fuzzy_token" | "ngram_tfidf" | "none";
 }
 
 export interface MenuAllergenRow {
@@ -303,6 +315,7 @@ export interface ExtractedMenuCandidate {
   matchedDishName: string | null;
   matchStatus: MenuMatchStatus;
   confidence: number;
+  candidateSuggestions?: readonly DishMatchCandidateSummary[];
   halalStatement: string | null;
   halalCertificationStated: boolean;
   reviewedByUser: boolean;
