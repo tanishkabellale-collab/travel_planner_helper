@@ -18,6 +18,14 @@ import { FavoritesPage } from '../features/phrasebook/pages/FavoritesPage';
 import { CollectionsPage } from '../features/phrasebook/pages/CollectionsPage';
 import { OfflinePacksPage } from '../features/phrasebook/pages/OfflinePacksPage';
 import { EmergencyPhraseModePage } from '../features/phrasebook/pages/EmergencyPhraseModePage';
+import { FairPriceProvider } from '../features/fair-price/context/FairPriceContext';
+import { FairPriceShell } from '../features/fair-price/components/FairPriceShell';
+import { FairPriceOverviewPage } from '../features/fair-price/pages/FairPriceOverviewPage';
+import { LocalPriceIntelligencePage } from '../features/fair-price/pages/LocalPriceIntelligencePage';
+import { TransportFareEstimatorPage } from '../features/fair-price/pages/TransportFareEstimatorPage';
+import { ScamIntelligencePage } from '../features/fair-price/pages/ScamIntelligencePage';
+import { PriceComparisonPage } from '../features/fair-price/pages/PriceComparisonPage';
+import { CommunityReportsPage } from '../features/fair-price/pages/CommunityReportsPage';
 
 export const router = createBrowserRouter([
   {
@@ -44,6 +52,22 @@ export const router = createBrowserRouter([
       { path: '/modules/smart-phrasebook/collections', element: <CollectionsPage /> },
       { path: '/modules/smart-phrasebook/offline', element: <OfflinePacksPage /> },
       { path: '/modules/smart-phrasebook/emergency', element: <EmergencyPhraseModePage /> },
+      {
+        path: '/modules/fair-price-guide',
+        element: (
+          <FairPriceProvider>
+            <FairPriceShell />
+          </FairPriceProvider>
+        ),
+        children: [
+          { index: true, element: <FairPriceOverviewPage /> },
+          { path: 'intelligence', element: <LocalPriceIntelligencePage /> },
+          { path: 'transport', element: <TransportFareEstimatorPage /> },
+          { path: 'scams', element: <ScamIntelligencePage /> },
+          { path: 'compare', element: <PriceComparisonPage /> },
+          { path: 'reports', element: <CommunityReportsPage /> },
+        ],
+      },
       { path: '/modules/:slug', element: <ModulePlaceholderPage /> },
     ],
   },

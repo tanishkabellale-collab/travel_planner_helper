@@ -38,8 +38,8 @@ export const TRAVEL_MODULES = Object.freeze([
     title: 'Fair Price Guide & Tourist Scam Alerts',
     shortTitle: 'Fair Price & Alerts',
     path: '/modules/fair-price-guide',
-    status: 'planned',
-    statusLabel: 'Coming soon',
+    status: 'ui-ready',
+    statusLabel: 'UI ready',
     category: 'Safety & Value',
     description:
       'Check typical local prices for rides, meals, and goods alongside verified alerts for common tourist overcharging tactics.',
