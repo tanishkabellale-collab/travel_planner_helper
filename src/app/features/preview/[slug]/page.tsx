@@ -35,6 +35,18 @@ export default async function FeaturePreviewPage({ params }: FeaturePreviewPageP
   if (slug === "travel-insurance") {
     redirect("/features/travel-insurance");
   }
+  if (slug === "true-cost") {
+    redirect("/features/true-cost");
+  }
+  if (slug === "fair-price") {
+    redirect("/features/fair-price");
+  }
+  if (slug === "trip-planner") {
+    redirect("/features/trip-planner");
+  }
+  if (slug === "help-now") {
+    redirect("/features/help-now");
+  }
   const feature = getPreviewFeatureBySlug(slug);
   if (!feature) {
     notFound();

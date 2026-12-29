@@ -12,7 +12,27 @@ export interface NavItem {
   href: string | null;
   plannedHref: string;
   status: "active" | FeatureStatus;
-  featureNumber?: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
+  featureNumber?:
+    | 1
+    | 2
+    | 3
+    | 4
+    | 5
+    | 6
+    | 7
+    | 8
+    | 9
+    | 10
+    | 11
+    | 12
+    | 13
+    | 14
+    | 15
+    | 16
+    | 17
+    | 18
+    | 19
+    | 20;
 }
 
 const CORE_NAV_ITEMS: readonly NavItem[] = [
@@ -136,18 +156,6 @@ function buildCatalogFeatureFromModule(
   };
 }
 
-function buildPlannedCatalogItem(
-  previewSlug: CatalogPreviewSlug,
-  config: Omit<CatalogFeatureItem, "href" | "isAvailable" | "previewSlug">,
-): CatalogFeatureItem {
-  return {
-    ...config,
-    href: `/features/preview/${previewSlug}`,
-    isAvailable: false,
-    previewSlug,
-  };
-}
-
 /**
  * Single authoritative 20-feature catalog shared by desktop mega-menus,
  * mobile expandable categories, homepage category cards, and preview pages.
@@ -207,22 +215,22 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["plan", "eat-explore"],
     expectedProvenance: "Sample / demo data + Community reported",
   }),
-  buildPlannedCatalogItem("true-cost", {
+  buildCatalogFeatureFromModule("true-cost", {
     number: 7,
     id: "true-cost",
     title: "True Cost Calculator",
     description: "Compare itemized trip, permit, transit, and hidden-fee estimates before booking.",
     categories: ["money-help"],
-    expectedProvenance: "Estimated",
+    expectedProvenance: "Estimated · User input",
   }),
-  buildPlannedCatalogItem("fair-price", {
+  buildCatalogFeatureFromModule("fair-price", {
     number: 8,
     id: "fair-price",
     title: "Fair Price & Scam Guide",
     description:
-      "Region-specific metered taxi/auto reference ranges and tourist overcharge warnings.",
+      "Check quoted prices against demo benchmarks, estimate metered fares, and spot tourist scams.",
     categories: ["move"],
-    expectedProvenance: "Official source / Estimated",
+    expectedProvenance: "Demo data / General awareness",
   }),
   {
     number: 9,
@@ -236,14 +244,14 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     expectedProvenance: "Needs verification",
     linkedModuleSlug: "language-helper",
   },
-  buildPlannedCatalogItem("trip-planner", {
+  buildCatalogFeatureFromModule("trip-planner", {
     number: 10,
     id: "trip-planner",
     title: "Trip Planner / Itinerary",
     description:
-      "Central My Trip workspace for itineraries, route maps, budgets, bookings, and alerts.",
+      "Build multi-day itineraries, detect schedule overlaps, track spend, and export JSON backups.",
     categories: ["plan"],
-    expectedProvenance: "Estimated",
+    expectedProvenance: "Saved on device",
   }),
   buildCatalogFeatureFromModule("verified-reviews", {
     number: 11,
@@ -326,14 +334,14 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["move"],
     expectedProvenance: "Official source / Community reported",
   }),
-  buildPlannedCatalogItem("help-now", {
+  buildCatalogFeatureFromModule("help-now", {
     number: 20,
     id: "help-now",
     title: "Help Now / Emergency Support",
     description:
-      "Problem-first guidance routing emergencies, medical care, navigation, or disputes immediately.",
+      "Problem-first guidance routing emergencies, medical care, consular links, or disputes immediately.",
     categories: ["money-help"],
-    expectedProvenance: "Official source / Prototype guidance",
+    expectedProvenance: "Official portals / Local notes",
   }),
 ] as const;
 
