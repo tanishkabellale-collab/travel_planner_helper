@@ -32,6 +32,13 @@ import { TripPlannerDashboardPage } from '../features/trip-planner/pages/TripPla
 import { TripFormPage } from '../features/trip-planner/pages/TripFormPage';
 import { TripDetailPage } from '../features/trip-planner/pages/TripDetailPage';
 import { ItineraryBuilderPage } from '../features/trip-planner/pages/ItineraryBuilderPage';
+import { HelpDeskProvider } from '../features/help-desk/context/HelpDeskContext';
+import { HelpDeskShell } from '../features/help-desk/components/HelpDeskShell';
+import { HelpDeskDashboardPage } from '../features/help-desk/pages/HelpDeskDashboardPage';
+import { EmergencyContactsPage } from '../features/help-desk/pages/EmergencyContactsPage';
+import { IncidentReportPage } from '../features/help-desk/pages/IncidentReportPage';
+import { IncidentDetailsPage } from '../features/help-desk/pages/IncidentDetailsPage';
+import { DocumentVaultPage } from '../features/help-desk/pages/DocumentVaultPage';
 
 export const router = createBrowserRouter([
   {
@@ -87,6 +94,21 @@ export const router = createBrowserRouter([
           { path: ':tripId', element: <TripDetailPage /> },
           { path: ':tripId/edit', element: <TripFormPage /> },
           { path: ':tripId/itinerary', element: <ItineraryBuilderPage /> },
+        ],
+      },
+      {
+        path: '/modules/travel-help-desk',
+        element: (
+          <HelpDeskProvider>
+            <HelpDeskShell />
+          </HelpDeskProvider>
+        ),
+        children: [
+          { index: true, element: <HelpDeskDashboardPage /> },
+          { path: 'emergency-contacts', element: <EmergencyContactsPage /> },
+          { path: 'report', element: <IncidentReportPage /> },
+          { path: 'incidents/:incidentId', element: <IncidentDetailsPage /> },
+          { path: 'documents', element: <DocumentVaultPage /> },
         ],
       },
       { path: '/modules/:slug', element: <ModulePlaceholderPage /> },

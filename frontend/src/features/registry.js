@@ -95,8 +95,8 @@ export const TRAVEL_MODULES = Object.freeze([
     title: 'Travel Help Desk & Emergency Assistance',
     shortTitle: 'Help Desk',
     path: '/modules/travel-help-desk',
-    status: 'planned',
-    statusLabel: 'Coming soon',
+    status: 'ui-ready',
+    statusLabel: 'UI ready',
     category: 'Support',
     description:
       'Quickly reach local emergency numbers, embassy details, insurance contacts, and step-by-step guidance when plans go sideways.',

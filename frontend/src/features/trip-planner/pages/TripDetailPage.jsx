@@ -234,24 +234,28 @@ export function TripDetailPage() {
           </CardContent>
         </Card>
 
-        {/* Future Integration Point: Feature 20 – Help Desk & Emergency Support */}
-        <Card className="border-dashed">
+        {/* Feature 20 – Help Desk & Emergency Support */}
+        <Card>
           <CardHeader>
             <div className="flex items-center justify-between gap-2">
               <CardTitle className="flex items-center gap-2">
-                <LifeBuoy className="h-5 w-5 text-slate-500" aria-hidden="true" />
+                <LifeBuoy className="h-5 w-5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                 Emergency &amp; Help Desk (Feature 20)
               </CardTitle>
-              <Badge variant="neutral">Coming Soon</Badge>
+              <Badge variant="danger">Safety</Badge>
             </div>
             <CardDescription>
-              Reserved integration slot for destination emergency contacts, local helplines, travel assistance, and important travel documents.
+              Verified emergency portals, private incident logs, and your secure travel document vault.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-3">
             <Alert variant="info">
-              Feature 20 has not been implemented yet. No placeholder emergency phone numbers are shown here.
+              No live emergency dispatch. Contact local emergency services directly if you need immediate assistance.
             </Alert>
+            <Button as={Link} to="/modules/travel-help-desk" variant="secondary" size="sm">
+              Open Help Desk &amp; Vault
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
           </CardContent>
         </Card>
       </div>
