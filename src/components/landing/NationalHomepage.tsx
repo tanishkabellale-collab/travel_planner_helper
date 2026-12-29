@@ -313,12 +313,12 @@ export function NationalHomepage() {
                 Every tool you need for the journey
               </h2>
               <p className="text-sm text-[#524D45] sm:text-base">
-                16 features are live today and 4 are on the roadmap as Coming Soon previews.
+                19 features are live today and 1 is on the roadmap as a Coming Soon preview.
               </p>
             </div>
             <div className="flex gap-2">
-              <Badge variant="success">16 Live</Badge>
-              <Badge variant="muted">4 Coming Soon</Badge>
+              <Badge variant="success">19 Live</Badge>
+              <Badge variant="muted">1 Coming Soon</Badge>
             </div>
           </div>
 

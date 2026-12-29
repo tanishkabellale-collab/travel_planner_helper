@@ -12,7 +12,26 @@ export interface NavItem {
   href: string | null;
   plannedHref: string;
   status: "active" | FeatureStatus;
-  featureNumber?: 1 | 2 | 3 | 4 | 5 | 6 | 9 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
+  featureNumber?:
+    | 1
+    | 2
+    | 3
+    | 4
+    | 5
+    | 6
+    | 7
+    | 8
+    | 9
+    | 10
+    | 11
+    | 12
+    | 13
+    | 14
+    | 15
+    | 16
+    | 17
+    | 18
+    | 19;
 }
 
 const CORE_NAV_ITEMS: readonly NavItem[] = [
@@ -207,20 +226,20 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     categories: ["plan", "eat-explore"],
     expectedProvenance: "Sample / demo data + Community reported",
   }),
-  buildPlannedCatalogItem("true-cost", {
+  buildCatalogFeatureFromModule("true-cost", {
     number: 7,
     id: "true-cost",
     title: "True Cost Calculator",
-    description: "Compare itemized trip, permit, transit, and hidden-fee estimates before booking.",
+    description: "Itemized trip, transport, stay, tax, hidden-fee, and contingency cost estimator.",
     categories: ["money-help"],
     expectedProvenance: "Estimated",
   }),
-  buildPlannedCatalogItem("fair-price", {
+  buildCatalogFeatureFromModule("fair-price", {
     number: 8,
     id: "fair-price",
     title: "Fair Price & Scam Guide",
     description:
-      "Region-specific metered taxi/auto reference ranges and tourist overcharge warnings.",
+      "Fair-price quote checker, demo transport fare estimator, and tourist scam advisories.",
     categories: ["move"],
     expectedProvenance: "Official source / Estimated",
   }),
@@ -236,12 +255,12 @@ export const CATALOG_FEATURES: readonly CatalogFeatureItem[] = [
     expectedProvenance: "Needs verification",
     linkedModuleSlug: "language-helper",
   },
-  buildPlannedCatalogItem("trip-planner", {
+  buildCatalogFeatureFromModule("trip-planner", {
     number: 10,
     id: "trip-planner",
     title: "Trip Planner / Itinerary",
     description:
-      "Central My Trip workspace for itineraries, route maps, budgets, bookings, and alerts.",
+      "Day-plan itinerary workspace with overlap detection, reordering, and estimated cost totals.",
     categories: ["plan"],
     expectedProvenance: "Estimated",
   }),
