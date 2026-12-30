@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ExternalLinkIcon, ShieldIcon } from "@/components/ui/Icons";
+import { OfflineSwRegister } from "@/features/shared-dhruv/components/OfflineSwRegister";
 import {
   CRIME_STATS_STALE_DAYS,
   SAFETY_OFFICIAL,
@@ -267,6 +268,7 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
             >
               Open Pocket Kit
             </Link>
+            <OfflineSwRegister />
           </div>
           <fieldset className="mt-2 flex flex-wrap gap-2">
             <legend className="sr-only">Filter regional helplines by state</legend>

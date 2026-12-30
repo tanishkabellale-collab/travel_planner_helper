@@ -17,6 +17,7 @@ import {
   type OfflineSnapshot,
   readOfflineSnapshot,
 } from "../offline-cache";
+import { OfflineSwRegister } from "./OfflineSwRegister";
 
 interface CachedFxPayload {
   date: string;
@@ -75,6 +76,7 @@ export function TravelKitClient() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <OfflineSwRegister />
           <Button type="button" variant="primary" size="sm" onClick={() => window.print()}>
             Print / Save PDF
           </Button>
