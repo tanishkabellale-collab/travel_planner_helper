@@ -26,5 +26,10 @@ describe("Feature #12 Currency & Payment Helper — official data & hygiene", ()
     assert.equal(sbi?.forex_markup_pct, 3);
     assert.equal(sbi?.status, "verified_official");
     assert.equal(sbi?.source_url, "https://www.sbitravelcard.com/media/227771/fees-limits.pdf");
+    assert.equal(PAYMENTS_OFFICIAL.upi_global.status, "verified_official");
+    assert.equal(PAYMENTS_OFFICIAL.upi_global.countries.length, 11);
+    assert.ok(PAYMENTS_OFFICIAL.upi_global.countries.includes("Cambodia"));
+    assert.ok(PAYMENTS_OFFICIAL.upi_global.countries.includes("Greece"));
+    assert.ok(PAYMENTS_OFFICIAL.upi_global.countries.includes("Maldives"));
   });
 });

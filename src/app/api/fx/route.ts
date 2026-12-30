@@ -97,6 +97,16 @@ export async function GET() {
   }
 
   if (Object.keys(inrPerUnit).length === 0) {
+    if (cached) {
+      return NextResponse.json(
+        { ...cached.data, cache_hit: true, stale: true },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400",
+          },
+        },
+      );
+    }
     return NextResponse.json(
       {
         error: {
@@ -118,5 +128,12 @@ export async function GET() {
     rates_inr_per_unit: inrPerUnit,
   };
   globalForFx.__safargoFxCache = { data: payload, expiresAt: Date.now() + CACHE_TTL_MS };
-  return NextResponse.json({ ...payload, cache_hit: false });
+  return NextResponse.json(
+    { ...payload, cache_hit: false, stale: false },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=21600",
+      },
+    },
+  );
 }

@@ -6,6 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { CurrencyIcon, ShieldIcon } from "@/components/ui/Icons";
 import { PAYMENT_RULES_STALE_DAYS, PAYMENTS_OFFICIAL } from "../data/payments-official-data";
+import {
+  compareBankCardFees,
+  estimateTcs206C1G,
+  type TcsPurpose,
+} from "../lib/payment-calculator";
 import { PaymentSourceBanner } from "./PaymentSourceBanner";
 
 interface CurrencyHelperExplorerProps {
@@ -124,6 +129,35 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
     customMarkupPct,
     customFlatInr,
   ]);
+
+  const [includeGst, setIncludeGst] = useState(true);
+  const [tcsPurpose, setTcsPurpose] = useState<TcsPurpose>("other_lrs");
+  const [tcsAmount, setTcsAmount] = useState("1200000");
+  const [tcsHasPan, setTcsHasPan] = useState(true);
+
+  const sideBySideCards = useMemo(
+    () =>
+      calc
+        ? compareBankCardFees({
+            baseInr: calc.baseInr,
+            includeDcc: useDcc,
+            includeAtm: isAtmWithdrawal,
+            includeGst,
+            gstPct: 18,
+          })
+        : [],
+    [calc, useDcc, isAtmWithdrawal, includeGst],
+  );
+
+  const tcsEstimate = useMemo(
+    () =>
+      estimateTcs206C1G({
+        purpose: tcsPurpose,
+        amountInr: Number(tcsAmount) || 0,
+        hasPan: tcsHasPan,
+      }),
+    [tcsAmount, tcsHasPan, tcsPurpose],
+  );
 
   return (
     <div className="space-y-6">
@@ -343,28 +377,68 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
           ) : null}
 
           {calc ? (
-            <div className="grid grid-cols-1 gap-4 rounded-xl border border-accent/35 bg-surface p-4 sm:grid-cols-3">
-              <div className="min-w-0">
-                <p className="text-xs text-text-muted">
-                  Base amount ({rateDate ? `rate date ${rateDate}` : "date not entered"})
-                </p>
-                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-text-primary">
-                  ₹{calc.baseInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </p>
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 rounded-xl border border-accent/35 bg-surface p-4 sm:grid-cols-3">
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">
+                    Base amount ({rateDate ? `rate date ${rateDate}` : "date not entered"})
+                  </p>
+                  <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-text-primary">
+                    ₹{calc.baseInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">
+                    Estimated bank fee ({calc.markupPct}% + ₹{calc.flatInr}, excl. GST)
+                  </p>
+                  <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-amber-brand">
+                    ₹{calc.feeBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">Total before GST &amp; ATM operator fee</p>
+                  <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-accent">
+                    ₹{calc.totalBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-xs text-text-muted">
-                  Estimated bank fee ({calc.markupPct}% + ₹{calc.flatInr}, excl. GST)
-                </p>
-                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-amber-brand">
-                  ₹{calc.feeBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </p>
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs text-text-muted">Total before GST &amp; ATM operator fee</p>
-                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-accent">
-                  ₹{calc.totalBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </p>
+
+              <div className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-text-label">
+                    Side-by-side verified card comparison
+                  </h3>
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-primary">
+                    <input
+                      type="checkbox"
+                      checked={includeGst}
+                      onChange={(e) => setIncludeGst(e.target.checked)}
+                      className="h-4 w-4 accent-[var(--accent)]"
+                    />
+                    <span>Include 18% GST estimate on bank fee</span>
+                  </label>
+                </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {sideBySideCards.map((row) => (
+                    <div
+                      key={row.id}
+                      className="rounded-xl border border-border-subtle bg-surface-elevated p-3 text-xs"
+                    >
+                      <div className="font-semibold text-navy-brand">{row.bank}</div>
+                      <div className="text-[11px] text-text-muted">{row.product}</div>
+                      <div className="mt-2 font-mono text-base font-bold tabular-nums text-text-primary">
+                        +₹{row.totalFeeInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-text-muted">
+                        Total ₹
+                        {row.totalChargeInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                        {row.id === "sbi-travelcard" && isAtmWithdrawal
+                          ? " (+ per-FX ATM fee)"
+                          : ""}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           ) : (
@@ -468,13 +542,55 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
 
         <Card>
           <CardHeader>
-            <CardTitle>TCS on Foreign Remittances</CardTitle>
-            <p className="text-base font-semibold text-amber-brand">
-              Threshold: Unknown (needs verification)
+            <CardTitle>TCS on Foreign Remittances (Section 206C(1G))</CardTitle>
+            <p className="font-mono text-2xl font-semibold tabular-nums text-accent">
+              Threshold: ₹10,00,000 / FY
             </p>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm leading-relaxed text-text-muted">{PAYMENTS_OFFICIAL.tcs.note}</p>
+            <div className="grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-surface p-3 sm:grid-cols-2">
+              <label className="space-y-1 text-xs font-medium text-text-label sm:col-span-2">
+                <span>Purpose</span>
+                <select
+                  value={tcsPurpose}
+                  onChange={(e) => setTcsPurpose(e.target.value as TcsPurpose)}
+                  className="min-h-[40px] w-full rounded-lg border border-border-subtle bg-surface-elevated px-2.5 text-xs text-text-primary"
+                >
+                  <option value="other_lrs">Other LRS remittances (20% above ₹10L)</option>
+                  <option value="tour_package">Overseas tour package (5% to ₹10L, 20% excess)</option>
+                  <option value="education_medical">Education / medical (5% above ₹10L)</option>
+                  <option value="education_loan_80e">Education loan u/s 80E (0% exempt)</option>
+                </select>
+              </label>
+              <label className="space-y-1 text-xs font-medium text-text-label">
+                <span>Annual FY spend (INR)</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={50000}
+                  value={tcsAmount}
+                  onChange={(e) => setTcsAmount(e.target.value)}
+                  className="min-h-[40px] w-full rounded-lg border border-border-subtle bg-surface-elevated px-2.5 font-mono text-xs tabular-nums text-text-primary"
+                />
+              </label>
+              <label className="flex min-h-[40px] cursor-pointer items-center gap-2 self-end text-xs text-text-primary">
+                <input
+                  type="checkbox"
+                  checked={tcsHasPan}
+                  onChange={(e) => setTcsHasPan(e.target.checked)}
+                  className="h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>Valid PAN provided</span>
+              </label>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border-subtle pt-2 sm:col-span-2">
+                <span className="text-xs text-text-muted">{tcsEstimate.ruleSummary}</span>
+                <span className="font-mono text-base font-bold tabular-nums text-navy-brand">
+                  Est. TCS: ₹{tcsEstimate.tcsInr.toLocaleString("en-IN")} (
+                  {tcsEstimate.effectiveRatePct}%)
+                </span>
+              </div>
+            </div>
+            <p className="text-xs leading-relaxed text-text-muted">{PAYMENTS_OFFICIAL.tcs.note}</p>
             <PaymentSourceBanner
               status={PAYMENTS_OFFICIAL.tcs.status}
               sourceUrl={PAYMENTS_OFFICIAL.tcs.source_url}
@@ -490,12 +606,24 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
       {/* UPI International */}
       <Card>
         <CardHeader>
-          <CardTitle>UPI International acceptance</CardTitle>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CardTitle>UPI International acceptance</CardTitle>
+            <Badge variant="success">
+              {PAYMENTS_OFFICIAL.upi_global.countries.length} countries (PIB)
+            </Badge>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm leading-relaxed text-text-muted">
             {PAYMENTS_OFFICIAL.upi_global.note}
           </p>
+          <div className="flex flex-wrap gap-2">
+            {PAYMENTS_OFFICIAL.upi_global.countries.map((country) => (
+              <Badge key={country} variant="neutral">
+                {country}
+              </Badge>
+            ))}
+          </div>
           <PaymentSourceBanner
             status={PAYMENTS_OFFICIAL.upi_global.status}
             sourceUrl={PAYMENTS_OFFICIAL.upi_global.source_url}
