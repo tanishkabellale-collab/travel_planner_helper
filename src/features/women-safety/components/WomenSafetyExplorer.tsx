@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -29,6 +30,14 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
   const [phone, setPhone] = useState("");
   const [shareText, setShareText] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [regionFilter, setRegionFilter] = useState("all");
+
+  const filteredLocalHelplines = useMemo(() => {
+    if (regionFilter === "all") return SAFETY_OFFICIAL.helplines;
+    return SAFETY_OFFICIAL.helplines.filter((h) =>
+      h.scope.toLowerCase().includes(regionFilter.toLowerCase()),
+    );
+  }, [regionFilter]);
 
   useEffect(() => {
     try {
@@ -241,19 +250,56 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
         </CardContent>
       </Card>
 
-      {/* District-specific extras (Pune — zero duplicates of national numbers) */}
+      {/* District-specific extras (Pune, Kerala, UP — zero duplicates of national numbers) */}
       <Card>
         <CardHeader>
-          <CardTitle>Local district extras (Pune example)</CardTitle>
-          <CardDescription>
-            District-only numbers not listed above. More states will be added as official
-            directories are verified.
-          </CardDescription>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <CardTitle>State &amp; district helplines</CardTitle>
+              <CardDescription>
+                Verified regional numbers not listed above. More states will be added as official
+                directories are verified.
+              </CardDescription>
+            </div>
+            <Link
+              href="/features/my-travel-kit"
+              className="dhruv-no-print inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-navy-brand hover:bg-surface-elevated"
+            >
+              Open Pocket Kit
+            </Link>
+          </div>
+          <fieldset className="mt-2 flex flex-wrap gap-2">
+            <legend className="sr-only">Filter regional helplines by state</legend>
+            {[
+              { id: "all", label: "All regions" },
+              { id: "pune", label: "Pune / MH" },
+              { id: "kerala", label: "Kerala" },
+              { id: "uttar pradesh", label: "Uttar Pradesh" },
+            ].map((chip) => {
+              const active = regionFilter === chip.id;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setRegionFilter(chip.id)}
+                  className={[
+                    "min-h-[34px] rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    active
+                      ? "border-accent bg-accent-soft text-accent"
+                      : "border-border-subtle bg-surface text-text-primary hover:border-[var(--card-hover-border)]",
+                  ].join(" ")}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </fieldset>
         </CardHeader>
 
         <CardContent>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {SAFETY_OFFICIAL.helplines.map((helpline) => {
+            {filteredLocalHelplines.map((helpline) => {
               const statusMeta = SAFETY_STATUS_META[helpline.status];
               return (
                 <li
@@ -500,7 +546,7 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
 
       <p
         role="note"
-        className="rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 text-xs leading-relaxed text-text-muted"
+        className="rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 pb-6 text-xs leading-relaxed text-text-muted md:pb-3"
       >
         <strong className="text-text-primary">Note:</strong> Helplines and official centre details
         can change without notice. Confirm with the linked official source whenever possible, and in
@@ -508,6 +554,31 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
         <strong className="text-text-primary">181</strong> directly. Safar Go provides sourced
         reference information — not legal or safety advice.
       </p>
+
+      {/* Mobile thumb-zone quick-dial bar (Design 3 pattern) */}
+      <section
+        aria-label="Quick emergency dial"
+        className="dhruv-no-print sticky bottom-16 z-20 flex items-center gap-2 rounded-2xl border border-danger/30 bg-surface-elevated/95 p-2 shadow-sm backdrop-blur md:hidden"
+      >
+        <a
+          href="tel:112"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-danger px-3 text-sm font-bold text-white"
+        >
+          Call 112
+        </a>
+        <a
+          href="tel:181"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-danger/40 bg-danger-soft px-3 text-sm font-bold text-danger"
+        >
+          Call 181
+        </a>
+        <Link
+          href="/features/my-travel-kit"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border-subtle bg-surface px-3 text-xs font-semibold text-navy-brand"
+        >
+          Kit
+        </Link>
+      </section>
     </div>
   );
 }

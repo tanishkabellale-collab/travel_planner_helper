@@ -10,6 +10,7 @@ export async function GET(request: NextRequest) {
   if (!rl.allowed) return rateLimitResponse(rl);
 
   const scope = (request.nextUrl.searchParams.get("scope") ?? "all").trim().toLowerCase();
+  const stateFilter = (request.nextUrl.searchParams.get("state") ?? "").trim().toLowerCase();
   if (scope !== "all" && scope !== "national" && scope !== "local") {
     return NextResponse.json(
       {
@@ -22,11 +23,29 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const localHelplines =
+    scope === "national"
+      ? []
+      : stateFilter
+        ? SAFETY_OFFICIAL.helplines.filter((h) => h.scope.toLowerCase().includes(stateFilter))
+        : SAFETY_OFFICIAL.helplines;
+
+  const oneStopCentres =
+    scope === "national"
+      ? []
+      : stateFilter
+        ? SAFETY_OFFICIAL.one_stop_centres.filter(
+            (c) =>
+              c.state.toLowerCase().includes(stateFilter) ||
+              c.district.toLowerCase().includes(stateFilter),
+          )
+        : SAFETY_OFFICIAL.one_stop_centres;
+
   return NextResponse.json(
     {
       national_helplines: scope === "local" ? [] : SAFETY_OFFICIAL.national_helplines,
-      local_helplines: scope === "national" ? [] : SAFETY_OFFICIAL.helplines,
-      one_stop_centres: scope === "national" ? [] : SAFETY_OFFICIAL.one_stop_centres,
+      local_helplines: localHelplines,
+      one_stop_centres: oneStopCentres,
       crime_statistics_status: SAFETY_OFFICIAL.crime_statistics.status,
     },
     {
