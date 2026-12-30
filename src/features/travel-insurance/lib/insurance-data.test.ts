@@ -12,14 +12,33 @@ describe("Feature #17 Travel Insurance — official policy wordings & hygiene", 
     assert.doesNotMatch(serialized, /Rs\.\s*\d+\s*\/\s*day|premium\s*[:=]\s*₹/i);
   });
 
-  it("includes 5 real insurer wordings with HTTPS links and flags older/UAT copies as needs_verification", () => {
-    assert.equal(INSURANCE_OFFICIAL.policies.length, 5);
+  it("includes 8 real insurer wordings/CIS with HTTPS links and flags older/UAT/CIS copies as needs_verification", () => {
+    assert.equal(INSURANCE_OFFICIAL.policies.length, 8);
     for (const policy of INSURANCE_OFFICIAL.policies) {
       assert.match(policy.source_url, /^https:\/\//);
       assert.ok(policy.covered_highlights.length >= 3);
       assert.ok(policy.key_exclusions.length >= 2);
       assert.ok(policy.pre_existing_lookback.length > 0);
     }
+
+    const niva = INSURANCE_OFFICIAL.policies.find((p) => p.id === "niva-bupa-travelassure");
+    assert.ok(niva);
+    assert.equal(niva.uin, "NBHTIOP26043V022526");
+    assert.equal(niva.status, "verified_official");
+    assert.match(niva.pre_existing_lookback, /48 months/i);
+
+    const star = INSURANCE_OFFICIAL.policies.find((p) => p.id === "star-health-travel-protect");
+    assert.ok(star);
+    assert.equal(star.uin, "IRDA/NL-HLT/SHAI/P-T/V.I/140/13-14");
+    assert.equal(star.status, "needs_verification");
+
+    const newIndia = INSURANCE_OFFICIAL.policies.find(
+      (p) => p.id === "new-india-overseas-travel-ease",
+    );
+    assert.ok(newIndia);
+    assert.equal(newIndia.uin, "NIATIO22220V012122");
+    assert.equal(newIndia.status, "verified_official");
+    assert.match(newIndia.pre_existing_lookback, /48 months/i);
 
     const sbi = INSURANCE_OFFICIAL.policies.find((p) => p.id === "sbi-general-travel");
     assert.ok(sbi);
