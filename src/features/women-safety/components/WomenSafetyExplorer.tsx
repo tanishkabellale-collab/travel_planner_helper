@@ -361,11 +361,36 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
           {shareText ? (
             <div className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4">
               <p className="break-all font-mono text-xs text-text-primary">{shareText}</p>
-              <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
-                Copy message
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
+                  Copy message
+                </Button>
+                <a
+                  href={`sms:${contacts[0]?.phone ?? ""}?body=${encodeURIComponent(shareText)}`}
+                  className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-navy-brand transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Open SMS draft{contacts[0] ? ` (${contacts[0].name})` : ""}
+                </a>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-accent transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Share on WhatsApp
+                </a>
+              </div>
             </div>
           ) : null}
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-3">
+            <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+              Print pocket safety card
+            </Button>
+            <span className="text-xs text-text-muted">
+              A browser cannot track your location in the background — only you send each message.
+            </span>
+          </div>
         </CardContent>
       </Card>
 

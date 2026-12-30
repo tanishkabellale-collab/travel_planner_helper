@@ -134,6 +134,7 @@ export function VisaCheckerExplorer({
   const [draftPurpose, setDraftPurpose] = useState<VisaPurpose>(input.purpose);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [result, setResult] = useState<VisaChecklistResult | null>(initialResult);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -266,6 +267,16 @@ export function VisaCheckerExplorer({
       window.setTimeout(() => setCopiedSummary(false), 2500);
     } catch {
       setCopiedSummary(false);
+    }
+  }
+
+  async function handleCopyShareLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      setCopiedLink(false);
     }
   }
 
@@ -542,12 +553,18 @@ export function VisaCheckerExplorer({
                   </h2>
                   <p className="text-xs text-text-muted">{result.checklistLabel}</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs text-text-primary tabular-nums">
                     {checkedCount}/{result.documents.length} checked
                   </span>
                   <Button type="button" variant="outline" size="sm" onClick={handleCopySummary}>
                     {copiedSummary ? "Copied summary" : "Copy summary"}
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" onClick={handleCopyShareLink}>
+                    {copiedLink ? "Link copied" : "Share link"}
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+                    Print checklist
                   </Button>
                 </div>
               </div>
