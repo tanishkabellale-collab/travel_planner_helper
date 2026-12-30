@@ -183,3 +183,40 @@ export function estimateTcs206C1G(params: {
       : "Overseas tour package (no PAN): 10% up to ₹10 lakh/FY and 20% on the amount above ₹10 lakh.",
   };
 }
+
+export interface DccComparison {
+  localCurrencyTotalInr: number;
+  dccTotalInr: number;
+  extraCostInr: number;
+  extraCostPct: number;
+}
+
+/**
+ * Compares paying in local currency vs accepting merchant Dynamic Currency Conversion (DCC).
+ * Uses verified bank markup percentages; merchantSpreadPct is user-controlled because each
+ * terminal sets its own exchange spread.
+ */
+export function estimateDccComparison(params: {
+  baseInr: number;
+  bankForexMarkupPct: number;
+  bankDccMarkupPct: number;
+  merchantSpreadPct: number;
+  includeGst?: boolean;
+}): DccComparison {
+  const base = Number.isFinite(params.baseInr) && params.baseInr > 0 ? params.baseInr : 0;
+  const gstMult = params.includeGst ? 1.18 : 1;
+  const spread = Math.max(0, Number.isFinite(params.merchantSpreadPct) ? params.merchantSpreadPct : 0);
+
+  const localFee = base * (Math.max(0, params.bankForexMarkupPct) / 100) * gstMult;
+  const localCurrencyTotalInr = round2(base + localFee);
+
+  const merchantBase = base * (1 + spread / 100);
+  const dccFee = merchantBase * (Math.max(0, params.bankDccMarkupPct) / 100) * gstMult;
+  const dccTotalInr = round2(merchantBase + dccFee);
+
+  const extraCostInr = round2(dccTotalInr - localCurrencyTotalInr);
+  const extraCostPct =
+    localCurrencyTotalInr > 0 ? round2((extraCostInr / localCurrencyTotalInr) * 100) : 0;
+
+  return { localCurrencyTotalInr, dccTotalInr, extraCostInr, extraCostPct };
+}

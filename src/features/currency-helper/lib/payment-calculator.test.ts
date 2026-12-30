@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { compareBankCardFees, estimateTcs206C1G, TCS_THRESHOLD_INR } from "./payment-calculator";
+import {
+  compareBankCardFees,
+  estimateDccComparison,
+  estimateTcs206C1G,
+  TCS_THRESHOLD_INR,
+} from "./payment-calculator";
 
 describe("Feature #12 Currency & Payments — card fee comparison & TCS 206C(1G)", () => {
   it("compares HDFC, ICICI, and SBI fees accurately including DCC, ATM, and 18% GST", () => {
@@ -36,5 +41,18 @@ describe("Feature #12 Currency & Payments — card fee comparison & TCS 206C(1G)
     assert.equal(estimateTcs206C1G({ purpose: "other_lrs", amountInr: 1_500_000 }).tcsInr, 100_000);
     // Tour package ₹12L: 5% on ₹10L (50k) + 20% on ₹2L (40k) = ₹90,000
     assert.equal(estimateTcs206C1G({ purpose: "tour_package", amountInr: 1_200_000 }).tcsInr, 90_000);
+  });
+
+  it("compares paying in local currency vs merchant DCC honestly with GST", () => {
+    const cmp = estimateDccComparison({
+      baseInr: 10_000,
+      bankForexMarkupPct: 3.5,
+      bankDccMarkupPct: 3.5,
+      merchantSpreadPct: 4.0,
+      includeGst: true,
+    });
+    assert.ok(cmp.dccTotalInr > cmp.localCurrencyTotalInr);
+    assert.equal(cmp.localCurrencyTotalInr, 10_413);
+    assert.ok(cmp.extraCostInr > 400);
   });
 });

@@ -8,6 +8,7 @@ import { CurrencyIcon, ShieldIcon } from "@/components/ui/Icons";
 import { PAYMENT_RULES_STALE_DAYS, PAYMENTS_OFFICIAL } from "../data/payments-official-data";
 import {
   compareBankCardFees,
+  estimateDccComparison,
   estimateTcs206C1G,
   type TcsPurpose,
 } from "../lib/payment-calculator";
@@ -131,6 +132,8 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
   ]);
 
   const [includeGst, setIncludeGst] = useState(true);
+  const [merchantSpreadPct, setMerchantSpreadPct] = useState(4);
+  const [copiedBreakdown, setCopiedBreakdown] = useState(false);
   const [tcsPurpose, setTcsPurpose] = useState<TcsPurpose>("other_lrs");
   const [tcsAmount, setTcsAmount] = useState("1200000");
   const [tcsHasPan, setTcsHasPan] = useState(true);
@@ -148,6 +151,45 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
         : [],
     [calc, useDcc, isAtmWithdrawal, includeGst],
   );
+
+  const dccCompare = useMemo(() => {
+    if (!calc) return null;
+    const bankForex =
+      selectedBank && selectedBank.forex_markup_pct !== null
+        ? selectedBank.forex_markup_pct
+        : Number(customMarkupPct) || 0;
+    const bankDcc =
+      selectedBank && selectedBank.dcc_markup_pct !== null ? selectedBank.dcc_markup_pct : 0;
+    return estimateDccComparison({
+      baseInr: calc.baseInr,
+      bankForexMarkupPct: bankForex,
+      bankDccMarkupPct: bankDcc,
+      merchantSpreadPct,
+      includeGst,
+    });
+  }, [calc, customMarkupPct, includeGst, merchantSpreadPct, selectedBank]);
+
+  async function handleCopyBreakdown() {
+    if (!calc || !dccCompare) return;
+    const lines = [
+      `Safar Go FX & Card Fee Estimate (${foreignAmount} ${currencyCode})`,
+      `Indicative rate: ₹${effectiveRate} / ${currencyCode} (date: ${rateDate || "manual"})`,
+      `Base INR: ₹${calc.baseInr.toFixed(2)}`,
+      ...sideBySideCards.map(
+        (row) =>
+          `${row.bank} (${row.product}): +₹${row.totalFeeInr.toFixed(2)} → Total ₹${row.totalChargeInr.toFixed(2)}`,
+      ),
+      `Local vs DCC (merchant spread ${merchantSpreadPct}%): Local ₹${dccCompare.localCurrencyTotalInr.toFixed(2)} vs DCC ₹${dccCompare.dccTotalInr.toFixed(2)} (+₹${dccCompare.extraCostInr.toFixed(2)})`,
+      "Note: Estimate only — final settlement depends on your card issuer & merchant rate.",
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedBreakdown(true);
+      window.setTimeout(() => setCopiedBreakdown(false), 2500);
+    } catch {
+      setCopiedBreakdown(false);
+    }
+  }
 
   const tcsEstimate = useMemo(
     () =>
@@ -440,6 +482,79 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
                   ))}
                 </div>
               </div>
+
+              {dccCompare ? (
+                <div className="space-y-3 rounded-xl border border-amber-brand/40 bg-amber-soft/50 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-navy-brand">
+                        Pay in {currencyCode} vs Pay in INR (DCC trap estimator)
+                      </h3>
+                      <p className="text-[11px] text-text-muted">
+                        Uses your selected bank&apos;s verified forex/DCC markup plus an adjustable
+                        illustrative merchant rate spread.
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleCopyBreakdown}
+                    >
+                      {copiedBreakdown ? "Copied breakdown" : "Copy breakdown"}
+                    </Button>
+                  </div>
+
+                  <label className="flex flex-wrap items-center gap-3 text-xs text-text-primary">
+                    <span className="font-medium">
+                      Merchant terminal spread: {merchantSpreadPct.toFixed(1)}%
+                    </span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={8}
+                      step={0.5}
+                      value={merchantSpreadPct}
+                      onChange={(e) => setMerchantSpreadPct(Number(e.target.value))}
+                      aria-label="Illustrative merchant DCC exchange spread percentage"
+                      className="w-40 accent-[var(--accent)]"
+                    />
+                  </label>
+
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
+                    <div className="rounded-xl border border-border-subtle bg-surface p-3">
+                      <div className="text-text-muted">Pay in {currencyCode} (local)</div>
+                      <div className="mt-1 font-mono text-base font-bold tabular-nums text-text-primary">
+                        ₹
+                        {dccCompare.localCurrencyTotalInr.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-border-subtle bg-surface p-3">
+                      <div className="text-text-muted">Pay in INR (DCC)</div>
+                      <div className="mt-1 font-mono text-base font-bold tabular-nums text-amber-brand">
+                        ₹
+                        {dccCompare.dccTotalInr.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-border-subtle bg-surface p-3">
+                      <div className="text-text-muted">Estimated difference</div>
+                      <div className="mt-1 font-mono text-base font-bold tabular-nums text-accent">
+                        {dccCompare.extraCostInr >= 0 ? "+" : ""}₹
+                        {dccCompare.extraCostInr.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}{" "}
+                        <span className="text-xs font-normal">
+                          ({dccCompare.extraCostPct.toFixed(1)}%)
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
           ) : (
             <div className="rounded-xl border border-border-subtle bg-surface p-4 text-sm text-text-muted">
