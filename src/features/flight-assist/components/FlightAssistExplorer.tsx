@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ExternalLinkIcon, PlaneIcon } from "@/components/ui/Icons";
 import { DGCA_OTP_SUMMARY } from "../data/dgca-otp-summary";
 import { AIRSEWA_PORTAL_URL, FLIGHT_OFFICIAL_SOURCES } from "../data/flights-official-data";
+import { buildAirlineClaimLetter } from "../lib/claim-letter";
 import {
   DEFAULT_FLIGHT_INPUT,
   evaluateFlightRights,
@@ -37,6 +38,18 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
   const [checkedEvidence, setCheckedEvidence] = useState<Record<string, boolean>>({});
   const [blockTimeDraft, setBlockTimeDraft] = useState(String(input.blockTimeHours));
   const [distanceDraft, setDistanceDraft] = useState(String(input.distanceKm));
+  const [showLetterBuilder, setShowLetterBuilder] = useState(false);
+  const [letterCopied, setLetterCopied] = useState(false);
+  const [claimDetails, setClaimDetails] = useState({
+    passengerName: "",
+    airlineName: "",
+    flightNumber: "",
+    pnr: "",
+    travelDate: "",
+    route: "",
+    pirOrRef: "",
+    extraNotes: "",
+  });
 
   useEffect(() => {
     setBlockTimeDraft(String(input.blockTimeHours));
@@ -121,7 +134,32 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
 
   const result = useMemo(() => evaluateFlightRights(input), [input]);
   const sourceRecord = FLIGHT_OFFICIAL_SOURCES[result.sourceId];
-  const readyEvidenceCount = result.evidenceToKeep.filter((item) => checkedEvidence[item]).length;
+  const checkedEvidenceList = result.evidenceToKeep.filter((item) => checkedEvidence[item]);
+  const readyEvidenceCount = checkedEvidenceList.length;
+  const claimLetter = useMemo(
+    () => buildAirlineClaimLetter(result, claimDetails, checkedEvidenceList),
+    [checkedEvidenceList, claimDetails, result],
+  );
+
+  async function handleCopyLetter() {
+    try {
+      await navigator.clipboard.writeText(claimLetter.body);
+      setLetterCopied(true);
+      window.setTimeout(() => setLetterCopied(false), 2500);
+    } catch {
+      setLetterCopied(false);
+    }
+  }
+
+  function handleDownloadLetter() {
+    const blob = new Blob([claimLetter.body], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `safargo-flight-grievance-${input.incident}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   return (
     <div className="space-y-6">
@@ -472,6 +510,116 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
             nowMs={nowMs}
           />
         </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <CardTitle>Draft Nodal Officer / AirSewa complaint letter</CardTitle>
+              <CardDescription>
+                Generate a formal, rule-cited grievance email ready to send to your airline or paste
+                into AirSewa. Processed 100% in your browser — nothing is stored or uploaded.
+              </CardDescription>
+            </div>
+            <Button
+              type="button"
+              variant={showLetterBuilder ? "outline" : "primary"}
+              size="sm"
+              onClick={() => setShowLetterBuilder((prev) => !prev)}
+            >
+              {showLetterBuilder ? "Hide letter builder" : "Draft complaint letter"}
+            </Button>
+          </div>
+        </CardHeader>
+
+        {showLetterBuilder ? (
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { key: "passengerName", label: "Passenger name", placeholder: "Full name on ticket" },
+                { key: "airlineName", label: "Airline", placeholder: "e.g. IndiGo, Air India" },
+                { key: "flightNumber", label: "Flight number", placeholder: "e.g. 6E-512" },
+                { key: "pnr", label: "PNR / booking ref", placeholder: "6-char PNR" },
+                { key: "travelDate", label: "Travel date", placeholder: "YYYY-MM-DD" },
+                { key: "route", label: "Route", placeholder: "e.g. PNQ → DEL" },
+              ].map((field) => (
+                <label key={field.key} className="block min-w-0 space-y-1">
+                  <span className="block text-xs font-semibold text-text-label">{field.label}</span>
+                  <input
+                    type={field.key === "travelDate" ? "date" : "text"}
+                    value={claimDetails[field.key as keyof typeof claimDetails]}
+                    onChange={(event) =>
+                      setClaimDetails((prev) => ({
+                        ...prev,
+                        [field.key]: event.target.value,
+                      }))
+                    }
+                    placeholder={field.placeholder}
+                    className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  />
+                </label>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block min-w-0 space-y-1">
+                <span className="block text-xs font-semibold text-text-label">
+                  PIR / complaint ref (optional)
+                </span>
+                <input
+                  type="text"
+                  value={claimDetails.pirOrRef}
+                  onChange={(event) =>
+                    setClaimDetails((prev) => ({ ...prev, pirOrRef: event.target.value }))
+                  }
+                  placeholder="e.g. PIR-PNQ-441"
+                  className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                />
+              </label>
+              <label className="block min-w-0 space-y-1">
+                <span className="block text-xs font-semibold text-text-label">
+                  Extra details (optional)
+                </span>
+                <input
+                  type="text"
+                  value={claimDetails.extraNotes}
+                  onChange={(event) =>
+                    setClaimDetails((prev) => ({ ...prev, extraNotes: event.target.value }))
+                  }
+                  placeholder="e.g. Delay duration, damaged item notes"
+                  className="min-h-[42px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-1.5 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                />
+              </label>
+            </div>
+
+            <textarea
+              readOnly
+              rows={12}
+              aria-label="Generated complaint letter preview"
+              value={claimLetter.body}
+              className="w-full rounded-xl border border-border-subtle bg-surface p-3 font-mono text-xs leading-relaxed text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            />
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button type="button" variant="primary" size="sm" onClick={handleCopyLetter}>
+                {letterCopied ? "Copied letter" : "Copy letter"}
+              </Button>
+              <Button type="button" variant="outline" size="sm" onClick={handleDownloadLetter}>
+                Download .txt
+              </Button>
+              <a
+                href={AIRSEWA_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-border-subtle bg-surface px-3 text-xs font-semibold text-accent hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Open AirSewa
+                <ExternalLinkIcon className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </CardContent>
+        ) : null}
       </Card>
 
       <Card>
