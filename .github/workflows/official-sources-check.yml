@@ -1,0 +1,34 @@
+name: Official Sources Health Check
+
+on:
+  schedule:
+    # Weekly Monday 04:00 UTC (09:30 IST) — read-only drift & staleness report
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check official government & insurer source URLs
+        run: node scripts/refresh/check-official-sources.mjs --write source-health-report.json
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-source-health-report
+          path: source-health-report.json
+          retention-days: 30
