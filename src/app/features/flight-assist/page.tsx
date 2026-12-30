@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -8,6 +9,18 @@ import { LoadingState } from "@/components/ui/StateViews";
 import { FlightAssistExplorer } from "@/features/flight-assist/components/FlightAssistExplorer";
 import { resolveSupportedState } from "@/lib/state-theme";
 import { getCurrentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Flight Delay, Refund & Baggage Rights (DGCA) | Safar Go",
+  description:
+    "Check Indian DGCA CAR passenger rights, Rs. 20,000 domestic & 1,519 SDR international baggage caps, AirSewa steps, and generate a formal complaint letter.",
+  openGraph: {
+    title: "Flight & Baggage Assist (DGCA Rules) — Safar Go",
+    description:
+      "Know your exact compensation rule and draft a ready-to-send airline Nodal Officer / AirSewa complaint in seconds.",
+    type: "website",
+  },
+};
 
 export const dynamic = "force-dynamic";
 

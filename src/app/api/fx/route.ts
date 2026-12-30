@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { checkRateLimit, rateLimitResponse } from "@/features/shared-dhruv/api-rate-limit";
 
 const SUPPORTED = ["USD", "EUR", "GBP", "JPY", "AED", "SGD", "AUD", "CAD", "CHF", "THB"] as const;
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
@@ -23,10 +24,13 @@ const globalForFx = globalThis as typeof globalThis & {
  * Supplement/Fallback: ExchangeRate-API Open Access (fills AED and acts as fallback; attribution shown).
  * Never invents rates — returns 503 if both providers are unreachable.
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const rl = checkRateLimit(request, "fx-rates", 60, 60_000);
+  if (!rl.allowed) return rateLimitResponse(rl);
+
   const cached = globalForFx.__safargoFxCache;
   if (cached && cached.expiresAt > Date.now()) {
-    return NextResponse.json({ ...cached.data, cache_hit: true });
+    return NextResponse.json({ ...cached.data, cache_hit: true }, { headers: rl.headers });
   }
 
   const inrPerUnit: Record<string, number> = {};
@@ -102,6 +106,7 @@ export async function GET() {
         { ...cached.data, cache_hit: true, stale: true },
         {
           headers: {
+            ...rl.headers,
             "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400",
           },
         },
@@ -114,7 +119,7 @@ export async function GET() {
           message: "Live reference rates are unavailable right now. Enter a rate manually.",
         },
       },
-      { status: 503 },
+      { status: 503, headers: rl.headers },
     );
   }
 
@@ -132,6 +137,7 @@ export async function GET() {
     { ...payload, cache_hit: false, stale: false },
     {
       headers: {
+        ...rl.headers,
         "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=21600",
       },
     },

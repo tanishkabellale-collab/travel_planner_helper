@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -8,6 +9,18 @@ import { LoadingState } from "@/components/ui/StateViews";
 import { TravelInsuranceExplorer } from "@/features/travel-insurance/components/TravelInsuranceExplorer";
 import { resolveSupportedState } from "@/lib/state-theme";
 import { getCurrentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Indian Travel Insurance Wording Comparison | Safar Go",
+  description:
+    "Side-by-side factual comparison of eight official Indian insurer policy wordings & CIS (Tata AIG, Bajaj, Go Digit, SBI, Reliance, Niva Bupa, Star Health, New India).",
+  openGraph: {
+    title: "Travel Insurance Policy Comparison — Safar Go",
+    description:
+      "Compare pre-existing lookbacks, free-look periods, exclusions, and grievance contacts directly from official PDFs. No rankings or sales.",
+    type: "website",
+  },
+};
 
 export const dynamic = "force-dynamic";
 
