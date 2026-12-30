@@ -105,6 +105,27 @@ const SOURCES = [
     url: "https://www.newindia.co.in/assets/docs/know-more/travel/overseas-travel-policy/Policy%20Clause%20Overseas%20Travel%20Ease%20Policy%20(Business%20&%20Holiday)%20110520222.pdf",
     lastVerified: "2026-12-30",
   },
+  {
+    feature: "#17 Insurance",
+    id: "chola_ms_global_travel",
+    label: "Chola MS Global Travel Insurance PDF",
+    url: "https://www.cholainsurance.com/documents/20121/o/Global%20Travel%20Insurance%20CHOTIOP26037V012526-Policywording.pdf/56c81571-b849-4a5b-3666-3238706b28f8",
+    lastVerified: "2026-12-30",
+  },
+  {
+    feature: "#2 Safety",
+    id: "wcd_osc_dashboard",
+    label: "MWCD Sakhi One Stop Centre Dashboard",
+    url: "https://wcd.gov.in/osc-dashboard",
+    lastVerified: "2026-12-30",
+  },
+  {
+    feature: "#2 Safety",
+    id: "ncrb_cii",
+    label: "NCRB Crime in India Portal",
+    url: "https://ncrb.gov.in/crime-in-india.html",
+    lastVerified: "2026-12-30",
+  },
 ];
 
 function computeAgeDays(isoDate, nowMs) {

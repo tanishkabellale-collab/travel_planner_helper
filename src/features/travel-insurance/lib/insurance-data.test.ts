@@ -12,14 +12,21 @@ describe("Feature #17 Travel Insurance — official policy wordings & hygiene", 
     assert.doesNotMatch(serialized, /Rs\.\s*\d+\s*\/\s*day|premium\s*[:=]\s*₹/i);
   });
 
-  it("includes 8 real insurer wordings/CIS with HTTPS links and flags older/UAT/CIS copies as needs_verification", () => {
-    assert.equal(INSURANCE_OFFICIAL.policies.length, 8);
+  it("includes 9 real insurer wordings/CIS with HTTPS links and flags older/UAT/CIS copies as needs_verification", () => {
+    assert.equal(INSURANCE_OFFICIAL.policies.length, 9);
     for (const policy of INSURANCE_OFFICIAL.policies) {
       assert.match(policy.source_url, /^https:\/\//);
       assert.ok(policy.covered_highlights.length >= 3);
       assert.ok(policy.key_exclusions.length >= 2);
       assert.ok(policy.pre_existing_lookback.length > 0);
     }
+
+    const chola = INSURANCE_OFFICIAL.policies.find((p) => p.id === "chola-ms-global-travel");
+    assert.ok(chola);
+    assert.equal(chola.uin, "CHOTIOP26037V012526");
+    assert.equal(chola.irdai_reg_no, "123");
+    assert.equal(chola.status, "verified_official");
+    assert.match(chola.free_look_period, /30 days/i);
 
     const niva = INSURANCE_OFFICIAL.policies.find((p) => p.id === "niva-bupa-travelassure");
     assert.ok(niva);

@@ -13,7 +13,7 @@ import { getCurrentUser } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: "Indian Travel Insurance Wording Comparison | Safar Go",
   description:
-    "Side-by-side factual comparison of eight official Indian insurer policy wordings & CIS (Tata AIG, Bajaj, Go Digit, SBI, Reliance, Niva Bupa, Star Health, New India).",
+    "Side-by-side factual comparison of nine official Indian insurer policy wordings & CIS (Tata AIG, Bajaj, Go Digit, SBI, Reliance, Niva Bupa, Star Health, New India, Chola MS).",
   openGraph: {
     title: "Travel Insurance Policy Comparison — Safar Go",
     description:
@@ -51,7 +51,7 @@ export default async function TravelInsurancePage({ searchParams }: TravelInsura
         <PageHeader
           eyebrow="Feature 17 · Safety & Health"
           title="Travel Insurance Guide & Wording Comparison"
-          description="Plain-language comparison extracted from eight official Indian insurer policy wordings and Customer Information Sheets (older/UAT/CIS copies flagged for verification). No premiums, rankings, recommendations, or sales."
+          description="Plain-language comparison extracted from nine official Indian insurer policy wordings and Customer Information Sheets (older/UAT/CIS copies flagged for verification). No premiums, rankings, recommendations, or sales."
           actions={<Badge variant="accent">Official Policy Wordings &amp; IRDAI</Badge>}
         />
 

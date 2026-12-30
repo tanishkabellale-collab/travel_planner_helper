@@ -244,6 +244,38 @@ export const INSURANCE_OFFICIAL_RAW = {
       status: "verified_official",
     },
     {
+      id: "chola-ms-global-travel",
+      insurer: "Cholamandalam MS General Insurance Company Limited",
+      product: "Global Travel Insurance",
+      uin: "CHOTIOP26037V012526",
+      irdai_reg_no: "123",
+      document_type: "Full Policy Wording (62 pages)",
+      pre_existing_lookback:
+        "Pre-existing conditions excluded from scope of cover (36 months reference noted prior to commencement of overseas travel; verify exact plan/schedule endorsement).",
+      free_look_period:
+        "30 days from date of receipt for Annual Multi-Trip Policy (verify single-trip rules on schedule).",
+      covered_highlights: [
+        "Emergency Medical Expenses (Medex, incl. COVID-19 stabilisation sub-limit per schedule)",
+        "Trip Cancellation & Trip Delay (subject to schedule deductible, e.g. 4 hours)",
+        "Loss of Checked-in Baggage (per plan schedule)",
+        "Loss of Passport and Travel Documents (per plan schedule)",
+      ],
+      key_exclusions: [
+        "Pre-existing condition(s) / diseases / illnesses and their complications",
+        "Alcoholism, drunkenness, or abuse of drugs (and treatment of alcoholism or drug dependency)",
+        "Any cover limits, deductibles, and sub-limits noted in the Schedule of Benefits",
+      ],
+      grievance_and_claims:
+        "Toll-free 1800 208 9100 / customercare@cholams.murugappa.com (Senior citizens: seniorcitizensupport@cholams.murugappa.com). Escalation: Insurance Ombudsman or IRDAI Bima Bharosa.",
+      source_url:
+        "https://www.cholainsurance.com/documents/20121/o/Global%20Travel%20Insurance%20CHOTIOP26037V012526-Policywording.pdf/56c81571-b849-4a5b-3666-3238706b28f8",
+      publisher: "Cholamandalam MS General Insurance Company Limited",
+      licence: "Insurer public policy wording PDF",
+      published_date: "2025-26",
+      fetched_at: "2026-12-30T17:55:00.000Z",
+      status: "verified_official",
+    },
+    {
       id: "reliance-general-schengen",
       insurer: "Reliance General Insurance Company Limited",
       product: "Reliance Travel Care Policy – Schengen Plan",
