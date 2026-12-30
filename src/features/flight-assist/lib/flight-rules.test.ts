@@ -262,7 +262,7 @@ describe("Feature #15 Flight & Baggage Assist — deterministic rules engine", (
     assert.ok(nameFix.exceptions.some((item) => item.includes("not transferable")));
   });
 
-  it("returns verified 1,519 SDR Montreal Convention cap for international baggage and Unknown for domestic", () => {
+  it("returns verified 1,519 SDR international cap (noting 1,131 SDR lag) and Rs. 20,000 domestic cap", () => {
     const internationalBag = evaluateFlightRights({
       incident: "baggage",
       scope: "international",
@@ -271,6 +271,7 @@ describe("Feature #15 Flight & Baggage Assist — deterministic rules engine", (
     assert.equal(internationalBag.status, "verified_official");
     assert.equal(internationalBag.sourceId, "montreal_convention");
     assert.match(internationalBag.compensationRule, /1,519 SDR/);
+    assert.ok(internationalBag.eligibilityNotes.some((n) => n.includes("1,131 SDR")));
     assert.doesNotMatch(JSON.stringify(internationalBag), /HTTP 403/i);
     assert.equal(
       FLIGHT_OFFICIAL_SOURCES.montreal_convention.sourceUrl,
@@ -282,8 +283,10 @@ describe("Feature #15 Flight & Baggage Assist — deterministic rules engine", (
       scope: "domestic",
       notice: "bag_lost_or_damaged",
     });
-    assert.equal(domesticBag.status, "unknown");
-    assert.match(domesticBag.compensationRule, /Unknown/i);
+    assert.equal(domesticBag.status, "verified_official");
+    assert.equal(domesticBag.sourceId, "sansad_baggage_2026");
+    assert.match(domesticBag.compensationRule, /Rs\. 20,000 per passenger/);
+    assert.match(domesticBag.compensationRule, /Rs\. 350\/kg/);
   });
 
   it("rejects invalid rule inputs and safely normalizes malformed URL query parameters", () => {

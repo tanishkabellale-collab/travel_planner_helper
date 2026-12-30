@@ -519,19 +519,30 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
                   >
                     {carrier.trend_6m.map((pt) => {
                       const scaledPct = Math.max(4, Math.min(100, ((pt.otp_pct - 40) / 60) * 100));
+                      const isLowSample = pt.days < 10;
                       return (
                         <div
                           key={pt.month}
                           className="flex min-w-0 flex-1 flex-col items-center gap-1"
                         >
-                          <span className="font-mono text-[10px] text-text-muted tabular-nums">
-                            {pt.otp_pct.toFixed(0)}%
+                          <span
+                            className={[
+                              "font-mono text-[10px] tabular-nums",
+                              isLowSample ? "font-semibold text-amber-brand" : "text-text-muted",
+                            ].join(" ")}
+                          >
+                            {pt.otp_pct.toFixed(0)}%{isLowSample ? "*" : ""}
                           </span>
                           <div className="flex h-16 w-full items-end rounded-sm bg-surface-elevated">
                             <div
-                              className="w-full rounded-sm bg-accent"
+                              className={[
+                                "w-full rounded-sm",
+                                isLowSample
+                                  ? "border border-dashed border-amber-brand/80 bg-amber-brand/60"
+                                  : "bg-accent",
+                              ].join(" ")}
                               style={{ height: `${scaledPct}%` }}
-                              title={`${pt.month}: ${pt.otp_pct}% (${pt.days} day${pt.days === 1 ? "" : "s"} reported)`}
+                              title={`${pt.month}: ${pt.otp_pct}% (${pt.days} day${pt.days === 1 ? "" : "s"} reported${isLowSample ? " — low sample" : ""})`}
                             />
                           </div>
                           <span className="font-mono text-[10px] text-text-muted tabular-nums">
@@ -543,12 +554,21 @@ export function FlightAssistExplorer({ evaluatedAtIso }: FlightAssistExplorerPro
                   </div>
                 </div>
 
-                <p className="text-[11px] text-text-muted">
-                  Latest bar ({carrier.trend_6m[carrier.trend_6m.length - 1]?.month}) reflects only{" "}
-                  {carrier.days_reported_latest} reported day
-                  {carrier.days_reported_latest === 1 ? "" : "s"}; rely on the 12-month average for
-                  stability.
-                </p>
+                {carrier.trend_6m.some((pt) => pt.days < 10) ? (
+                  <p className="inline-flex items-center gap-1.5 rounded-lg border border-amber-brand/40 bg-amber-soft px-2.5 py-1 text-[11px] font-medium text-text-primary">
+                    <span>* Low sample ({carrier.days_reported_latest}d):</span>
+                    <span className="font-normal text-text-muted">
+                      {carrier.trend_6m[carrier.trend_6m.length - 1]?.month} reflects only{" "}
+                      {carrier.days_reported_latest} reported day
+                      {carrier.days_reported_latest === 1 ? "" : "s"}; rely on the 12-month average.
+                    </span>
+                  </p>
+                ) : (
+                  <p className="text-[11px] text-text-muted">
+                    Latest bar ({carrier.trend_6m[carrier.trend_6m.length - 1]?.month}) reflects{" "}
+                    {carrier.days_reported_latest} reported days.
+                  </p>
+                )}
               </div>
             ))}
           </div>

@@ -54,4 +54,17 @@ export const FLIGHT_OFFICIAL_SOURCES: Record<FlightSourceKey, FlightSourceRecord
     status: "verified_official",
     note: "Verified from official Canadian Transportation Agency table: checked/unchecked baggage cap is 1,519 SDR per passenger (Article 22(2)) and passenger delay cap is 6,303 SDR (Article 22(1)), effective 28 Dec 2024. Actual SDR-to-INR value depends on IMF daily exchange rates.",
   },
+  sansad_baggage_2026: {
+    id: "sansad_baggage_2026",
+    citation:
+      "Lok Sabha Unstarred Question No. 3446 (12 March 2026) — Ministry of Civil Aviation reply on baggage liability",
+    sourceUrl:
+      "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU3446_7Wo3BC.pdf?source=lsapps",
+    publisher: "Parliament of India / Ministry of Civil Aviation (MoS Shri Murlidhar Mohol)",
+    licence: "Official Parliamentary answer (public government record)",
+    publishedDate: "2026-03-12",
+    fetchedAt: "2026-12-30T14:30:00.000Z",
+    status: "verified_official",
+    note: "States domestic carrier liability caps of Rs. 20,000 per passenger for baggage (loss, delay, or damage) and Rs. 350/kg for cargo. Note: For international carriage, this March 2026 reply still cites the pre-review 1,131 SDR baggage cap (19 SDR/kg cargo), whereas ICAO's 2024 review effective 28 Dec 2024 raised the Montreal Convention ceiling to 1,519 SDR.",
+  },
 };

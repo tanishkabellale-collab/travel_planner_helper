@@ -281,8 +281,8 @@ export function evaluateFlightRights(input: FlightRuleInput): FlightRuleResult {
 
   const m4Source = FLIGHT_OFFICIAL_SOURCES.dgca_m4;
   const m2Source = FLIGHT_OFFICIAL_SOURCES.dgca_m2;
-  const airsewaSource = FLIGHT_OFFICIAL_SOURCES.airsewa;
   const montrealSource = FLIGHT_OFFICIAL_SOURCES.montreal_convention;
+  const sansadBaggageSource = FLIGHT_OFFICIAL_SOURCES.sansad_baggage_2026;
 
   const scopeNotes: readonly string[] =
     scope === "international"
@@ -764,6 +764,7 @@ export function evaluateFlightRights(input: FlightRuleInput): FlightRuleResult {
       eligibilityNotes: [
         ...scopeNotes,
         "1,519 SDR is a statutory ceiling (not an automatic flat payout) — keep receipts to substantiate loss or reasonable interim expenses.",
+        "Regulatory-lag note: India's Lok Sabha Unstarred Q. No. 3446 (12 March 2026) still quoted the earlier 1,131 SDR international baggage cap (19 SDR/kg cargo). Confirm the active treaty ceiling applied to your route with your carrier.",
       ],
     };
   }
@@ -773,12 +774,12 @@ export function evaluateFlightRights(input: FlightRuleInput): FlightRuleResult {
     entitlement:
       "Report immediately at the airline arrivals baggage counter and secure a Property Irregularity Report (PIR) before leaving the terminal.",
     compensationRule:
-      "Unknown from fetched DGCA CAR PDFs: Domestic checked baggage INR limits depend on the Carriage by Air Act schedule and each airline's Conditions of Carriage.",
+      "Up to Rs. 20,000 per passenger for loss, delay, or damage to baggage on domestic carriage (cargo cap: Rs. 350/kg), as confirmed by the Ministry of Civil Aviation in Lok Sabha Unstarred Q. No. 3446 (12 March 2026).",
     citation:
-      "AirSewa guidance & airline Conditions of Carriage (domestic statutory limit Unknown here)",
-    sourceId: "airsewa",
-    sourceUrl: airsewaSource.sourceUrl,
-    status: "unknown",
+      "Lok Sabha Unstarred Q. No. 3446 (12 March 2026) — Ministry of Civil Aviation reply (Carriage by Air Act limits)",
+    sourceId: "sansad_baggage_2026",
+    sourceUrl: sansadBaggageSource.sourceUrl,
+    status: "verified_official",
     evidenceToKeep: BAGGAGE_EVIDENCE,
     complaintSteps: COMMON_STEPS,
     exceptions: [
@@ -786,6 +787,7 @@ export function evaluateFlightRights(input: FlightRuleInput): FlightRuleResult {
       "Electronics, jewellery, keys, cash, and essential medicines are normally excluded from checked-baggage carrier liability.",
     ],
     eligibilityNotes: [
+      "Rs. 20,000 is a statutory ceiling (not an automatic flat payout) — keep purchase receipts and your PIR to substantiate loss or interim expenses.",
       "Check your airline's domestic Conditions of Carriage and escalate delayed settlements on AirSewa.",
     ],
   };
