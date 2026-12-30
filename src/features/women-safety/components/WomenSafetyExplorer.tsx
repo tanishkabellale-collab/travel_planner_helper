@@ -10,6 +10,10 @@ import {
   SAFETY_OFFICIAL,
   SAFETY_RULES_STALE_DAYS,
 } from "../data/safety-official-data";
+import {
+  parseTrustedContactsJson,
+  serializeTrustedContacts,
+} from "../lib/safety-contacts";
 import type { TrustedContact } from "../types";
 import { SAFETY_STATUS_META, SafetySourceBanner } from "./SafetySourceBanner";
 
@@ -77,6 +81,31 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
       // Ignore restricted storage
     }
     setStatusMsg("All trusted contacts deleted from this device.");
+  }
+
+  function handleExportContacts() {
+    const blob = new Blob([serializeTrustedContacts(contacts.map((c) => ({ ...c, relation: "" })))], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "safargo-trusted-contacts.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatusMsg("Exported trusted contacts JSON backup.");
+  }
+
+  async function handleImportContacts(file: File | null) {
+    if (!file) return;
+    const text = await file.text();
+    const res = parseTrustedContactsJson(text);
+    if (!res.ok) {
+      setStatusMsg(res.error);
+      return;
+    }
+    saveContacts(res.contacts.map(({ id, name: n, phone: p }) => ({ id, name: n, phone: p })));
+    setStatusMsg(`Imported ${res.contacts.length} trusted contact${res.contacts.length === 1 ? "" : "s"}.`);
   }
 
   // Location NEVER leaves the device unless the user explicitly clicks this button.
@@ -351,11 +380,30 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
                 individual entries or delete all at any time.
               </CardDescription>
             </div>
-            {contacts.length > 0 ? (
-              <Button type="button" variant="outline" size="sm" onClick={handleClearAll}>
-                Delete all contacts
-              </Button>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              {contacts.length > 0 ? (
+                <Button type="button" variant="outline" size="sm" onClick={handleExportContacts}>
+                  Export JSON
+                </Button>
+              ) : null}
+              <label className="inline-flex min-h-[34px] cursor-pointer items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-text-primary transition-colors hover:bg-surface-elevated">
+                <span>Import JSON</span>
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  className="sr-only"
+                  onChange={(e) => {
+                    void handleImportContacts(e.target.files?.[0] ?? null);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+              {contacts.length > 0 ? (
+                <Button type="button" variant="outline" size="sm" onClick={handleClearAll}>
+                  Delete all
+                </Button>
+              ) : null}
+            </div>
           </div>
         </CardHeader>
 
