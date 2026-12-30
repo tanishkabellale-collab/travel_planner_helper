@@ -49,6 +49,52 @@ export function TravelInsuranceExplorer({ evaluatedAtIso }: TravelInsuranceExplo
   const [checked, setChecked] = useState<Record<number, boolean>>({});
   const [clauseFilter, setClauseFilter] = useState<ClauseFilter>("all");
   const [insurerQuery, setInsurerQuery] = useState("");
+  const [compareA, setCompareA] = useState(INSURANCE_OFFICIAL.policies[0]?.id ?? "");
+  const [compareB, setCompareB] = useState(
+    INSURANCE_OFFICIAL.policies[5]?.id ?? INSURANCE_OFFICIAL.policies[1]?.id ?? "",
+  );
+  const [copiedCompare, setCopiedCompare] = useState(false);
+
+  const policyA = useMemo(
+    () =>
+      INSURANCE_OFFICIAL.policies.find((p) => p.id === compareA) ?? INSURANCE_OFFICIAL.policies[0],
+    [compareA],
+  );
+  const policyB = useMemo(
+    () =>
+      INSURANCE_OFFICIAL.policies.find((p) => p.id === compareB) ??
+      INSURANCE_OFFICIAL.policies[1] ??
+      INSURANCE_OFFICIAL.policies[0],
+    [compareB],
+  );
+
+  async function handleCopyComparison() {
+    if (!policyA || !policyB) return;
+    const text = [
+      `Safar Go Travel Insurance Comparison (factual only — no recommendation)`,
+      ``,
+      `Policy A: ${policyA.insurer} — ${policyA.product} (UIN: ${policyA.uin})`,
+      `Status: ${policyA.status} | Pub: ${policyA.published_date ?? "Unknown"}`,
+      `PED Lookback: ${policyA.pre_existing_lookback}`,
+      `Free-look: ${policyA.free_look_period}`,
+      `Grievance: ${policyA.grievance_and_claims}`,
+      `PDF: ${policyA.source_url}`,
+      ``,
+      `Policy B: ${policyB.insurer} — ${policyB.product} (UIN: ${policyB.uin})`,
+      `Status: ${policyB.status} | Pub: ${policyB.published_date ?? "Unknown"}`,
+      `PED Lookback: ${policyB.pre_existing_lookback}`,
+      `Free-look: ${policyB.free_look_period}`,
+      `Grievance: ${policyB.grievance_and_claims}`,
+      `PDF: ${policyB.source_url}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCompare(true);
+      window.setTimeout(() => setCopiedCompare(false), 2500);
+    } catch {
+      setCopiedCompare(false);
+    }
+  }
 
   const nowMs = useMemo(() => {
     const parsed = new Date(evaluatedAtIso).getTime();
@@ -86,6 +132,107 @@ export function TravelInsuranceExplorer({ evaluatedAtIso }: TravelInsuranceExplo
           </Card>
         ))}
       </div>
+
+      {/* Quick 2-policy side-by-side comparison */}
+      {policyA && policyB ? (
+        <Card>
+          <CardHeader>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <CardTitle>Compare any 2 policies side-by-side</CardTitle>
+                <CardDescription>
+                  Pick two insurers to compare PED lookback, free-look, exclusions, and grievance
+                  contacts directly — no scores or recommendations.
+                </CardDescription>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyComparison}
+                className="min-h-[36px] rounded-xl border border-border-subtle bg-surface px-3 py-1 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {copiedCompare ? "Copied comparison" : "Copy comparison"}
+              </button>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block min-w-0 space-y-1">
+                <span className="block text-xs font-semibold text-text-label uppercase">
+                  Policy A
+                </span>
+                <select
+                  value={compareA}
+                  onChange={(e) => setCompareA(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {INSURANCE_OFFICIAL.policies.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.insurer.split(" ")[0]} — {p.product}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block min-w-0 space-y-1">
+                <span className="block text-xs font-semibold text-text-label uppercase">
+                  Policy B
+                </span>
+                <select
+                  value={compareB}
+                  onChange={(e) => setCompareB(e.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {INSURANCE_OFFICIAL.policies.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.insurer.split(" ")[0]} — {p.product}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {[policyA, policyB].map((p) => (
+                <div
+                  key={`cmp-${p.id}`}
+                  className="min-w-0 space-y-2 rounded-xl border border-border-subtle bg-surface p-4 text-xs [overflow-wrap:anywhere]"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-navy-brand">{p.product}</p>
+                      <p className="text-text-muted">{p.insurer}</p>
+                      <p className="font-mono text-[11px] text-text-muted">UIN: {p.uin}</p>
+                    </div>
+                    <Badge variant={p.status === "verified_official" ? "success" : "amber"}>
+                      {p.status === "verified_official" ? "Verified PDF" : "Verify version"}
+                    </Badge>
+                  </div>
+                  <div className="space-y-1.5 border-t border-border-subtle pt-2">
+                    <p>
+                      <strong className="text-text-primary">PED lookback:</strong>{" "}
+                      <span className="text-text-muted">{p.pre_existing_lookback}</span>
+                    </p>
+                    <p>
+                      <strong className="text-text-primary">Free-look:</strong>{" "}
+                      <span className="text-text-muted">{p.free_look_period}</span>
+                    </p>
+                    <p>
+                      <strong className="text-text-primary">Highlights:</strong>{" "}
+                      <span className="text-text-muted">
+                        {p.covered_highlights.length} listed · {p.key_exclusions.length} key
+                        exclusions
+                      </span>
+                    </p>
+                    <p>
+                      <strong className="text-text-primary">Grievance:</strong>{" "}
+                      <span className="text-text-muted">{p.grievance_and_claims}</span>
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      ) : null}
 
       {/* Policy wording comparison */}
       <Card>
