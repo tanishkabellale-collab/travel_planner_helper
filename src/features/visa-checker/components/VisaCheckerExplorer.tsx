@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ExternalLinkIcon, PassportDocumentIcon } from "@/components/ui/Icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews";
+import { OFFLINE_CACHE_KEYS, saveOfflineSnapshot } from "@/features/shared-dhruv/offline-cache";
 import {
   DEFAULT_VISA_QUERY,
   INDIA_VISA_PORTAL_URL,
@@ -149,6 +151,12 @@ export function VisaCheckerExplorer({
     setDraftCountry(input.country);
     setDraftPurpose(input.purpose);
   }, [input.country, input.purpose]);
+
+  useEffect(() => {
+    if (result) {
+      saveOfflineSnapshot(OFFLINE_CACHE_KEYS.visa, result);
+    }
+  }, [result]);
 
   useEffect(() => {
     const queryKey = `${input.mode}|${input.country}|${input.purpose}`;
@@ -566,6 +574,12 @@ export function VisaCheckerExplorer({
                   <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
                     Print checklist
                   </Button>
+                  <Link
+                    href="/features/my-travel-kit"
+                    className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-navy-brand hover:bg-surface-elevated"
+                  >
+                    Pocket Kit
+                  </Link>
                 </div>
               </div>
 

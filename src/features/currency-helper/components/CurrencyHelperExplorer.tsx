@@ -1,10 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { CurrencyIcon, ShieldIcon } from "@/components/ui/Icons";
+import {
+  formatSnapshotDate,
+  OFFLINE_CACHE_KEYS,
+  readOfflineSnapshot,
+  saveOfflineSnapshot,
+} from "@/features/shared-dhruv/offline-cache";
 import { PAYMENT_RULES_STALE_DAYS, PAYMENTS_OFFICIAL } from "../data/payments-official-data";
 import {
   compareBankCardFees,
@@ -48,6 +55,7 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
   const [liveFx, setLiveFx] = useState<LiveFxData | null>(null);
   const [fxLoading, setFxLoading] = useState(false);
   const [fxError, setFxError] = useState<string | null>(null);
+  const [usingCachedFx, setUsingCachedFx] = useState<string | null>(null);
   const [isAtmWithdrawal, setIsAtmWithdrawal] = useState(false);
   const [useDcc, setUseDcc] = useState(false);
   const [customMarkupPct, setCustomMarkupPct] = useState("3.5");
@@ -56,15 +64,27 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
   const fetchLiveFx = useCallback(async (signal?: AbortSignal) => {
     setFxLoading(true);
     setFxError(null);
+    setUsingCachedFx(null);
     try {
       const response = await fetch("/api/fx", { signal });
       if (!response.ok) throw new Error("unavailable");
       const data = (await response.json()) as LiveFxData;
       setLiveFx(data);
       setRateDate(data.date);
+      saveOfflineSnapshot(OFFLINE_CACHE_KEYS.fx, data);
     } catch (error) {
       if ((error as Error)?.name === "AbortError") return;
-      setFxError("Live rate unavailable right now — enter a rate manually from your bank.");
+      const snap = readOfflineSnapshot<LiveFxData>(OFFLINE_CACHE_KEYS.fx);
+      if (snap) {
+        setLiveFx(snap.data);
+        setRateDate(snap.data.date);
+        setUsingCachedFx(snap.cachedAt);
+        setFxError(
+          `Offline — showing last cached rate from ${formatSnapshotDate(snap.cachedAt)}. Confirm with your bank before paying.`,
+        );
+      } else {
+        setFxError("Live rate unavailable right now — enter a rate manually from your bank.");
+      }
     } finally {
       setFxLoading(false);
     }
@@ -239,7 +259,11 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {liveFx ? (
-                <Badge variant="success">Live rate · {liveFx.date}</Badge>
+                <Badge variant={usingCachedFx ? "amber" : "success"}>
+                  {usingCachedFx
+                    ? `Offline · cached ${formatSnapshotDate(usingCachedFx)}`
+                    : `Live rate · ${liveFx.date}`}
+                </Badge>
               ) : (
                 <Badge variant="muted">
                   {fxLoading ? "Fetching live rate…" : "Manual rate mode"}
@@ -254,6 +278,12 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
               >
                 Refresh
               </Button>
+              <Link
+                href="/features/my-travel-kit"
+                className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-navy-brand hover:bg-surface-elevated"
+              >
+                Pocket Kit
+              </Link>
             </div>
           </div>
         </CardHeader>
@@ -291,6 +321,23 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
                 onChange={(event) => setForeignAmount(Number(event.target.value) || 0)}
                 className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
+              <div className="flex flex-wrap gap-1.5">
+                {[50, 100, 500, 1000].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setForeignAmount(preset)}
+                    className={[
+                      "min-h-[28px] rounded-full border px-2.5 text-[11px] font-medium tabular-nums transition-colors",
+                      foreignAmount === preset
+                        ? "border-accent bg-accent-soft text-accent"
+                        : "border-border-subtle bg-surface text-text-muted hover:text-text-primary",
+                    ].join(" ")}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
             </label>
 
             <label className="block min-w-0 space-y-2">
