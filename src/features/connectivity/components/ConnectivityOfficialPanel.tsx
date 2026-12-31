@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
@@ -15,6 +16,23 @@ import {
 } from "@/features/connectivity/lib/connectivity-official-constants";
 import type { ApiResponse } from "@/types";
 
+const VALID_STATE_IDS = new Set<ConnectivityStateFilter>(
+  CONNECTIVITY_OFFICIAL_STATES.map((s) => s.id),
+);
+const VALID_KIND_IDS = new Set<ConnectivityDirectoryKindFilter>(
+  CONNECTIVITY_DIRECTORY_KINDS.map((k) => k.id),
+);
+
+function parseUrlState(raw: string | null): ConnectivityStateFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as ConnectivityStateFilter;
+  return VALID_STATE_IDS.has(normalized) ? normalized : "all";
+}
+
+function parseUrlKind(raw: string | null): ConnectivityDirectoryKindFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as ConnectivityDirectoryKindFilter;
+  return VALID_KIND_IDS.has(normalized) ? normalized : "all";
+}
+
 const KIND_LABEL: Record<ConnectivityOfficialSource["directoryKind"], string> = {
   government_regulator: "Government Regulator",
   public_wifi_framework: "Public Wi-Fi Framework",
@@ -22,11 +40,35 @@ const KIND_LABEL: Record<ConnectivityOfficialSource["directoryKind"], string> = 
 };
 
 export function ConnectivityOfficialPanel() {
-  const [selectedState, setSelectedState] = useState<ConnectivityStateFilter>("all");
-  const [selectedKind, setSelectedKind] = useState<ConnectivityDirectoryKindFilter>("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedState = parseUrlState(searchParams.get("state"));
+  const selectedKind = parseUrlKind(searchParams.get("kind"));
+
   const [sources, setSources] = useState<ConnectivityOfficialSource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const updateOfficialParams = useCallback(
+    (nextState: ConnectivityStateFilter, nextKind: ConnectivityDirectoryKindFilter) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextState === "all") {
+        params.delete("state");
+      } else {
+        params.set("state", nextState);
+      }
+      if (nextKind === "all") {
+        params.delete("kind");
+      } else {
+        params.set("kind", nextKind);
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
 
   const loadSources = useCallback(
     async (
@@ -73,8 +115,7 @@ export function ConnectivityOfficialPanel() {
   const hasActiveFilters = selectedState !== "all" || selectedKind !== "all";
 
   function handleResetFilters() {
-    setSelectedState("all");
-    setSelectedKind("all");
+    updateOfficialParams("all", "all");
   }
 
   return (
@@ -108,7 +149,7 @@ export function ConnectivityOfficialPanel() {
                 key={st.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setSelectedState(st.id)}
+                onClick={() => updateOfficialParams(st.id, selectedKind)}
                 className={[
                   "min-h-[34px] rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   active
@@ -135,7 +176,9 @@ export function ConnectivityOfficialPanel() {
           <select
             id="official-connectivity-kind"
             value={selectedKind}
-            onChange={(e) => setSelectedKind(e.target.value as ConnectivityDirectoryKindFilter)}
+            onChange={(e) =>
+              updateOfficialParams(selectedState, e.target.value as ConnectivityDirectoryKindFilter)
+            }
             className="mt-1 w-full rounded-lg border border-border-subtle bg-surface-elevated px-3 py-2 text-xs text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {CONNECTIVITY_DIRECTORY_KINDS.map((kind) => (

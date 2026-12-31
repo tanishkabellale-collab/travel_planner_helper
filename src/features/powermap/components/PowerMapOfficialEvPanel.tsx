@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
@@ -15,6 +16,19 @@ import {
 } from "@/features/powermap/lib/powermap-official-constants";
 import type { ApiResponse } from "@/types";
 
+const VALID_STATE_IDS = new Set<PowerMapStateFilter>(POWERMAP_OFFICIAL_STATES.map((s) => s.id));
+const VALID_KIND_IDS = new Set<PowerMapNetworkKindFilter>(POWERMAP_NETWORK_KINDS.map((k) => k.id));
+
+function parseUrlState(raw: string | null): PowerMapStateFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as PowerMapStateFilter;
+  return VALID_STATE_IDS.has(normalized) ? normalized : "all";
+}
+
+function parseUrlKind(raw: string | null): PowerMapNetworkKindFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as PowerMapNetworkKindFilter;
+  return VALID_KIND_IDS.has(normalized) ? normalized : "all";
+}
+
 const NETWORK_KIND_LABEL: Record<PowerMapOfficialEvNetwork["networkKind"], string> = {
   government_portal: "Government Portal",
   state_nodal_agency: "State Nodal Agency",
@@ -22,11 +36,35 @@ const NETWORK_KIND_LABEL: Record<PowerMapOfficialEvNetwork["networkKind"], strin
 };
 
 export function PowerMapOfficialEvPanel() {
-  const [selectedState, setSelectedState] = useState<PowerMapStateFilter>("all");
-  const [selectedKind, setSelectedKind] = useState<PowerMapNetworkKindFilter>("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedState = parseUrlState(searchParams.get("state"));
+  const selectedKind = parseUrlKind(searchParams.get("kind"));
+
   const [networks, setNetworks] = useState<PowerMapOfficialEvNetwork[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const updateOfficialParams = useCallback(
+    (nextState: PowerMapStateFilter, nextKind: PowerMapNetworkKindFilter) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextState === "all") {
+        params.delete("state");
+      } else {
+        params.set("state", nextState);
+      }
+      if (nextKind === "all") {
+        params.delete("kind");
+      } else {
+        params.set("kind", nextKind);
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
 
   const loadNetworks = useCallback(
     async (state: PowerMapStateFilter, kind: PowerMapNetworkKindFilter, signal?: AbortSignal) => {
@@ -69,8 +107,7 @@ export function PowerMapOfficialEvPanel() {
   const hasActiveFilters = selectedState !== "all" || selectedKind !== "all";
 
   function handleResetFilters() {
-    setSelectedState("all");
-    setSelectedKind("all");
+    updateOfficialParams("all", "all");
   }
 
   return (
@@ -102,7 +139,7 @@ export function PowerMapOfficialEvPanel() {
                 key={st.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setSelectedState(st.id)}
+                onClick={() => updateOfficialParams(st.id, selectedKind)}
                 className={[
                   "min-h-[34px] rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   active
@@ -129,7 +166,9 @@ export function PowerMapOfficialEvPanel() {
           <select
             id="official-powermap-kind"
             value={selectedKind}
-            onChange={(e) => setSelectedKind(e.target.value as PowerMapNetworkKindFilter)}
+            onChange={(e) =>
+              updateOfficialParams(selectedState, e.target.value as PowerMapNetworkKindFilter)
+            }
             className="mt-1 w-full rounded-lg border border-border-subtle bg-surface-elevated px-3 py-2 text-xs text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {POWERMAP_NETWORK_KINDS.map((kind) => (

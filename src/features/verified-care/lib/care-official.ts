@@ -60,6 +60,7 @@ export interface CareOfficialFilterOptions {
   query?: string;
   userLocation?: { lat: number; lng: number } | null;
   asOfIso?: string;
+  includeUnverified?: boolean;
 }
 
 export function parseCareOfficialStateParam(raw: string | null): CareOfficialStateFilter {
@@ -215,6 +216,8 @@ export async function fetchOfficialCareFacilities(
     });
   }
 
+  const includeUnverified = Boolean(options.includeUnverified);
+
   let query = supabase
     .from("care_facilities")
     .select(
@@ -223,8 +226,13 @@ export async function fetchOfficialCareFacilities(
     .eq("is_published", true)
     .eq("is_demo", false)
     .eq("is_synthetic", false)
-    .eq("data_status", "verified")
     .order("id", { ascending: true });
+
+  if (includeUnverified) {
+    query = query.in("data_status", ["verified", "unverified"]);
+  } else {
+    query = query.eq("data_status", "verified");
+  }
 
   if (state !== "all") {
     query = query.eq("state", state);
@@ -249,7 +257,10 @@ export async function fetchOfficialCareFacilities(
   const mapped: CareOfficialFacility[] = rows
     .filter(
       (r): r is RawOfficialCareFacilityRow & { state: SupportedStateId } =>
-        Boolean(r.state) && !r.is_demo && !r.is_synthetic && r.data_status === "verified",
+        Boolean(r.state) &&
+        !r.is_demo &&
+        !r.is_synthetic &&
+        (r.data_status === "verified" || (includeUnverified && r.data_status === "unverified")),
     )
     .map((r) => ({
       id: r.id,
@@ -270,7 +281,7 @@ export async function fetchOfficialCareFacilities(
       sourceName: r.source_name,
       sourceUrl: r.source_url,
       verifiedAt: r.verified_at,
-      dataStatus: "verified",
+      dataStatus: r.data_status === "verified" ? "verified" : "unverified",
     }));
 
   return filterAndSortOfficialCareFacilities(mapped, { state, ...options });

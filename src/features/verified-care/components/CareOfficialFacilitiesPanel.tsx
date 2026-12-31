@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
@@ -15,6 +16,21 @@ import {
 } from "@/features/verified-care/lib/care-official-constants";
 import type { ApiResponse } from "@/types";
 
+const VALID_STATE_IDS = new Set<CareOfficialStateFilter>(CARE_OFFICIAL_STATES.map((s) => s.id));
+const VALID_TYPE_IDS = new Set<CareOfficialFacilityTypeFilter>(
+  CARE_OFFICIAL_FACILITY_TYPES.map((t) => t.id),
+);
+
+function parseUrlState(raw: string | null): CareOfficialStateFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as CareOfficialStateFilter;
+  return VALID_STATE_IDS.has(normalized) ? normalized : "all";
+}
+
+function parseUrlFacilityType(raw: string | null): CareOfficialFacilityTypeFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as CareOfficialFacilityTypeFilter;
+  return VALID_TYPE_IDS.has(normalized) ? normalized : "all";
+}
+
 const FACILITY_TYPE_LABEL: Record<string, string> = {
   aiims: "AIIMS",
   medical_college_hospital: "Govt. Medical College & Hospital",
@@ -23,10 +39,16 @@ const FACILITY_TYPE_LABEL: Record<string, string> = {
 };
 
 export function CareOfficialFacilitiesPanel() {
-  const [selectedState, setSelectedState] = useState<CareOfficialStateFilter>("all");
-  const [facilityType, setFacilityType] = useState<CareOfficialFacilityTypeFilter>("all");
-  const [searchInput, setSearchInput] = useState("");
-  const [appliedQuery, setAppliedQuery] = useState("");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedState = parseUrlState(searchParams.get("state"));
+  const facilityType = parseUrlFacilityType(searchParams.get("facilityType"));
+  const appliedQuery = (searchParams.get("officialQ") ?? "").trim();
+  const includeUnverified = searchParams.get("includeUnverified") === "1";
+
+  const [searchInput, setSearchInput] = useState(appliedQuery);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [isLocating, setIsLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
@@ -38,13 +60,51 @@ export function CareOfficialFacilitiesPanel() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  const handleSearchChange = useCallback((value: string) => {
-    setSearchInput(value);
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
-      setAppliedQuery(value.trim());
-    }, 250);
-  }, []);
+  useEffect(() => {
+    setSearchInput(appliedQuery);
+  }, [appliedQuery]);
+
+  const updateOfficialParams = useCallback(
+    (patch: {
+      state?: CareOfficialStateFilter;
+      facilityType?: CareOfficialFacilityTypeFilter;
+      officialQ?: string;
+      includeUnverified?: boolean;
+    }) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (patch.state !== undefined) {
+        if (patch.state === "all") params.delete("state");
+        else params.set("state", patch.state);
+      }
+      if (patch.facilityType !== undefined) {
+        if (patch.facilityType === "all") params.delete("facilityType");
+        else params.set("facilityType", patch.facilityType);
+      }
+      if (patch.officialQ !== undefined) {
+        const trimmed = patch.officialQ.trim();
+        if (!trimmed) params.delete("officialQ");
+        else params.set("officialQ", trimmed);
+      }
+      if (patch.includeUnverified !== undefined) {
+        if (!patch.includeUnverified) params.delete("includeUnverified");
+        else params.set("includeUnverified", "1");
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
+
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchInput(value);
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      debounceRef.current = setTimeout(() => {
+        updateOfficialParams({ officialQ: value });
+      }, 250);
+    },
+    [updateOfficialParams],
+  );
 
   useEffect(() => {
     return () => {
@@ -58,6 +118,7 @@ export function CareOfficialFacilitiesPanel() {
       state: CareOfficialStateFilter;
       facilityType: CareOfficialFacilityTypeFilter;
       query: string;
+      includeUnverified: boolean;
       location: { lat: number; lng: number } | null;
     }) => {
       abortRef.current?.abort();
@@ -71,6 +132,7 @@ export function CareOfficialFacilitiesPanel() {
         qs.set("state", params.state);
         if (params.facilityType !== "all") qs.set("facilityType", params.facilityType);
         if (params.query) qs.set("q", params.query);
+        if (params.includeUnverified) qs.set("includeUnverified", "1");
         if (params.location) {
           qs.set("lat", String(params.location.lat));
           qs.set("lng", String(params.location.lng));
@@ -104,9 +166,10 @@ export function CareOfficialFacilitiesPanel() {
       state: selectedState,
       facilityType,
       query: appliedQuery,
+      includeUnverified,
       location: userLocation,
     });
-  }, [selectedState, facilityType, appliedQuery, userLocation, loadFacilities]);
+  }, [selectedState, facilityType, appliedQuery, includeUnverified, userLocation, loadFacilities]);
 
   function handleUseMyLocation() {
     setLocationError(null);
@@ -138,18 +201,22 @@ export function CareOfficialFacilitiesPanel() {
 
   function handleResetFilters() {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    setSelectedState("all");
-    setFacilityType("all");
     setSearchInput("");
-    setAppliedQuery("");
     setUserLocation(null);
     setLocationError(null);
+    updateOfficialParams({
+      state: "all",
+      facilityType: "all",
+      officialQ: "",
+      includeUnverified: false,
+    });
   }
 
   const hasActiveFilters =
     selectedState !== "all" ||
     facilityType !== "all" ||
     appliedQuery.length > 0 ||
+    includeUnverified ||
     userLocation !== null;
 
   return (
@@ -184,7 +251,7 @@ export function CareOfficialFacilitiesPanel() {
                 key={st.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setSelectedState(st.id)}
+                onClick={() => updateOfficialParams({ state: st.id })}
                 className={[
                   "min-h-[34px] rounded-full border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   active
@@ -228,7 +295,11 @@ export function CareOfficialFacilitiesPanel() {
           <select
             id="official-care-type"
             value={facilityType}
-            onChange={(e) => setFacilityType(e.target.value as CareOfficialFacilityTypeFilter)}
+            onChange={(e) =>
+              updateOfficialParams({
+                facilityType: e.target.value as CareOfficialFacilityTypeFilter,
+              })
+            }
             className="mt-1 w-full rounded-lg border border-border-subtle bg-surface-elevated px-3 py-2 text-xs text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {CARE_OFFICIAL_FACILITY_TYPES.map((t) => (
@@ -268,6 +339,18 @@ export function CareOfficialFacilitiesPanel() {
             </button>
           ) : null}
         </div>
+        <label className="flex items-center gap-2 text-xs text-text-muted sm:col-span-12">
+          <input
+            type="checkbox"
+            checked={includeUnverified}
+            onChange={(e) => updateOfficialParams({ includeUnverified: e.target.checked })}
+            className="h-3.5 w-3.5 rounded border-border-subtle text-navy-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          />
+          <span>
+            Also show unverified government listings (flagged clearly — source URLs not yet
+            re-confirmed)
+          </span>
+        </label>
       </div>
 
       {locationError ? (
@@ -288,6 +371,7 @@ export function CareOfficialFacilitiesPanel() {
               state: selectedState,
               facilityType,
               query: appliedQuery,
+              includeUnverified,
               location: userLocation,
             })
           }
@@ -321,7 +405,11 @@ export function CareOfficialFacilitiesPanel() {
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Badge variant="success">Official Source</Badge>
+                    {facility.dataStatus === "verified" ? (
+                      <Badge variant="success">Official Source</Badge>
+                    ) : (
+                      <Badge variant="amber">Unverified Source</Badge>
+                    )}
                     <Badge variant="muted">
                       {FACILITY_TYPE_LABEL[facility.facilityType ?? ""] ?? "Public Hospital"}
                     </Badge>

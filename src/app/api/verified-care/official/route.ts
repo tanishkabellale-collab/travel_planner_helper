@@ -16,11 +16,13 @@ export async function GET(request: NextRequest) {
     const facilityType = parseCareOfficialFacilityTypeParam(params.get("facilityType"));
     const query = (params.get("q") ?? "").trim().slice(0, 120);
     const userLocation = parseCareOfficialLocationParams(params.get("lat"), params.get("lng"));
+    const includeUnverified = params.get("includeUnverified") === "1";
 
     const facilities = await fetchOfficialCareFacilities(state, {
       facilityType,
       query,
       userLocation,
+      includeUnverified,
     });
 
     return apiSuccess(
@@ -28,6 +30,7 @@ export async function GET(request: NextRequest) {
         state,
         facilityType,
         query,
+        includeUnverified,
         hasUserLocation: userLocation !== null,
         totalCount: facilities.length,
         facilities,

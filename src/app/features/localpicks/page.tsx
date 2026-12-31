@@ -48,14 +48,24 @@ export default async function LocalPicksPage({ searchParams }: LocalPicksPagePro
     initialError = getSafeClientErrorMessage(err);
   }
 
+  const activeDataset = (urlParams.get("dataset") ?? "official").trim().toLowerCase();
+  const headerBadge =
+    activeDataset === "demo" ? (
+      <Badge variant="amber">Synthetic Demo Dataset</Badge>
+    ) : activeDataset === "all" ? (
+      <Badge variant="navy">Official &amp; Demo Datasets</Badge>
+    ) : (
+      <Badge variant="success">Verified Official Dataset</Badge>
+    );
+
   return (
     <AppShell userEmail={user?.email ?? null} isAuthConfigured={isConfigured}>
       <PageContainer className="space-y-6">
         <PageHeader
           eyebrow="Feature 06 · Cultural Discovery"
           title="Local Picks"
-          description="Explore small-group local experiences, craft workshops, and off-peak community spots with transparent deterministic ranking and crowd freshness."
-          actions={<Badge variant="amber">Synthetic Demo Dataset</Badge>}
+          description="Explore verified six-state attractions alongside optional synthetic demo experiences with transparent deterministic ranking and crowd freshness."
+          actions={headerBadge}
         />
 
         <Suspense fallback={<LoadingState label="Loading Local Picks explorer..." rows={5} />}>

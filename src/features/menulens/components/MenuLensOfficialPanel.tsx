@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
@@ -11,6 +12,13 @@ import {
 } from "@/features/menulens/lib/menulens-official-constants";
 import type { ApiResponse } from "@/types";
 
+const VALID_STATE_IDS = new Set<MenuLensStateFilter>(MENULENS_OFFICIAL_STATES.map((s) => s.id));
+
+function parseUrlState(raw: string | null): MenuLensStateFilter {
+  const normalized = (raw ?? "all").trim().toLowerCase() as MenuLensStateFilter;
+  return VALID_STATE_IDS.has(normalized) ? normalized : "all";
+}
+
 const KIND_LABEL: Record<MenuLensOfficialSource["directoryKind"], string> = {
   food_safety_regulator: "Food-Safety Regulator",
   national_tourism_portal: "National Tourism Portal",
@@ -18,10 +26,28 @@ const KIND_LABEL: Record<MenuLensOfficialSource["directoryKind"], string> = {
 };
 
 export function MenuLensOfficialPanel() {
-  const [selectedState, setSelectedState] = useState<MenuLensStateFilter>("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const selectedState = parseUrlState(searchParams.get("state"));
   const [sources, setSources] = useState<MenuLensOfficialSource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const updateStateParam = useCallback(
+    (nextState: MenuLensStateFilter) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextState === "all") {
+        params.delete("state");
+      } else {
+        params.set("state", nextState);
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
 
   const loadSources = useCallback(async (state: MenuLensStateFilter, signal?: AbortSignal) => {
     setIsLoading(true);
@@ -82,7 +108,7 @@ export function MenuLensOfficialPanel() {
                 key={st.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setSelectedState(st.id)}
+                onClick={() => updateStateParam(st.id)}
                 className={[
                   "min-h-[34px] rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
                   active
@@ -107,15 +133,19 @@ export function MenuLensOfficialPanel() {
         <LoadingState label="Loading official cuisine and food-safety portals" rows={3} />
       ) : sources.length === 0 ? (
         <EmptyState
-          title="No verified cuisine sources loaded yet"
-          description="Apply Migration 013 and seed_menulens_official.sql in Supabase SQL Editor to populate the verified FSSAI and six-state cuisine portals."
+          title="No verified cuisine sources found"
+          description={
+            selectedState === "all"
+              ? "No verified official cuisine or food-safety portals are currently published."
+              : "No verified official cuisine sources matched the selected state. Try switching to All States."
+          }
         />
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sources.map((src) => (
             <article
               key={src.id}
-              className="flex flex-col justify-between gap-3 rounded-xl border border-border-subtle bg-surface p-4"
+              className="flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-border-subtle bg-surface p-4"
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
