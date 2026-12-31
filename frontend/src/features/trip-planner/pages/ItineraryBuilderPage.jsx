@@ -4,11 +4,15 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
+  Calendar,
   Clock,
+  Copy,
+  FileDown,
   MapPin,
   Pencil,
   Plus,
   Trash2,
+  Undo2,
 } from 'lucide-react';
 import { Alert } from '../../../components/ui/Alert';
 import { Badge } from '../../../components/ui/Badge';
@@ -22,12 +26,19 @@ import { formatCurrency } from '../../cost-calculator/currencies';
 import { ITINERARY_CATEGORIES, ITINERARY_STATUS_MAP, ITINERARY_STATUSES } from '../constants';
 import { useTripPlanner } from '../context/TripPlannerContext';
 import {
-  detectTimeOverlaps,
+  buildItineraryIcs,
+  downloadIcsFile,
+  downloadItineraryPdf,
+} from '../utils/exportItinerary';
+import { createRoutingAdapter } from '../utils/routingAdapter';
+import {
+  computePlannerBudgetSummary,
   formatTimeShort,
   sortItineraryItems,
   sumItineraryEstimatedCost,
   validateItineraryItem,
-} from '../utils/tripPlannerUtils';
+  validateItinerarySchedule,
+} from '../utils/planner';
 
 function makeEmptyActivity() {
   return {
@@ -49,6 +60,8 @@ export function ItineraryBuilderPage() {
     trips,
     daysByTrip,
     itemsByTrip,
+    bundlesByTrip,
+    currencyRates,
     isMutating,
     loadItinerary,
     addDay,
@@ -56,15 +69,28 @@ export function ItineraryBuilderPage() {
     saveActivity,
     removeActivity,
     moveActivity,
+    duplicateActivity,
+    moveActivityToDay,
+    canUndoItinerary,
+    undoLastItineraryChange,
+    addUnavailablePeriod,
+    removeUnavailablePeriod,
   } = useTripPlanner();
 
   const trip = trips.find((t) => t.id === tripId);
   const days = daysByTrip[tripId] || [];
   const allItems = itemsByTrip[tripId] || [];
+  const bundle = bundlesByTrip[tripId] || null;
 
   const [selectedDayId, setSelectedDayId] = useState('');
   const [newDayTitle, setNewDayTitle] = useState('');
   const [newDayDate, setNewDayDate] = useState('');
+  const [exportTimezone, setExportTimezone] = useState('');
+  const [exportNotice, setExportNotice] = useState(null);
+  const [routeNotice, setRouteNotice] = useState(null);
+  const [blockedLabel, setBlockedLabel] = useState('');
+  const [blockedStart, setBlockedStart] = useState('13:00');
+  const [blockedEnd, setBlockedEnd] = useState('14:00');
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -85,7 +111,19 @@ export function ItineraryBuilderPage() {
     [activeDay, allItems]
   );
 
-  const overlaps = useMemo(() => detectTimeOverlaps(dayItems), [dayItems]);
+  const scheduleWarnings = useMemo(
+    () =>
+      trip
+        ? validateItinerarySchedule(trip, days, allItems, {
+            unavailablePeriods: trip.unavailable_periods || [],
+          })
+        : [],
+    [trip, days, allItems]
+  );
+  const dayWarnings = useMemo(
+    () => (activeDay ? scheduleWarnings.filter((w) => w.dayId === activeDay.id) : []),
+    [activeDay, scheduleWarnings]
+  );
   const dayTotal = useMemo(() => sumItineraryEstimatedCost(dayItems), [dayItems]);
 
   if (!trip) {
@@ -161,12 +199,79 @@ export function ItineraryBuilderPage() {
         title={`${trip.trip_name} — Itinerary`}
         description="Build a chronological day-wise plan with activities, time windows, statuses, and estimated costs."
         actions={
-          <Button as={Link} to={`/modules/unified-trip-planner/${trip.id}`} variant="secondary" size="sm">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Trip Details
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setExportNotice(null);
+                const summary = computePlannerBudgetSummary(trip, allItems, bundle, currencyRates);
+                downloadItineraryPdf({
+                  trip,
+                  days,
+                  items: allItems,
+                  budgetSummary: summary,
+                  travellers: bundle?.travellers || [],
+                  bookings: trip.bookings || [],
+                });
+                setExportNotice('Downloaded PDF itinerary file.');
+              }}
+            >
+              <FileDown className="h-4 w-4" aria-hidden="true" />
+              Export PDF
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setExportNotice(null);
+                const res = buildItineraryIcs({
+                  trip,
+                  days,
+                  items: allItems,
+                  timezone: exportTimezone,
+                });
+                if (res.exportedEvents === 0) {
+                  setExportNotice('Add at least one day with a date and activity before exporting .ics.');
+                  return;
+                }
+                downloadIcsFile(trip.trip_name, res.icsContent);
+                setExportNotice(`Exported ${res.exportedEvents} event(s) to .ics.`);
+              }}
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              Export .ics
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={async () => {
+                const adapter = createRoutingAdapter();
+                const res = await adapter.estimateDayRoute(dayItems, 'driving');
+                setRouteNotice(res.message);
+              }}
+            >
+              Route Check
+            </Button>
+            <Button as={Link} to={`/modules/unified-trip-planner/${trip.id}`} variant="secondary" size="sm">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Trip Details
+            </Button>
+          </div>
         }
       />
+
+      {exportNotice && (
+        <Alert variant="info" title="Export status">
+          {exportNotice}
+        </Alert>
+      )}
+
+      {routeNotice && (
+        <Alert variant="warning" title="Route-aware planning status">
+          {routeNotice}
+        </Alert>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
         {/* Day Selector & Add Day */}
@@ -232,6 +337,82 @@ export function ItineraryBuilderPage() {
                 Add Day {days.length + 1}
               </Button>
             </form>
+            <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Unavailable Periods
+              </p>
+              {(trip.unavailable_periods || []).map((p) => (
+                <div key={p.id} className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs dark:bg-slate-800">
+                  <span>
+                    <strong>{p.label}</strong> ({p.start_time}–{p.end_time})
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${p.label}`}
+                    onClick={() => removeUnavailablePeriod(tripId, p.id)}
+                    className="text-slate-400 hover:text-rose-600"
+                  >
+                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+              <div className="grid gap-1.5">
+                <Input
+                  label="Block Label"
+                  placeholder="e.g. Check-in / Rest"
+                  value={blockedLabel}
+                  onChange={(e) => setBlockedLabel(e.target.value)}
+                />
+                <div className="grid grid-cols-2 gap-1.5">
+                  <Input
+                    label="From"
+                    type="time"
+                    value={blockedStart}
+                    onChange={(e) => setBlockedStart(e.target.value)}
+                  />
+                  <Input
+                    label="To"
+                    type="time"
+                    value={blockedEnd}
+                    onChange={(e) => setBlockedEnd(e.target.value)}
+                  />
+                </div>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    if (!blockedLabel.trim()) return;
+                    addUnavailablePeriod(tripId, {
+                      id: `blk-${Date.now()}`,
+                      day_id: activeDay?.id,
+                      label: blockedLabel.trim(),
+                      start_time: blockedStart,
+                      end_time: blockedEnd,
+                    });
+                    setBlockedLabel('');
+                  }}
+                >
+                  Add Unavailable Period
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <Select
+                label="Calendar Export Timezone"
+                value={exportTimezone}
+                onChange={(e) => setExportTimezone(e.target.value)}
+              >
+                <option value="">Floating local time</option>
+                <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                <option value="Asia/Tokyo">Asia/Tokyo (JST)</option>
+                <option value="Asia/Bangkok">Asia/Bangkok (ICT)</option>
+                <option value="Asia/Singapore">Asia/Singapore (SGT)</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Europe/Paris">Europe/Paris</option>
+                <option value="America/New_York">America/New_York</option>
+              </Select>
+            </div>
           </CardContent>
         </Card>
 
@@ -251,18 +432,34 @@ export function ItineraryBuilderPage() {
               </CardDescription>
             </div>
             {activeDay && (
-              <Button size="sm" onClick={openNewActivity}>
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Add Activity
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                {canUndoItinerary && (
+                  <Button size="sm" variant="secondary" onClick={undoLastItineraryChange}>
+                    <Undo2 className="h-4 w-4" aria-hidden="true" />
+                    Undo
+                  </Button>
+                )}
+                <Button size="sm" onClick={openNewActivity}>
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Add Activity
+                </Button>
+              </div>
             )}
           </CardHeader>
 
           <CardContent className="space-y-4">
-            {overlaps.length > 0 && (
-              <Alert variant="warning" title="Overlapping activity times detected">
-                {overlaps.map((o) => `"${o.firstTitle}" overlaps "${o.secondTitle}"`).join('; ')}. Adjust times if unintended.
-              </Alert>
+            {dayWarnings.length > 0 && (
+              <div className="space-y-2" aria-label="Rule-based itinerary validation checks">
+                {dayWarnings.map((w, idx) => (
+                  <Alert
+                    key={`${w.code}-${w.itemId || idx}`}
+                    variant={w.severity === 'error' ? 'error' : w.severity === 'warning' ? 'warning' : 'info'}
+                    title={`Schedule check (${w.code.replace(/_/g, ' ').toLowerCase()})`}
+                  >
+                    {w.message}
+                  </Alert>
+                ))}
+              </div>
             )}
 
             {formOpen && activeDay && (
@@ -421,7 +618,29 @@ export function ItineraryBuilderPage() {
                           <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
                             {formatCurrency(item.estimated_cost || 0, trip.primary_currency)}
                           </span>
-                          <div className="flex items-center gap-1">
+                          <div className="flex flex-wrap items-center justify-end gap-1">
+                            {days.length > 1 && (
+                              <select
+                                aria-label={`Move ${item.title} to day`}
+                                value={activeDay.id}
+                                onChange={(e) => moveActivityToDay(tripId, item.id, e.target.value)}
+                                className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                              >
+                                {days.map((d) => (
+                                  <option key={d.id} value={d.id}>
+                                    Day {d.day_number}
+                                  </option>
+                                ))}
+                              </select>
+                            )}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              aria-label={`Duplicate ${item.title}`}
+                              onClick={() => duplicateActivity(tripId, item)}
+                            >
+                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Button>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -464,6 +683,82 @@ export function ItineraryBuilderPage() {
                 })}
               </ol>
             )}
+            <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Unavailable Periods
+              </p>
+              {(trip.unavailable_periods || []).map((p) => (
+                <div key={p.id} className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs dark:bg-slate-800">
+                  <span>
+                    <strong>{p.label}</strong> ({p.start_time}–{p.end_time})
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${p.label}`}
+                    onClick={() => removeUnavailablePeriod(tripId, p.id)}
+                    className="text-slate-400 hover:text-rose-600"
+                  >
+                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+              <div className="grid gap-1.5">
+                <Input
+                  label="Block Label"
+                  placeholder="e.g. Check-in / Rest"
+                  value={blockedLabel}
+                  onChange={(e) => setBlockedLabel(e.target.value)}
+                />
+                <div className="grid grid-cols-2 gap-1.5">
+                  <Input
+                    label="From"
+                    type="time"
+                    value={blockedStart}
+                    onChange={(e) => setBlockedStart(e.target.value)}
+                  />
+                  <Input
+                    label="To"
+                    type="time"
+                    value={blockedEnd}
+                    onChange={(e) => setBlockedEnd(e.target.value)}
+                  />
+                </div>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    if (!blockedLabel.trim()) return;
+                    addUnavailablePeriod(tripId, {
+                      id: `blk-${Date.now()}`,
+                      day_id: activeDay?.id,
+                      label: blockedLabel.trim(),
+                      start_time: blockedStart,
+                      end_time: blockedEnd,
+                    });
+                    setBlockedLabel('');
+                  }}
+                >
+                  Add Unavailable Period
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <Select
+                label="Calendar Export Timezone"
+                value={exportTimezone}
+                onChange={(e) => setExportTimezone(e.target.value)}
+              >
+                <option value="">Floating local time</option>
+                <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                <option value="Asia/Tokyo">Asia/Tokyo (JST)</option>
+                <option value="Asia/Bangkok">Asia/Bangkok (ICT)</option>
+                <option value="Asia/Singapore">Asia/Singapore (SGT)</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Europe/Paris">Europe/Paris</option>
+                <option value="America/New_York">America/New_York</option>
+              </Select>
+            </div>
           </CardContent>
         </Card>
       </div>

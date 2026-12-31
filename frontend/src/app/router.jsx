@@ -32,6 +32,7 @@ import { TripPlannerDashboardPage } from '../features/trip-planner/pages/TripPla
 import { TripFormPage } from '../features/trip-planner/pages/TripFormPage';
 import { TripDetailPage } from '../features/trip-planner/pages/TripDetailPage';
 import { ItineraryBuilderPage } from '../features/trip-planner/pages/ItineraryBuilderPage';
+import { TripAnalyticsPage } from '../features/trip-planner/pages/TripAnalyticsPage';
 import { HelpDeskProvider } from '../features/help-desk/context/HelpDeskContext';
 import { HelpDeskShell } from '../features/help-desk/components/HelpDeskShell';
 import { HelpDeskDashboardPage } from '../features/help-desk/pages/HelpDeskDashboardPage';
@@ -91,6 +92,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <TripPlannerDashboardPage /> },
           { path: 'create', element: <TripFormPage /> },
+          { path: 'analytics', element: <TripAnalyticsPage /> },
           { path: ':tripId', element: <TripDetailPage /> },
           { path: ':tripId/edit', element: <TripFormPage /> },
           { path: ':tripId/itinerary', element: <ItineraryBuilderPage /> },

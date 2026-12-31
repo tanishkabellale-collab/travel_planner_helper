@@ -1,6 +1,7 @@
 export const TRIP_PLANNER_NAV_ITEMS = Object.freeze([
   { to: '/modules/unified-trip-planner', label: 'My Trips', end: true },
   { to: '/modules/unified-trip-planner/create', label: 'Create Trip' },
+  { to: '/modules/unified-trip-planner/analytics', label: 'Analytics' },
 ]);
 
 export const TRAVEL_INTERESTS = Object.freeze([

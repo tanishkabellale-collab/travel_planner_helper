@@ -1,7 +1,8 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { CalendarRange, CheckCircle2, CloudOff } from 'lucide-react';
+import { CalendarRange, CheckCircle2, CloudOff, RefreshCw, WifiOff } from 'lucide-react';
 import { Alert } from '../../../components/ui/Alert';
 import { Badge } from '../../../components/ui/Badge';
+import { Button } from '../../../components/ui/Button';
 import { Spinner } from '../../../components/ui/Spinner';
 import { cn } from '../../../utils/cn';
 import { TRIP_PLANNER_NAV_ITEMS } from '../constants';
@@ -10,18 +11,27 @@ import { useTripPlanner } from '../context/TripPlannerContext';
 export function TripPlannerShell() {
   const {
     canPersist,
+    isOnline,
     isSupabaseConfigured,
     isAuthenticated,
     isLoading,
+    isSyncing,
+    pendingDraftCount,
+    conflicts,
     actionError,
     actionSuccess,
     clearFeedback,
+    syncLocalDrafts,
+    resolveConflict,
   } = useTripPlanner();
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-(--shadow-subtle) dark:border-slate-800 dark:bg-slate-900">
-        <nav aria-label="Unified Trip Planner navigation" className="flex flex-wrap items-center gap-1">
+    <div className="space-y-5 pb-[env(safe-area-inset-bottom)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-3 shadow-(--shadow-subtle) sm:px-4 sm:py-3.5 dark:border-slate-800 dark:bg-slate-900">
+        <nav
+          aria-label="Unified Trip Planner navigation"
+          className="flex flex-wrap items-center gap-1"
+        >
           {TRIP_PLANNER_NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -41,10 +51,26 @@ export function TripPlannerShell() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {canPersist && pendingDraftCount > 0 && (
+            <Button
+              size="sm"
+              variant="secondary"
+              isLoading={isSyncing}
+              onClick={() => syncLocalDrafts()}
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              Sync {pendingDraftCount} draft{pendingDraftCount > 1 ? 's' : ''}
+            </Button>
+          )}
           <CalendarRange className="h-4 w-4 text-brand-700 dark:text-brand-400" aria-hidden="true" />
           <Badge variant={canPersist ? 'success' : 'warning'}>
-            {canPersist ? (
+            {!isOnline ? (
+              <>
+                <WifiOff className="h-3 w-3" aria-hidden="true" />
+                Offline Draft Mode
+              </>
+            ) : canPersist ? (
               <>
                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                 Supabase Synced
@@ -61,18 +87,51 @@ export function TripPlannerShell() {
 
       {!isSupabaseConfigured && (
         <Alert variant="warning" title="Supabase not configured">
-          Trips created here are stored in temporary local draft state for this session. Configure Supabase environment variables to persist trips and itineraries.
+          Trips and itineraries are saved in your browser&apos;s local draft storage so they survive refreshes. They are <strong>not</strong> cloud-saved until Supabase is configured.
         </Alert>
       )}
 
       {isSupabaseConfigured && !isAuthenticated && (
-        <Alert variant="info" title="Sign in to save trips">
-          You can try the trip planner locally right now.{' '}
+        <Alert variant="info" title="Sign in to sync trips">
+          Your local drafts persist in this browser.{' '}
           <Link to="/login" className="font-semibold underline">
             Sign in
           </Link>{' '}
-          to save trips and itineraries securely to your account.
+          to sync trips and itineraries securely to Supabase.
         </Alert>
+      )}
+
+      {isOnline && conflicts.length > 0 && (
+        <div className="space-y-2" aria-label="Sync conflicts">
+          {conflicts.map((conflict) => (
+            <Alert
+              key={conflict.tripId}
+              variant="warning"
+              title={`Sync conflict detected: "${conflict.tripName}"`}
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-xs sm:text-sm">
+                  Both your local draft and the server version changed. Choose which version to keep — no data will be overwritten silently.
+                </span>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => resolveConflict(conflict.tripId, 'keep_server')}
+                  >
+                    Keep Server
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() => resolveConflict(conflict.tripId, 'keep_local')}
+                  >
+                    Keep Local
+                  </Button>
+                </div>
+              </div>
+            </Alert>
+          ))}
+        </div>
       )}
 
       {actionError && (

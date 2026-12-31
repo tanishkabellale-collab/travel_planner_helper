@@ -10,7 +10,7 @@ import { Select } from '../../../components/ui/Select';
 import { SUPPORTED_CURRENCIES } from '../../cost-calculator/currencies';
 import { TRAVEL_INTERESTS } from '../constants';
 import { useTripPlanner } from '../context/TripPlannerContext';
-import { validatePlannerTrip } from '../utils/tripPlannerUtils';
+import { validatePlannerTrip } from '../utils/planner';
 
 function buildInitialDates() {
   const now = new Date();
@@ -44,6 +44,9 @@ export function TripFormPage() {
     travel_style: existing?.travel_style || 'standard',
     interests: Array.isArray(existing?.interests) ? existing.interests : [],
     notes: existing?.notes || '',
+    preferred_transport: existing?.preferences?.preferred_transport || '',
+    accommodation_preference: existing?.preferences?.accommodation_preference || '',
+    pace: existing?.preferences?.pace || 'balanced',
   }));
 
   const [errors, setErrors] = useState({});
@@ -67,6 +70,11 @@ export function TripFormPage() {
       children_count: children,
       travellers_total: adults + children,
       target_budget: Number(form.target_budget),
+      preferences: {
+        preferred_transport: form.preferred_transport,
+        accommodation_preference: form.accommodation_preference,
+        pace: form.pace,
+      },
     };
 
     const nextErrors = validatePlannerTrip(candidate);
@@ -201,6 +209,27 @@ export function TripFormPage() {
                 <option value="premium">Premium</option>
                 <option value="luxury">Luxury</option>
               </Select>
+              <Select
+                label="Preferred Pace"
+                value={form.pace}
+                onChange={(e) => setForm((f) => ({ ...f, pace: e.target.value }))}
+              >
+                <option value="relaxed">Relaxed (2–3 stops/day)</option>
+                <option value="balanced">Balanced (3–4 stops/day)</option>
+                <option value="packed">Packed (5–6 stops/day)</option>
+              </Select>
+              <Input
+                label="Preferred Transportation"
+                placeholder="e.g. Metro, train, rental car"
+                value={form.preferred_transport}
+                onChange={(e) => setForm((f) => ({ ...f, preferred_transport: e.target.value }))}
+              />
+              <Input
+                label="Accommodation Preference"
+                placeholder="e.g. Boutique hotel near station"
+                value={form.accommodation_preference}
+                onChange={(e) => setForm((f) => ({ ...f, accommodation_preference: e.target.value }))}
+              />
             </div>
 
             <div className="space-y-2">

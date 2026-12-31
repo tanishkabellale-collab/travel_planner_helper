@@ -19,7 +19,7 @@ import { ConfirmDeleteModal } from '../../cost-calculator/components/ConfirmDele
 import { formatCurrency } from '../../cost-calculator/currencies';
 import { TRIP_STATUS_META } from '../constants';
 import { useTripPlanner } from '../context/TripPlannerContext';
-import { getTripLifecycleStatus, groupTripsByStatus } from '../utils/tripPlannerUtils';
+import { getTripLifecycleStatus, groupTripsByStatus } from '../utils/planner';
 
 export function TripPlannerDashboardPage() {
   const { trips, isMutating, removeTrip } = useTripPlanner();
@@ -158,7 +158,14 @@ export function TripPlannerDashboardPage() {
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <Badge variant={meta.variant}>{meta.label}</Badge>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge variant={meta.variant}>{meta.label}</Badge>
+                        {trip._syncState && trip._syncState !== 'synced' && (
+                          <Badge variant={trip._syncState === 'conflict' ? 'danger' : 'warning'}>
+                            {trip._syncState === 'conflict' ? 'Conflict' : 'Unsynced draft'}
+                          </Badge>
+                        )}
+                      </div>
                       <CardTitle className="mt-2 truncate">{trip.trip_name}</CardTitle>
                       <CardDescription className="mt-0.5 flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
