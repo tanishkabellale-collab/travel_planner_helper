@@ -12,6 +12,7 @@ import {
   parseCareOfficialLocationParams,
   parseCareOfficialStateParam,
 } from "@/features/verified-care/lib/care-official";
+import { buildCareDemoSearchParams } from "@/features/verified-care/lib/care-official-constants";
 
 describe("Verified Care official 6-state government facilities", () => {
   it("parses valid state query params and rejects invalid states", () => {
@@ -204,5 +205,66 @@ describe("Verified Care official 6-state government facilities", () => {
     assert.equal(isOfficialVerificationStale("invalid-date", asOfIso), true);
     assert.equal(formatOfficialVerifiedDate("2026-12-27T00:00:00Z"), "2026-12-27");
     assert.equal(formatOfficialVerifiedDate(null), null);
+  });
+
+  it("preserves official-panel and unrelated URL params when Demo Simulator filters change", () => {
+    const initial = new URLSearchParams(
+      "state=rajasthan&facilityType=aiims&officialQ=jodhpur&includeUnverified=1&utm_source=safar&q=skin&specialty=dermatology&maxBudget=1500",
+    );
+
+    const updated = buildCareDemoSearchParams(initial, {
+      query: "cardio",
+      specialtySlug: "cardiology",
+      areaId: "baner",
+      usingCustomGeo: true,
+      coords: { lat: 18.559, lng: 73.7868 },
+      radius: "25",
+      budgetInput: "2000",
+      includeUnknownFees: true,
+      dayOffset: "0",
+      timeSlot: "morning",
+      verificationFilter: "verified",
+    });
+
+    assert.equal(updated.get("state"), "rajasthan");
+    assert.equal(updated.get("facilityType"), "aiims");
+    assert.equal(updated.get("officialQ"), "jodhpur");
+    assert.equal(updated.get("includeUnverified"), "1");
+    assert.equal(updated.get("utm_source"), "safar");
+    assert.equal(updated.get("q"), "cardio");
+    assert.equal(updated.get("specialty"), "cardiology");
+    assert.equal(updated.get("area"), "baner");
+    assert.equal(updated.get("lat"), "18.5590");
+    assert.equal(updated.get("lng"), "73.7868");
+    assert.equal(updated.get("radius"), "25");
+    assert.equal(updated.get("maxBudget"), "2000");
+    assert.equal(updated.get("includeUnknownFees"), "1");
+    assert.equal(updated.get("day"), "0");
+    assert.equal(updated.get("time"), "morning");
+    assert.equal(updated.get("verification"), "verified");
+
+    const cleared = buildCareDemoSearchParams(updated, {
+      query: "",
+      specialtySlug: "all",
+      areaId: "pune-center",
+      usingCustomGeo: false,
+      coords: { lat: 18.5204, lng: 73.8567 },
+      radius: "10",
+      budgetInput: "",
+      includeUnknownFees: false,
+      dayOffset: "any",
+      timeSlot: "any",
+      verificationFilter: "all",
+    });
+
+    assert.equal(cleared.get("state"), "rajasthan");
+    assert.equal(cleared.get("facilityType"), "aiims");
+    assert.equal(cleared.get("officialQ"), "jodhpur");
+    assert.equal(cleared.get("includeUnverified"), "1");
+    assert.equal(cleared.get("utm_source"), "safar");
+    assert.equal(cleared.get("q"), null);
+    assert.equal(cleared.get("specialty"), null);
+    assert.equal(cleared.get("lat"), null);
+    assert.equal(cleared.get("maxBudget"), null);
   });
 });

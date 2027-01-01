@@ -75,3 +75,56 @@ export function formatOfficialVerifiedDate(verifiedAt: string | null): string | 
   if (!Number.isFinite(parsed)) return null;
   return new Date(parsed).toISOString().slice(0, 10);
 }
+
+/**
+ * Updates only Demo Simulator query parameters while preserving official-panel
+ * parameters (`state`, `facilityType`, `officialQ`, `includeUnverified`) and
+ * any unrelated URL parameters.
+ */
+export function buildCareDemoSearchParams(
+  current: URLSearchParams,
+  state: {
+    query: string;
+    specialtySlug: string;
+    areaId: string;
+    usingCustomGeo: boolean;
+    coords: { lat: number; lng: number };
+    radius: string;
+    budgetInput: string;
+    includeUnknownFees: boolean;
+    dayOffset: string;
+    timeSlot: string;
+    verificationFilter: string;
+  },
+): URLSearchParams {
+  const params = new URLSearchParams(current.toString());
+  const setOrDelete = (key: string, value: string | null) => {
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+  };
+
+  setOrDelete("q", state.query.trim() || null);
+  setOrDelete("specialty", state.specialtySlug !== "all" ? state.specialtySlug : null);
+  setOrDelete("area", state.areaId !== "pune-center" ? state.areaId : null);
+  if (state.usingCustomGeo) {
+    params.set("lat", state.coords.lat.toFixed(4));
+    params.set("lng", state.coords.lng.toFixed(4));
+  } else {
+    params.delete("lat");
+    params.delete("lng");
+  }
+  setOrDelete("radius", state.radius !== "10" ? state.radius : null);
+  setOrDelete("maxBudget", state.budgetInput.trim() || null);
+  setOrDelete(
+    "includeUnknownFees",
+    state.includeUnknownFees && state.budgetInput.trim() ? "1" : null,
+  );
+  setOrDelete("day", state.dayOffset !== "any" ? state.dayOffset : null);
+  setOrDelete("time", state.timeSlot !== "any" ? state.timeSlot : null);
+  setOrDelete("verification", state.verificationFilter !== "all" ? state.verificationFilter : null);
+
+  return params;
+}

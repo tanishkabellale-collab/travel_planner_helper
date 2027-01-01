@@ -64,9 +64,9 @@ export default async function VerifiedCarePage({ searchParams }: VerifiedCarePag
       <PageContainer className="space-y-6">
         <PageHeader
           eyebrow="Feature #4 · VerifiedCareFinder"
-          title="Verified Care & Transparent Costs"
-          description="Search fictional Pune specialists by specialty, area, budget cap, and simulated slots with explicit verification evidence."
-          actions={<Badge variant="amber">Simulated Data · Pune Demo</Badge>}
+          title="Verified Care & Official Facilities"
+          description="Browse officially sourced government healthcare facilities across six Indian states, with an optional Demo Simulator kept separate for previewing cost and slot workflows."
+          actions={<Badge variant="success">Official Facilities · Demo Separate</Badge>}
         />
 
         <Suspense fallback={<LoadingState label="Loading VerifiedCareFinder" rows={5} />}>

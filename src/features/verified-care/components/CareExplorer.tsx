@@ -12,6 +12,7 @@ import { CareMapCanvas } from "@/features/verified-care/components/CareMapCanvas
 import { CareOfficialFacilitiesPanel } from "@/features/verified-care/components/CareOfficialFacilitiesPanel";
 import { CareProviderCard } from "@/features/verified-care/components/CareProviderCard";
 import { CareSafetyBanner } from "@/features/verified-care/components/CareSafetyBanner";
+import { buildCareDemoSearchParams } from "@/features/verified-care/lib/care-official-constants";
 import {
   CARE_LOCATION_PRESETS,
   getAreaPreset,
@@ -133,27 +134,11 @@ export function CareExplorer({ initialData, initialError }: CareExplorerProps) {
       timeSlot: CareTimeSlotFilter;
       verificationFilter: "all" | CareVerificationStatus;
     }) => {
-      const params = new URLSearchParams();
-      if (state.query.trim()) params.set("q", state.query.trim());
-      if (state.specialtySlug !== "all") params.set("specialty", state.specialtySlug);
-      if (state.areaId !== "pune-center") params.set("area", state.areaId);
-      if (state.usingCustomGeo) {
-        params.set("lat", state.coords.lat.toFixed(4));
-        params.set("lng", state.coords.lng.toFixed(4));
-      }
-      if (state.radius !== "10") params.set("radius", state.radius);
-      if (state.budgetInput.trim()) params.set("maxBudget", state.budgetInput.trim());
-      if (state.includeUnknownFees && state.budgetInput.trim()) {
-        params.set("includeUnknownFees", "1");
-      }
-      if (state.dayOffset !== "any") params.set("day", state.dayOffset);
-      if (state.timeSlot !== "any") params.set("time", state.timeSlot);
-      if (state.verificationFilter !== "all") params.set("verification", state.verificationFilter);
-
+      const params = buildCareDemoSearchParams(new URLSearchParams(searchParams.toString()), state);
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
-    [pathname, router],
+    [pathname, router, searchParams],
   );
 
   const fetchProviders = useCallback(
