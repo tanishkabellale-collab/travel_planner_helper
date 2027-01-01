@@ -87,7 +87,7 @@ export function LocalPicksFilters({
           label="Search picks"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="Search pottery, Baner, storytelling..."
+          placeholder="Search places, activities, experiences..."
         />
 
         <div className="min-w-0 space-y-2">
@@ -100,7 +100,7 @@ export function LocalPicksFilters({
             onChange={(e) => onAreaChange(e.target.value)}
             className="w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary"
           >
-            <option value="all">All Pune-region areas</option>
+            <option value="all">All areas</option>
             {areas.map((areaOption) => (
               <option key={areaOption} value={areaOption}>
                 {areaOption}
