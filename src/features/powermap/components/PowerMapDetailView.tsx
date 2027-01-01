@@ -5,7 +5,12 @@ import { ArrowLeftIcon, ExternalLinkIcon } from "@/components/ui/Icons";
 import { CountryPlugGuideSection } from "@/features/powermap/components/CountryPlugGuideSection";
 import { PowerMapCanvas } from "@/features/powermap/components/PowerMapCanvas";
 import { ReportStatusForm } from "@/features/powermap/components/ReportStatusForm";
-import { getDirectionsUrl, getStatusMeta } from "@/features/powermap/lib/powermap-service";
+import {
+  formatSocketSummary,
+  formatUsbPortSummary,
+  getDirectionsUrl,
+  getStatusMeta,
+} from "@/features/powermap/lib/powermap-service";
 import type { CountryPlugGuide, PowerMapLocation, PowerMapReport } from "@/features/powermap/types";
 
 interface PowerMapDetailViewProps {
@@ -89,22 +94,12 @@ export function PowerMapDetailView({
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-border-subtle bg-surface p-4">
                   <dt className="font-mono text-xs text-text-muted">Socket Types</dt>
-                  <dd className="mt-1 font-medium text-navy-brand">
-                    {spot.socketTypes.length > 0 ? spot.socketTypes.join(", ") : "Standard AC"}
-                  </dd>
+                  <dd className="mt-1 font-medium text-navy-brand">{formatSocketSummary(spot)}</dd>
                 </div>
 
                 <div className="rounded-xl border border-border-subtle bg-surface p-4">
                   <dt className="font-mono text-xs text-text-muted">USB & Fast Charging</dt>
-                  <dd className="mt-1 font-medium text-navy-brand">
-                    {[
-                      spot.usbCAvailable ? "USB-C" : null,
-                      spot.usbAAvailable ? "USB-A" : null,
-                      spot.fastChargingAvailable ? "Fast PD" : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || "AC outlets only"}
-                  </dd>
+                  <dd className="mt-1 font-medium text-navy-brand">{formatUsbPortSummary(spot)}</dd>
                 </div>
 
                 <div className="rounded-xl border border-border-subtle bg-surface p-4">

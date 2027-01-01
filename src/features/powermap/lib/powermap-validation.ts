@@ -1,4 +1,8 @@
 import {
+  isPowerMapDatasetFilter,
+  isPowerMapStateFilter,
+} from "@/features/powermap/lib/powermap-service";
+import {
   type ChargingAccessFilter,
   type ChargingAccessType,
   type ChargingPortFilter,
@@ -8,12 +12,15 @@ import {
   type CountryPlugGuideRow,
   mapPowerMapProvenance,
   type PowerMapCategory,
+  type PowerMapDataStatus,
+  type PowerMapDatasetFilter,
   type PowerMapFilterCriteria,
   type PowerMapLocation,
   type PowerMapLocationRow,
   type PowerMapNearbyCriteria,
   type PowerMapReport,
   type PowerMapReportRow,
+  type PowerMapStateFilter,
 } from "@/features/powermap/types";
 import { AppError } from "@/lib/errors";
 
@@ -29,9 +36,12 @@ const VALID_STATUS = new Set<ChargingStatusFilter>(["all", "working", "occupied"
 const VALID_REPORT_STATUS = new Set<ChargingStatus>(["working", "occupied", "unknown"]);
 
 const VALID_CATEGORIES = new Set<PowerMapCategory>([
-  "Café",
+  "Tourist Attraction",
+  "Railway Station",
+  "Bus Stand",
   "Airport",
   "Transit Hub",
+  "Café",
   "Coworking",
   "Mall",
   "Library",
@@ -76,6 +86,8 @@ export function parsePowerMapSearchParams(searchParams: URLSearchParams): {
   const rawPort = searchParams.get("port") ?? "all";
   const rawAccess = searchParams.get("access") ?? "all";
   const rawStatus = searchParams.get("status") ?? "all";
+  const rawState = (searchParams.get("state") ?? "all").trim().toLowerCase();
+  const rawDataset = (searchParams.get("dataset") ?? "verified").trim().toLowerCase();
 
   if (!VALID_PORTS.has(rawPort as ChargingPortFilter)) {
     throw new AppError({
@@ -97,6 +109,23 @@ export function parsePowerMapSearchParams(searchParams: URLSearchParams): {
     throw new AppError({
       code: "BAD_REQUEST",
       message: "Invalid status filter. Allowed values: all, working, occupied, unknown.",
+      status: 400,
+      expose: true,
+    });
+  }
+  if (!isPowerMapStateFilter(rawState)) {
+    throw new AppError({
+      code: "BAD_REQUEST",
+      message:
+        "State filter must be one of: all, maharashtra, kerala, uttar-pradesh, himachal-pradesh, rajasthan, assam.",
+      status: 400,
+      expose: true,
+    });
+  }
+  if (!isPowerMapDatasetFilter(rawDataset)) {
+    throw new AppError({
+      code: "BAD_REQUEST",
+      message: "Dataset filter must be one of: verified, demo, all.",
       status: 400,
       expose: true,
     });
@@ -150,6 +179,8 @@ export function parsePowerMapSearchParams(searchParams: URLSearchParams): {
       port: rawPort as ChargingPortFilter,
       access: rawAccess as ChargingAccessFilter,
       status: rawStatus as ChargingStatusFilter,
+      state: rawState as PowerMapStateFilter,
+      dataset: rawDataset as PowerMapDatasetFilter,
     },
     nearby,
   };
@@ -230,7 +261,26 @@ function formatDateLabel(iso: string | null): string {
   return datePart || iso;
 }
 
+function normalizeDataStatus(raw: string | null | undefined, isDemo: boolean): PowerMapDataStatus {
+  if (raw === "verified" && !isDemo) return "verified";
+  if (raw === "unverified" && !isDemo) return "unverified";
+  return isDemo ? "demo" : "unverified";
+}
+
+function normalizeState(
+  raw: string | null | undefined,
+): Exclude<PowerMapStateFilter, "all"> | null {
+  const normalized = (raw ?? "").trim().toLowerCase();
+  if (normalized && normalized !== "all" && isPowerMapStateFilter(normalized)) {
+    return normalized as Exclude<PowerMapStateFilter, "all">;
+  }
+  return null;
+}
+
 export function mapPowerMapLocationRowToDomain(row: PowerMapLocationRow): PowerMapLocation {
+  const isDemo = Boolean(row.is_demo);
+  const dataStatus = normalizeDataStatus(row.data_status, isDemo);
+
   return {
     id: row.id,
     slug: row.slug,
@@ -245,17 +295,27 @@ export function mapPowerMapLocationRowToDomain(row: PowerMapLocationRow): PowerM
       lng: Number(row.longitude),
     },
     socketTypes: row.socket_types ?? [],
-    usbAAvailable: Boolean(row.usb_a_available),
-    usbCAvailable: Boolean(row.usb_c_available),
-    fastChargingAvailable: Boolean(row.fast_charging_available),
+    usbAAvailable: row.usb_a_available === null ? null : Boolean(row.usb_a_available),
+    usbCAvailable: row.usb_c_available === null ? null : Boolean(row.usb_c_available),
+    fastChargingAvailable:
+      row.fast_charging_available === null ? null : Boolean(row.fast_charging_available),
     accessType: normalizeAccessType(row.access_type),
     accessRestrictions: row.access_restrictions || "Check venue terms on arrival",
     operatingHours: row.operating_hours || "Hours not specified",
     reportedStatus: normalizeStatus(row.reported_status),
     lastReportedAt: formatDateLabel(row.last_reported_at),
-    isDemo: Boolean(row.is_demo),
-    provenance: mapPowerMapProvenance(row.verification_status, row.is_demo),
-    source: row.is_demo ? "Safar Go PowerMap Demo Dataset (Supabase)" : "Safar Go Community Data",
+    isDemo,
+    state: normalizeState(row.state),
+    district: row.district ?? null,
+    sourceName: row.source_name ?? null,
+    sourceUrl: row.source_url ?? null,
+    sourceType: row.source_type ?? null,
+    ...(row.verified_at ? { verifiedAt: row.verified_at } : {}),
+    dataStatus,
+    provenance: mapPowerMapProvenance(row.verification_status, isDemo),
+    source:
+      row.source_name ??
+      (isDemo ? "Safar Go PowerMap Demo Dataset (Supabase)" : "Safar Go Community Data"),
     ...(typeof row.distance_meters === "number"
       ? { distanceMeters: Math.round(row.distance_meters) }
       : {}),

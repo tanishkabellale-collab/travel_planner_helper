@@ -71,7 +71,7 @@ export default async function PowerMapPage({ searchParams }: PowerMapPageProps) 
 
   const [{ isConfigured, user }, locationsOutcome, guidesOutcome] = await Promise.all([
     getCurrentUser(),
-    fetchPowerMapLocations({ query, port, access, status }, nearbyCoords)
+    fetchPowerMapLocations({ query, port, access, status, dataset: "demo" }, nearbyCoords)
       .then((value) => ({ ok: true as const, value }))
       .catch((err: unknown) => ({ ok: false as const, error: err })),
     fetchCountryPlugGuides()
@@ -99,9 +99,9 @@ export default async function PowerMapPage({ searchParams }: PowerMapPageProps) 
       <PageContainer className="space-y-6">
         <PageHeader
           eyebrow="Feature #3 · PowerMap"
-          title="Find Power & Charging"
-          description="Locate public phone and laptop charging points, check reported outlet status, and review country plug guides."
-          actions={<Badge variant="accent">Pune Demo Active</Badge>}
+          title="Mobile Phone Charging Finder"
+          description="Find verified public phone-charging points across six Indian states — prioritizing tourist attractions, railway stations, bus stands, and transit hubs — with an optional Pune demo simulator and country plug guides."
+          actions={<Badge variant="success">Six-State Mobile Charging</Badge>}
         />
 
         <Suspense fallback={<LoadingState label="Loading PowerMap" rows={5} />}>

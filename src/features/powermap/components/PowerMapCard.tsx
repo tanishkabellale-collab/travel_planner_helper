@@ -1,7 +1,12 @@
 import { Badge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
-import { getDirectionsUrl, getStatusMeta } from "@/features/powermap/lib/powermap-service";
+import {
+  formatSocketSummary,
+  formatUsbPortSummary,
+  getDirectionsUrl,
+  getStatusMeta,
+} from "@/features/powermap/lib/powermap-service";
 import type { PowerMapLocation } from "@/features/powermap/types";
 
 interface PowerMapCardProps {
@@ -61,22 +66,12 @@ export function PowerMapCard({ spot, isSelected, onSelect }: PowerMapCardProps) 
       <dl className="mt-4 grid grid-cols-1 gap-2.5 rounded-xl border border-border-subtle bg-surface p-3.5 text-xs sm:grid-cols-2">
         <div className="min-w-0">
           <dt className="font-mono text-[11px] text-text-muted">Socket Types</dt>
-          <dd className="mt-0.5 font-medium text-text-primary">
-            {spot.socketTypes.length > 0 ? spot.socketTypes.join(", ") : "Standard AC"}
-          </dd>
+          <dd className="mt-0.5 font-medium text-text-primary">{formatSocketSummary(spot)}</dd>
         </div>
 
         <div className="min-w-0">
           <dt className="font-mono text-[11px] text-text-muted">USB Ports</dt>
-          <dd className="mt-0.5 font-medium text-text-primary">
-            {[
-              spot.usbCAvailable ? "USB-C" : null,
-              spot.usbAAvailable ? "USB-A" : null,
-              spot.fastChargingAvailable ? "Fast PD" : null,
-            ]
-              .filter(Boolean)
-              .join(" · ") || "AC outlets only"}
-          </dd>
+          <dd className="mt-0.5 font-medium text-text-primary">{formatUsbPortSummary(spot)}</dd>
         </div>
 
         <div className="min-w-0">

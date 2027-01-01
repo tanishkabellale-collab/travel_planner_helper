@@ -15,14 +15,15 @@ describe("Official-First Integration Regression Tests (Features #1, #3, #4, #5, 
     assert.ok(officialIdx > 0 && demoIdx > officialIdx);
   });
 
-  it("PowerMap places official EV network panel before collapsed DemoSimulatorDisclosure", () => {
+  it("PowerMap places verified mobile phone charging panel before collapsed DemoSimulatorDisclosure", () => {
     const src = readFileSync(
       join(process.cwd(), "src/features/powermap/components/PowerMapExplorer.tsx"),
       "utf8",
     );
-    const officialIdx = src.indexOf("<PowerMapOfficialEvPanel");
+    const verifiedIdx = src.indexOf("<PowerMapVerifiedPanel");
     const demoIdx = src.indexOf("<DemoSimulatorDisclosure");
-    assert.ok(officialIdx > 0 && demoIdx > officialIdx);
+    assert.ok(verifiedIdx > 0 && demoIdx > verifiedIdx);
+    assert.doesNotMatch(src, /PowerMapOfficialEvPanel/);
   });
 
   it("Verified Care Finder places official hospitals before collapsed DemoSimulatorDisclosure and reports Information unavailable", () => {

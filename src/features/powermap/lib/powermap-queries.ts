@@ -48,6 +48,13 @@ const LOCATION_SELECT_COLUMNS = [
   "last_reported_at",
   "verification_status",
   "is_demo",
+  "state",
+  "district",
+  "source_name",
+  "source_url",
+  "source_type",
+  "verified_at",
+  "data_status",
 ].join(", ");
 
 const REPORT_SELECT_COLUMNS = [
@@ -171,7 +178,18 @@ export async function fetchPowerMapLocations(
   let queryBuilder = supabase
     .from("powermap_locations")
     .select(LOCATION_SELECT_COLUMNS)
-    .eq("is_published", true);
+    .eq("is_published", true)
+    .eq("power_kind", "device_outlet");
+
+  if (criteria.dataset === "verified") {
+    queryBuilder = queryBuilder.eq("is_demo", false).eq("data_status", "verified");
+  } else if (criteria.dataset === "demo") {
+    queryBuilder = queryBuilder.eq("is_demo", true);
+  }
+
+  if (criteria.state && criteria.state !== "all") {
+    queryBuilder = queryBuilder.eq("state", criteria.state);
+  }
 
   if (criteria.port === "usb-c") {
     queryBuilder = queryBuilder.eq("usb_c_available", true);

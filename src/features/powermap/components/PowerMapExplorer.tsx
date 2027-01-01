@@ -10,7 +10,7 @@ import { CountryPlugGuideSection } from "@/features/powermap/components/CountryP
 import { PowerMapCanvas } from "@/features/powermap/components/PowerMapCanvas";
 import { PowerMapCard } from "@/features/powermap/components/PowerMapCard";
 import { PowerMapFilters } from "@/features/powermap/components/PowerMapFilters";
-import { PowerMapOfficialEvPanel } from "@/features/powermap/components/PowerMapOfficialEvPanel";
+import { PowerMapVerifiedPanel } from "@/features/powermap/components/PowerMapVerifiedPanel";
 import {
   isAccessFilter,
   isPortFilter,
@@ -99,21 +99,33 @@ export function PowerMapExplorer({
       nearby: boolean;
       coords: { lat: number; lng: number };
     }) => {
-      const params = new URLSearchParams();
-      if (next.query.trim()) params.set("q", next.query.trim());
-      if (next.port !== "all") params.set("port", next.port);
-      if (next.access !== "all") params.set("access", next.access);
-      if (next.status !== "all") params.set("status", next.status);
-      if (next.spotId) params.set("spot", next.spotId);
+      const params = new URLSearchParams(searchParams.toString());
+      const setOrDelete = (key: string, value: string | null) => {
+        if (value) {
+          params.set(key, value);
+        } else {
+          params.delete(key);
+        }
+      };
+
+      setOrDelete("q", next.query.trim() || null);
+      setOrDelete("port", next.port !== "all" ? next.port : null);
+      setOrDelete("access", next.access !== "all" ? next.access : null);
+      setOrDelete("status", next.status !== "all" ? next.status : null);
+      setOrDelete("spot", next.spotId);
       if (next.nearby) {
         params.set("nearby", "1");
         params.set("lat", next.coords.lat.toFixed(4));
         params.set("lng", next.coords.lng.toFixed(4));
+      } else {
+        params.delete("nearby");
+        params.delete("lat");
+        params.delete("lng");
       }
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
-    [pathname, router],
+    [pathname, router, searchParams],
   );
 
   const fetchLocationsFromApi = useCallback(
@@ -133,7 +145,7 @@ export function PowerMapExplorer({
       setLocationsError(null);
 
       try {
-        const params = new URLSearchParams();
+        const params = new URLSearchParams({ dataset: "demo" });
         if (nextQuery.trim()) params.set("q", nextQuery.trim());
         if (nextPort !== "all") params.set("port", nextPort);
         if (nextAccess !== "all") params.set("access", nextAccess);
@@ -298,11 +310,11 @@ export function PowerMapExplorer({
 
   return (
     <div className="space-y-8">
-      <PowerMapOfficialEvPanel />
+      <PowerMapVerifiedPanel />
 
       <DemoSimulatorDisclosure
-        title="Demo Simulator: Simulated Charging Outlets & Plug Guides"
-        description="Official directory entries above are network-level portals, not verified individual charging stations or live availability feeds. Expand only to preview simulated Pune sample charging outlets."
+        title="Demo Simulator: Sample Pune Phone-Charging Outlets & Plug Guides"
+        description="Expand only to preview the 20 simulated Pune mobile phone charging outlets, community status reporting UI, and country plug guides. These records are NOT verified real-world locations."
       >
         <div
           role="note"

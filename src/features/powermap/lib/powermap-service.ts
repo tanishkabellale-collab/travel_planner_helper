@@ -3,14 +3,51 @@ import type {
   ChargingPortFilter,
   ChargingStatus,
   ChargingStatusFilter,
+  PowerMapDatasetFilter,
   PowerMapFilterCriteria,
   PowerMapLocation,
+  PowerMapStateFilter,
 } from "@/features/powermap/types";
 
 export const POWERMAP_CENTER = {
   lat: 18.5362,
   lng: 73.8615,
 } as const;
+
+export const POWERMAP_STATES: readonly { id: PowerMapStateFilter; label: string }[] = [
+  { id: "all", label: "All States" },
+  { id: "maharashtra", label: "Maharashtra" },
+  { id: "kerala", label: "Kerala" },
+  { id: "uttar-pradesh", label: "Uttar Pradesh" },
+  { id: "himachal-pradesh", label: "Himachal Pradesh" },
+  { id: "rajasthan", label: "Rajasthan" },
+  { id: "assam", label: "Assam" },
+] as const;
+
+export const POWERMAP_VALID_STATE_IDS = new Set<PowerMapStateFilter>(
+  POWERMAP_STATES.map((item) => item.id),
+);
+
+export const POWERMAP_PRIORITY_CATEGORIES = [
+  "Tourist Attraction",
+  "Railway Station",
+  "Bus Stand",
+  "Airport",
+  "Transit Hub",
+] as const;
+
+export function isPowerMapStateFilter(
+  value: string | null | undefined,
+): value is PowerMapStateFilter {
+  return POWERMAP_VALID_STATE_IDS.has((value ?? "").trim().toLowerCase() as PowerMapStateFilter);
+}
+
+export function isPowerMapDatasetFilter(
+  value: string | null | undefined,
+): value is PowerMapDatasetFilter {
+  const normalized = (value ?? "").trim().toLowerCase();
+  return normalized === "verified" || normalized === "demo" || normalized === "all";
+}
 
 export const PORT_FILTERS: readonly { id: ChargingPortFilter; label: string }[] = [
   { id: "all", label: "All Ports" },
@@ -65,6 +102,27 @@ export function getDirectionsUrl(lat: number, lng: number): string {
   return `https://www.openstreetmap.org/directions?to=${encodeURIComponent(coords)}#map=16/${lat.toFixed(5)}/${lng.toFixed(5)}`;
 }
 
+export function formatUsbPortSummary(
+  spot: Pick<PowerMapLocation, "usbAAvailable" | "usbCAvailable" | "fastChargingAvailable">,
+): string {
+  const confirmed = [
+    spot.usbCAvailable === true ? "USB-C" : null,
+    spot.usbAAvailable === true ? "USB-A" : null,
+    spot.fastChargingAvailable === true ? "Fast PD" : null,
+  ].filter(Boolean);
+  if (confirmed.length > 0) return confirmed.join(" · ");
+
+  const hasUnknown =
+    spot.usbAAvailable === null ||
+    spot.usbCAvailable === null ||
+    spot.fastChargingAvailable === null;
+  return hasUnknown ? "Port details not verified" : "AC outlets only";
+}
+
+export function formatSocketSummary(spot: Pick<PowerMapLocation, "socketTypes">): string {
+  return spot.socketTypes.length > 0 ? spot.socketTypes.join(", ") : "Port details not verified";
+}
+
 export function computeHaversineMeters(
   lat1: number,
   lng1: number,
@@ -88,10 +146,20 @@ export function filterPowerMapInMemory(
   const normalizedQuery = criteria.query.trim().toLowerCase();
 
   return locations.filter((spot) => {
-    if (criteria.port === "usb-c" && !spot.usbCAvailable) return false;
-    if (criteria.port === "usb-a" && !spot.usbAAvailable) return false;
+    if (criteria.dataset === "verified") {
+      if (spot.isDemo || spot.dataStatus !== "verified") return false;
+    } else if (criteria.dataset === "demo") {
+      if (!spot.isDemo && spot.dataStatus !== "demo") return false;
+    }
+
+    if (criteria.state && criteria.state !== "all") {
+      if (spot.state !== criteria.state) return false;
+    }
+
+    if (criteria.port === "usb-c" && spot.usbCAvailable !== true) return false;
+    if (criteria.port === "usb-a" && spot.usbAAvailable !== true) return false;
     if (criteria.port === "ac-socket" && spot.socketTypes.length === 0) return false;
-    if (criteria.port === "fast-charge" && !spot.fastChargingAvailable) return false;
+    if (criteria.port === "fast-charge" && spot.fastChargingAvailable !== true) return false;
 
     if (criteria.access !== "all" && spot.accessType !== criteria.access) return false;
     if (criteria.status !== "all" && spot.reportedStatus !== criteria.status) return false;
@@ -103,6 +171,8 @@ export function filterPowerMapInMemory(
       spot.category,
       spot.area,
       spot.city,
+      spot.district ?? "",
+      spot.state ?? "",
       spot.address,
       spot.description,
       spot.accessRestrictions,

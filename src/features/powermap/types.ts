@@ -10,8 +10,25 @@ export type ChargingAccessFilter = "all" | ChargingAccessType;
 
 export type ChargingStatusFilter = "all" | ChargingStatus;
 
+export type PowerMapStateFilter =
+  "all" | "maharashtra" | "assam" | "uttar-pradesh" | "rajasthan" | "himachal-pradesh" | "kerala";
+
+export type PowerMapDatasetFilter = "verified" | "demo" | "all";
+
+export type PowerMapDataStatus = "verified" | "unverified" | "demo";
+
 export type PowerMapCategory =
-  "Café" | "Airport" | "Transit Hub" | "Coworking" | "Mall" | "Library" | "Hotel" | "Public Lounge";
+  | "Tourist Attraction"
+  | "Railway Station"
+  | "Bus Stand"
+  | "Airport"
+  | "Transit Hub"
+  | "Café"
+  | "Coworking"
+  | "Mall"
+  | "Library"
+  | "Hotel"
+  | "Public Lounge";
 
 export type SpatialQueryEngine = "postgis" | "haversine-fallback" | "client-haversine" | "none";
 
@@ -27,9 +44,9 @@ export interface PowerMapLocationRow {
   latitude: number;
   longitude: number;
   socket_types: string[] | null;
-  usb_a_available: boolean;
-  usb_c_available: boolean;
-  fast_charging_available: boolean;
+  usb_a_available: boolean | null;
+  usb_c_available: boolean | null;
+  fast_charging_available: boolean | null;
   access_type: string;
   access_restrictions: string;
   operating_hours: string;
@@ -37,6 +54,13 @@ export interface PowerMapLocationRow {
   last_reported_at: string | null;
   verification_status: string;
   is_demo: boolean;
+  state?: string | null;
+  district?: string | null;
+  source_name?: string | null;
+  source_url?: string | null;
+  source_type?: string | null;
+  verified_at?: string | null;
+  data_status?: string | null;
   distance_meters?: number | null;
   spatial_engine?: string | null;
 }
@@ -79,15 +103,22 @@ export interface PowerMapLocation extends ProvenanceMetadata {
     lng: number;
   };
   socketTypes: readonly string[];
-  usbAAvailable: boolean;
-  usbCAvailable: boolean;
-  fastChargingAvailable: boolean;
+  usbAAvailable: boolean | null;
+  usbCAvailable: boolean | null;
+  fastChargingAvailable: boolean | null;
   accessType: ChargingAccessType;
   accessRestrictions: string;
   operatingHours: string;
   reportedStatus: ChargingStatus;
   lastReportedAt: string;
   isDemo: boolean;
+  state?: Exclude<PowerMapStateFilter, "all"> | null;
+  district?: string | null;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  sourceType?: string | null;
+  verifiedAt?: string;
+  dataStatus?: PowerMapDataStatus;
   distanceMeters?: number;
 }
 
@@ -119,6 +150,8 @@ export interface PowerMapFilterCriteria {
   port: ChargingPortFilter;
   access: ChargingAccessFilter;
   status: ChargingStatusFilter;
+  state?: PowerMapStateFilter;
+  dataset?: PowerMapDatasetFilter;
 }
 
 export interface PowerMapNearbyCriteria {

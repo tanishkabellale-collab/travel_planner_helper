@@ -10,15 +10,28 @@ export async function GET(request: NextRequest) {
     const { criteria, nearby } = parsePowerMapSearchParams(request.nextUrl.searchParams);
     const result = await fetchPowerMapLocations(criteria, nearby);
 
+    const hasVerified = result.locations.some(
+      (loc) => !loc.isDemo && loc.dataStatus === "verified",
+    );
+    const provenance =
+      criteria.dataset === "verified" || hasVerified
+        ? "verified"
+        : criteria.dataset === "demo"
+          ? "simulated"
+          : "community-reported";
+
     return apiSuccess(
       {
+        state: criteria.state ?? "all",
+        dataset: criteria.dataset ?? "verified",
         locations: result.locations,
         spatialEngine: result.spatialEngine,
         count: result.locations.length,
+        liveAvailabilityAvailable: false,
       },
       {
         status: 200,
-        provenance: "simulated",
+        provenance,
         headers: {
           "Cache-Control": "no-store",
         },
