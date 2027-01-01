@@ -10,6 +10,7 @@ import {
   parseConnectivityStateParam,
 } from "@/features/connectivity/lib/connectivity-official";
 import type { ConnectivityOfficialSource } from "@/features/connectivity/lib/connectivity-official-constants";
+import { buildConnectivitySearchParams } from "@/features/connectivity/lib/connectivity-service";
 
 describe("Connectivity Finder official sources & multi-state filtering", () => {
   it("parses valid state query params and rejects invalid states", () => {
@@ -144,5 +145,40 @@ describe("Connectivity Finder official sources & multi-state filtering", () => {
     assert.equal(formatConnectivityVerifiedDate("2026-12-30T00:00:00Z"), "2026-12-30");
     assert.equal(formatConnectivityVerifiedDate(null), null);
     assert.equal(formatConnectivityVerifiedDate("not-a-date"), null);
+  });
+
+  it("preserves state, kind, and unrelated URL params when Demo Simulator filters change", () => {
+    const initial = new URLSearchParams(
+      "state=kerala&kind=telecom_operator&utm_source=safar&q=cafe&type=wifi&spot=old-spot&nearby=1",
+    );
+
+    const updated = buildConnectivitySearchParams(initial, {
+      query: "airport",
+      filter: "esim",
+      spotId: "pune-airport-demo",
+      nearby: false,
+    });
+
+    assert.equal(updated.get("state"), "kerala");
+    assert.equal(updated.get("kind"), "telecom_operator");
+    assert.equal(updated.get("utm_source"), "safar");
+    assert.equal(updated.get("q"), "airport");
+    assert.equal(updated.get("type"), "esim");
+    assert.equal(updated.get("spot"), "pune-airport-demo");
+    assert.equal(updated.get("nearby"), null);
+
+    const cleared = buildConnectivitySearchParams(updated, {
+      query: "   ",
+      filter: "all",
+      spotId: null,
+      nearby: false,
+    });
+
+    assert.equal(cleared.get("state"), "kerala");
+    assert.equal(cleared.get("kind"), "telecom_operator");
+    assert.equal(cleared.get("utm_source"), "safar");
+    assert.equal(cleared.get("q"), null);
+    assert.equal(cleared.get("type"), null);
+    assert.equal(cleared.get("spot"), null);
   });
 });

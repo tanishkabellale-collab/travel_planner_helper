@@ -12,6 +12,7 @@ import { ConnectivityGuides } from "@/features/connectivity/components/Connectiv
 import { ConnectivityMap } from "@/features/connectivity/components/ConnectivityMap";
 import { ConnectivityOfficialPanel } from "@/features/connectivity/components/ConnectivityOfficialPanel";
 import {
+  buildConnectivitySearchParams,
   isConnectivityFilter,
   PUNE_MAP_CENTER,
 } from "@/features/connectivity/lib/connectivity-service";
@@ -79,24 +80,16 @@ export function ConnectivityFinder({
       nextSpotId: string | null,
       nextNearby: boolean,
     ) => {
-      const params = new URLSearchParams();
-      const trimmed = nextQuery.trim();
-      if (trimmed) {
-        params.set("q", trimmed);
-      }
-      if (nextFilter !== "all") {
-        params.set("type", nextFilter);
-      }
-      if (nextSpotId) {
-        params.set("spot", nextSpotId);
-      }
-      if (nextNearby) {
-        params.set("nearby", "1");
-      }
+      const params = buildConnectivitySearchParams(new URLSearchParams(searchParams.toString()), {
+        query: nextQuery,
+        filter: nextFilter,
+        spotId: nextSpotId,
+        nearby: nextNearby,
+      });
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
-    [pathname, router],
+    [pathname, router, searchParams],
   );
 
   const fetchLocationsFromApi = useCallback(

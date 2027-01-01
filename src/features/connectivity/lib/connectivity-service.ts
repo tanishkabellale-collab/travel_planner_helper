@@ -19,6 +19,40 @@ export const CONNECTIVITY_FILTERS: readonly { id: ConnectivityFilter; label: str
 
 export { OFFLINE_CONNECTIVITY_TIPS, PUNE_MAP_CENTER };
 
+export function buildConnectivitySearchParams(
+  current: URLSearchParams,
+  next: {
+    query: string;
+    filter: ConnectivityFilter;
+    spotId: string | null;
+    nearby: boolean;
+  },
+): URLSearchParams {
+  const params = new URLSearchParams(current.toString());
+  const trimmed = next.query.trim();
+  if (trimmed) {
+    params.set("q", trimmed);
+  } else {
+    params.delete("q");
+  }
+  if (next.filter !== "all") {
+    params.set("type", next.filter);
+  } else {
+    params.delete("type");
+  }
+  if (next.spotId) {
+    params.set("spot", next.spotId);
+  } else {
+    params.delete("spot");
+  }
+  if (next.nearby) {
+    params.set("nearby", "1");
+  } else {
+    params.delete("nearby");
+  }
+  return params;
+}
+
 export function isConnectivityFilter(
   value: string | null | undefined,
 ): value is ConnectivityFilter {
