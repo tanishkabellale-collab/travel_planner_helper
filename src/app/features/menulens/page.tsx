@@ -35,8 +35,10 @@ export default async function MenuLensPage() {
         <PageHeader
           eyebrow="Feature #5 · MenuLens"
           title="Menu Lens & Ingredient Cues"
-          description="Translate regional dishes, inspect stated vs illustrative ingredient evidence, review OCR extractions, and use trilingual staff-question cards."
-          actions={<Badge variant="amber">Fictional Demo · Not Food-Safety Certified</Badge>}
+          description="Browse official tourism and FSSAI food-safety portals alongside a separate simulator with fictional restaurant menus, OCR review, and trilingual staff-question cards. Restaurant menus and allergens are not officially verified."
+          actions={
+            <Badge variant="amber">Official Sources · Demo Menus · Not Food-Safety Certified</Badge>
+          }
         />
 
         <Suspense fallback={<LoadingState label="Loading Menu Lens workspace" rows={5} />}>
