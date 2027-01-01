@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { checkRateLimit, rateLimitResponse } from "@/features/shared-dhruv/api-rate-limit";
 import { lookupVisaChecklist } from "@/features/visa-checker/lib/visa-lookup";
 import type { VisaPurpose, VisaTravelMode } from "@/features/visa-checker/types";
 
@@ -10,6 +11,9 @@ const VALID_PURPOSES = new Set<VisaPurpose>(["tourism", "business", "medical"]);
  * and curated official ILP records so ~228 KB of raw datasets are not shipped to browsers.
  */
 export async function GET(request: NextRequest) {
+  const rl = checkRateLimit(request, "visas-lookup", 90, 60_000);
+  if (!rl.allowed) return rateLimitResponse(rl);
+
   const { searchParams } = request.nextUrl;
   const rawMode = (searchParams.get("mode") ?? "").trim() as VisaTravelMode;
   const rawCountry = (searchParams.get("country") ?? "").trim();
@@ -56,6 +60,7 @@ export async function GET(request: NextRequest) {
     { result },
     {
       headers: {
+        ...rl.headers,
         "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
       },
     },

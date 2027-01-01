@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ExternalLinkIcon, PassportDocumentIcon } from "@/components/ui/Icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews";
+import { OFFLINE_CACHE_KEYS, saveOfflineSnapshot } from "@/features/shared-dhruv/offline-cache";
 import {
   DEFAULT_VISA_QUERY,
   INDIA_VISA_PORTAL_URL,
@@ -14,6 +16,7 @@ import {
   MODE_OPTIONS,
   PURPOSE_OPTIONS,
 } from "../lib/visa-constants";
+import { filterCountryOptions, POPULAR_COUNTRIES_BY_MODE } from "../lib/visa-search";
 import type {
   VisaChecklistResult,
   VisaPurpose,
@@ -129,8 +132,11 @@ export function VisaCheckerExplorer({
   }, [initialHadInvalidParams, initialInput, optionsByMode, searchParams]);
 
   const [draftCountry, setDraftCountry] = useState(input.country);
+  const [countrySearch, setCountrySearch] = useState("");
   const [draftPurpose, setDraftPurpose] = useState<VisaPurpose>(input.purpose);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [result, setResult] = useState<VisaChecklistResult | null>(initialResult);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -145,6 +151,12 @@ export function VisaCheckerExplorer({
     setDraftCountry(input.country);
     setDraftPurpose(input.purpose);
   }, [input.country, input.purpose]);
+
+  useEffect(() => {
+    if (result) {
+      saveOfflineSnapshot(OFFLINE_CACHE_KEYS.visa, result);
+    }
+  }, [result]);
 
   useEffect(() => {
     const queryKey = `${input.mode}|${input.country}|${input.purpose}`;
@@ -192,6 +204,14 @@ export function VisaCheckerExplorer({
   }, [evaluatedAtIso]);
 
   const countryOptions = optionsByMode[input.mode];
+  const filteredCountryOptions = useMemo(
+    () => filterCountryOptions(countryOptions, countrySearch),
+    [countryOptions, countrySearch],
+  );
+  const popularOptions = useMemo(
+    () => POPULAR_COUNTRIES_BY_MODE[input.mode].filter((name) => countryOptions.includes(name)),
+    [countryOptions, input.mode],
+  );
   const activeModeMeta = MODE_OPTIONS.find((item) => item.id === input.mode) ?? MODE_OPTIONS[0];
 
   function updateQuery(nextInput: VisaQueryInput) {
@@ -206,6 +226,8 @@ export function VisaCheckerExplorer({
 
   function handleModeSelect(nextMode: VisaTravelMode) {
     setCheckedItems({});
+    setCountrySearch("");
+    setCopiedSummary(false);
     updateQuery({
       mode: nextMode,
       country: getDefaultCountry(nextMode, optionsByMode),
@@ -216,6 +238,7 @@ export function VisaCheckerExplorer({
   function handleCheckSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setCheckedItems({});
+    setCopiedSummary(false);
     updateQuery({
       mode: input.mode,
       country: draftCountry,
@@ -225,7 +248,44 @@ export function VisaCheckerExplorer({
 
   function handleReset() {
     setCheckedItems({});
+    setCountrySearch("");
+    setCopiedSummary(false);
     updateQuery(DEFAULT_VISA_QUERY);
+  }
+
+  async function handleCopySummary() {
+    if (!result) return;
+    const lines = [
+      `Safar Go Visa Reference: ${result.passport} -> ${result.destination} (${purposeLabel})`,
+      `Status: ${RESULT_STATUS_BADGE[result.status].label}`,
+      `Entry type: ${result.entryTypeDisplay}`,
+      `Stay limit: ${result.stayLimit}`,
+      `Official fee: ${result.feeDisplay}`,
+      `Documents (${checkedCount}/${result.documents.length} checked):`,
+      ...result.documents.map((doc, idx) =>
+        `${checkedItems[`${result.id}-${idx}`] ? "[x]" : "[ ]"} ${doc}`,
+      ),
+      `Source: ${result.sourceLabel} (${result.sourceUrl})`,
+      `Checked: ${result.checkedAt ?? "Unknown"}`,
+      "Note: Reference only — verify with official embassy/immigration portal before travel.",
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedSummary(true);
+      window.setTimeout(() => setCopiedSummary(false), 2500);
+    } catch {
+      setCopiedSummary(false);
+    }
+  }
+
+  async function handleCopyShareLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      setCopiedLink(false);
+    }
   }
 
   const checkedCount = result
@@ -298,17 +358,64 @@ export function VisaCheckerExplorer({
           </div>
 
           <form onSubmit={handleCheckSubmit} className="space-y-4">
+            {popularOptions.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-text-muted">Quick pick:</span>
+                {popularOptions.map((name) => {
+                  const isActive = input.country === name;
+                  return (
+                    <button
+                      key={name}
+                      type="button"
+                      onClick={() => {
+                        setDraftCountry(name);
+                        setCountrySearch("");
+                        setCheckedItems({});
+                        setCopiedSummary(false);
+                        updateQuery({
+                          mode: input.mode,
+                          country: name,
+                          purpose: draftPurpose,
+                        });
+                      }}
+                      className={[
+                        "min-h-[36px] rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                        isActive
+                          ? "border-accent bg-accent-soft text-accent"
+                          : "border-border-subtle bg-surface text-text-primary hover:border-[var(--card-hover-border)] hover:bg-surface-elevated",
+                      ].join(" ")}
+                    >
+                      {name}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <label className="block min-w-0 space-y-2">
-                <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
-                  {activeModeMeta ? activeModeMeta.selectionLabel : "Destination"}
-                </span>
+              <div className="min-w-0 space-y-2">
+                <label className="block min-w-0 space-y-1.5">
+                  <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
+                    {activeModeMeta ? activeModeMeta.selectionLabel : "Destination"}
+                  </span>
+                  <input
+                    type="search"
+                    value={countrySearch}
+                    onChange={(event) => setCountrySearch(event.target.value)}
+                    placeholder={`Search ${countryOptions.length} options (e.g. Japan, UK, France)...`}
+                    aria-label="Filter country list"
+                    className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  />
+                </label>
                 <select
-                  value={draftCountry}
+                  aria-label={activeModeMeta ? activeModeMeta.selectionLabel : "Destination"}
+                  value={filteredCountryOptions.includes(draftCountry) ? draftCountry : ""}
                   onChange={(event) => {
                     const nextCountry = event.target.value;
+                    if (!nextCountry) return;
                     setDraftCountry(nextCountry);
                     setCheckedItems({});
+                    setCopiedSummary(false);
                     updateQuery({
                       mode: input.mode,
                       country: nextCountry,
@@ -317,13 +424,27 @@ export function VisaCheckerExplorer({
                   }}
                   className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  {countryOptions.map((option) => (
+                  {filteredCountryOptions.length === 0 ? (
+                    <option value="">No matches for &ldquo;{countrySearch}&rdquo;</option>
+                  ) : !filteredCountryOptions.includes(draftCountry) ? (
+                    <option value="">
+                      Select from {filteredCountryOptions.length} match
+                      {filteredCountryOptions.length === 1 ? "" : "es"}...
+                    </option>
+                  ) : null}
+                  {filteredCountryOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
                   ))}
                 </select>
-              </label>
+                {countrySearch.trim() ? (
+                  <p className="text-[11px] text-text-muted tabular-nums">
+                    Showing {filteredCountryOptions.length} of {countryOptions.length} indexed
+                    records.
+                  </p>
+                ) : null}
+              </div>
 
               <label className="block min-w-0 space-y-2">
                 <span className="block text-xs font-semibold tracking-wider text-text-label uppercase">
@@ -335,6 +456,7 @@ export function VisaCheckerExplorer({
                     const nextPurpose = event.target.value as VisaPurpose;
                     setDraftPurpose(nextPurpose);
                     setCheckedItems({});
+                    setCopiedSummary(false);
                     updateQuery({
                       mode: input.mode,
                       country: draftCountry,
@@ -439,9 +561,42 @@ export function VisaCheckerExplorer({
                   </h2>
                   <p className="text-xs text-text-muted">{result.checklistLabel}</p>
                 </div>
-                <span className="font-mono text-xs text-text-primary tabular-nums">
-                  {checkedCount}/{result.documents.length} checked
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs text-text-primary tabular-nums">
+                    {checkedCount}/{result.documents.length} checked
+                  </span>
+                  <Button type="button" variant="outline" size="sm" onClick={handleCopySummary}>
+                    {copiedSummary ? "Copied summary" : "Copy summary"}
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" onClick={handleCopyShareLink}>
+                    {copiedLink ? "Link copied" : "Share link"}
+                  </Button>
+                  <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+                    Print checklist
+                  </Button>
+                  <Link
+                    href="/features/my-travel-kit"
+                    className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-navy-brand hover:bg-surface-elevated"
+                  >
+                    Pocket Kit
+                  </Link>
+                </div>
+              </div>
+
+              <div
+                role="progressbar"
+                aria-valuenow={checkedCount}
+                aria-valuemin={0}
+                aria-valuemax={result.documents.length}
+                aria-label="Document checklist progress"
+                className="h-2 w-full overflow-hidden rounded-full bg-surface-elevated"
+              >
+                <div
+                  className="h-full rounded-full bg-accent transition-[width] duration-200"
+                  style={{
+                    width: `${result.documents.length > 0 ? Math.round((checkedCount / result.documents.length) * 100) : 0}%`,
+                  }}
+                />
               </div>
 
               <ul className="space-y-2">

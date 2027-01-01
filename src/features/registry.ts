@@ -16,7 +16,7 @@ import { tripPlannerFeature } from "./trip-planner";
 import { trueCostFeature } from "./true-cost";
 import { verifiedCareFeature } from "./verified-care";
 import { verifiedReviewsFeature } from "./verified-reviews";
-import { visaCheckerFeature } from "./visa-checker";
+import { visaCheckerFeature } from "./visa-checker/meta";
 import { womenSafetyFeature } from "./women-safety";
 
 /**

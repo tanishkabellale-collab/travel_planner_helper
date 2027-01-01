@@ -270,3 +270,36 @@ body {
     transform: none;
   }
 }
+
+/* Scoped print stylesheet for Safar Go pocket travel kit & checklists */
+@media print {
+  body > header,
+  body header,
+  body nav,
+  body footer,
+  body .dhruv-no-print {
+    display: none;
+  }
+
+  html,
+  html body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 11pt;
+  }
+
+  body .dhruv-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #444444;
+    word-break: break-all;
+  }
+}

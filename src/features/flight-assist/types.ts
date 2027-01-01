@@ -1,6 +1,11 @@
 export type OfficialSourceStatus = "verified_official" | "needs_verification" | "unknown";
 
-export type FlightSourceKey = "dgca_m4" | "dgca_m2" | "airsewa" | "montreal_convention";
+export type FlightSourceKey =
+  | "dgca_m4"
+  | "dgca_m2"
+  | "airsewa"
+  | "montreal_convention"
+  | "sansad_baggage_2026";
 
 export interface FlightSourceRecord {
   id: FlightSourceKey;

@@ -58,7 +58,7 @@ describe("Feature #14 Visa & Entry Requirements — dataset counts & outbound lo
     const albania = lookupVisaChecklist("outbound", "Albania", "tourism");
     assert.ok(albania);
     assert.equal(albania.status, "unknown");
-    assert.equal(albania.entryTypeDisplay, "Unknown");
+    assert.equal(albania.entryTypeDisplay, "Blank on MEA table");
     assert.match(albania.officialRemarks, /^Unknown$/);
 
     const armenia = lookupVisaChecklist("outbound", "Armenia", "tourism");

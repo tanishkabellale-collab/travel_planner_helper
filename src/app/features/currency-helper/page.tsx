@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -8,6 +9,18 @@ import { LoadingState } from "@/components/ui/StateViews";
 import { CurrencyHelperExplorer } from "@/features/currency-helper/components/CurrencyHelperExplorer";
 import { resolveSupportedState } from "@/lib/state-theme";
 import { getCurrentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Currency Converter, Forex Fees & TCS | Safar Go",
+  description:
+    "Live INR FX reference rates (incl. AED), HDFC/ICICI/SBI forex markup comparison, DCC warning calculator, Section 206C(1G) TCS estimator, and 11 UPI Global countries.",
+  openGraph: {
+    title: "Currency & Payment Helper for Indian Travellers — Safar Go",
+    description:
+      "Compare real bank card forex fees, avoid DCC traps, and estimate TCS with official RBI, NPCI & ITD sources.",
+    type: "website",
+  },
+};
 
 export const dynamic = "force-dynamic";
 

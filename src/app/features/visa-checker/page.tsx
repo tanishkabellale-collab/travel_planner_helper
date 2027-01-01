@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -14,6 +15,18 @@ import {
 import type { VisaTravelMode } from "@/features/visa-checker/types";
 import { resolveSupportedState } from "@/lib/state-theme";
 import { getCurrentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Visa, Entry & ILP Permit Checker | Safar Go",
+  description:
+    "Official MEA outbound rules (122 countries), MHA India e-Visa fee schedules (172 nationalities), UK/Singapore curated guidance, and state ILP permit portals.",
+  openGraph: {
+    title: "Visa, Entry & Permit Checker — Safar Go",
+    description:
+      "Search official government visa checklists, fees, and domestic Inner Line Permits with direct source links.",
+    type: "website",
+  },
+};
 
 export const dynamic = "force-dynamic";
 

@@ -1,0 +1,51 @@
+name: Dhruv Features CI
+
+on:
+  push:
+    branches: [dhruv-upgrades]
+    paths:
+      - "src/features/women-safety/**"
+      - "src/features/currency-helper/**"
+      - "src/features/visa-checker/**"
+      - "src/features/flight-assist/**"
+      - "src/features/travel-insurance/**"
+      - "src/features/shared-dhruv/**"
+      - "src/app/api/fx/**"
+      - "src/app/api/visas/**"
+      - "src/app/api/flights/**"
+      - "src/app/api/insurance/**"
+      - "src/app/api/safety/**"
+      - "src/app/api/openapi-dhruv/**"
+      - "src/app/features/my-travel-kit/**"
+      - "src/app/features/women-safety/**"
+      - "src/app/features/currency-helper/**"
+      - "src/app/features/visa-checker/**"
+      - "src/app/features/flight-assist/**"
+      - "src/app/features/travel-insurance/**"
+  pull_request:
+    paths:
+      - "src/features/women-safety/**"
+      - "src/features/currency-helper/**"
+      - "src/features/visa-checker/**"
+      - "src/features/flight-assist/**"
+      - "src/features/travel-insurance/**"
+      - "src/features/shared-dhruv/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx biome check --formatter-enabled=false src/features/women-safety src/features/currency-helper src/features/visa-checker src/features/flight-assist src/features/travel-insurance src/features/shared-dhruv
+      - run: npx tsx --test $(find src/features/women-safety src/features/currency-helper src/features/visa-checker src/features/flight-assist src/features/travel-insurance src/features/shared-dhruv -name '*.test.ts')
+      - run: npm run build

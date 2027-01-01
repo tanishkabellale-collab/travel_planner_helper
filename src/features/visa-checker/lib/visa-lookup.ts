@@ -456,19 +456,20 @@ export function lookupVisaChecklist(
     status = "needs_verification";
   }
 
+  const isBlankOnMea = mea.remarks.trim().toLowerCase() === "unknown";
   const safarGoNotes: string[] = [];
   if (isNonTourism) {
     safarGoNotes.push(
       `MEA outbound table summarizes general/tourism entry facilities and does not guarantee ${purpose} eligibility — verify ${purpose} requirements with the destination embassy.`,
     );
   }
-  if (mea.status === "unknown") {
+  if (isBlankOnMea || mea.status === "unknown") {
     safarGoNotes.push(
-      "Not available in the MEA table — verify entry rules on the official destination embassy or immigration site before booking. Safar Go never infers visa-free entry from missing data.",
+      "Blank on MEA table — verify entry rules on the official destination embassy or immigration site before booking. Safar Go never infers visa-free entry from missing data.",
     );
   } else if (mea.entry_type === "unknown") {
     safarGoNotes.push(
-      "MEA notes exist for this destination without a single standard entry category; read official MEA remarks carefully and verify with the destination authority.",
+      "Uncategorized MEA remark: MEA includes notes for this destination without a single standard entry category. Read the official MEA remarks carefully and verify with the destination authority.",
     );
   }
   if (safarGoNotes.length === 0) {
@@ -484,10 +485,13 @@ export function lookupVisaChecklist(
     destination: mea.destination,
     purpose,
     summary:
-      mea.entry_type === "unknown"
-        ? "Not available in MEA summary — verify with destination embassy"
-        : `${entryTypeLabel} noted in MEA outbound facility table`,
-    entryTypeDisplay: entryTypeLabel,
+      isBlankOnMea
+        ? "Blank on MEA table — verify with destination embassy"
+        : mea.entry_type === "unknown"
+          ? "Uncategorized MEA remark — read official notes & verify with embassy"
+          : `${entryTypeLabel} noted in MEA outbound facility table`,
+    entryTypeDisplay:
+      isBlankOnMea ? "Blank on MEA table" : mea.entry_type === "unknown" ? "See MEA remarks" : entryTypeLabel,
     stayLimit:
       mea.status === "unknown"
         ? "Unknown (confirm directly with destination immigration)"

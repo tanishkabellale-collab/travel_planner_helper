@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -8,6 +9,18 @@ import { LoadingState } from "@/components/ui/StateViews";
 import { WomenSafetyExplorer } from "@/features/women-safety/components/WomenSafetyExplorer";
 import { resolveSupportedState } from "@/lib/state-theme";
 import { getCurrentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Women-First Safety & Helplines | Safar Go",
+  description:
+    "Verified Indian emergency helplines (112, 181, 1091, 1930), Sakhi One Stop Centre notes, one-tap location sharing, and device-only trusted contacts.",
+  openGraph: {
+    title: "Women-First Safety & Official Helplines — Safar Go",
+    description:
+      "Quick-dial 112 / 181 / 1091, compose an SMS/WhatsApp emergency alert, and back up trusted contacts offline.",
+    type: "website",
+  },
+};
 
 export const dynamic = "force-dynamic";
 

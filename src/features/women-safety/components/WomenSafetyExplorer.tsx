@@ -1,15 +1,21 @@
 "use client";
 
+import Link from "next/link";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { ExternalLinkIcon, ShieldIcon } from "@/components/ui/Icons";
+import { OfflineSwRegister } from "@/features/shared-dhruv/components/OfflineSwRegister";
 import {
   CRIME_STATS_STALE_DAYS,
   SAFETY_OFFICIAL,
   SAFETY_RULES_STALE_DAYS,
 } from "../data/safety-official-data";
+import {
+  parseTrustedContactsJson,
+  serializeTrustedContacts,
+} from "../lib/safety-contacts";
 import type { TrustedContact } from "../types";
 import { SAFETY_STATUS_META, SafetySourceBanner } from "./SafetySourceBanner";
 
@@ -25,6 +31,14 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
   const [phone, setPhone] = useState("");
   const [shareText, setShareText] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [regionFilter, setRegionFilter] = useState("all");
+
+  const filteredLocalHelplines = useMemo(() => {
+    if (regionFilter === "all") return SAFETY_OFFICIAL.helplines;
+    return SAFETY_OFFICIAL.helplines.filter((h) =>
+      h.scope.toLowerCase().includes(regionFilter.toLowerCase()),
+    );
+  }, [regionFilter]);
 
   useEffect(() => {
     try {
@@ -77,6 +91,31 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
       // Ignore restricted storage
     }
     setStatusMsg("All trusted contacts deleted from this device.");
+  }
+
+  function handleExportContacts() {
+    const blob = new Blob([serializeTrustedContacts(contacts.map((c) => ({ ...c, relation: "" })))], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "safargo-trusted-contacts.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatusMsg("Exported trusted contacts JSON backup.");
+  }
+
+  async function handleImportContacts(file: File | null) {
+    if (!file) return;
+    const text = await file.text();
+    const res = parseTrustedContactsJson(text);
+    if (!res.ok) {
+      setStatusMsg(res.error);
+      return;
+    }
+    saveContacts(res.contacts.map(({ id, name: n, phone: p }) => ({ id, name: n, phone: p })));
+    setStatusMsg(`Imported ${res.contacts.length} trusted contact${res.contacts.length === 1 ? "" : "s"}.`);
   }
 
   // Location NEVER leaves the device unless the user explicitly clicks this button.
@@ -212,19 +251,57 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
         </CardContent>
       </Card>
 
-      {/* District-specific extras (Pune — zero duplicates of national numbers) */}
+      {/* District-specific extras (Pune, Kerala, UP — zero duplicates of national numbers) */}
       <Card>
         <CardHeader>
-          <CardTitle>Local district extras (Pune example)</CardTitle>
-          <CardDescription>
-            District-only numbers not listed above. More states will be added as official
-            directories are verified.
-          </CardDescription>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <CardTitle>State &amp; district helplines</CardTitle>
+              <CardDescription>
+                Verified regional numbers not listed above. More states will be added as official
+                directories are verified.
+              </CardDescription>
+            </div>
+            <Link
+              href="/features/my-travel-kit"
+              className="dhruv-no-print inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-navy-brand hover:bg-surface-elevated"
+            >
+              Open Pocket Kit
+            </Link>
+            <OfflineSwRegister />
+          </div>
+          <fieldset className="mt-2 flex flex-wrap gap-2">
+            <legend className="sr-only">Filter regional helplines by state</legend>
+            {[
+              { id: "all", label: "All regions" },
+              { id: "pune", label: "Pune / MH" },
+              { id: "kerala", label: "Kerala" },
+              { id: "uttar pradesh", label: "Uttar Pradesh" },
+            ].map((chip) => {
+              const active = regionFilter === chip.id;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setRegionFilter(chip.id)}
+                  className={[
+                    "min-h-[34px] rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    active
+                      ? "border-accent bg-accent-soft text-accent"
+                      : "border-border-subtle bg-surface text-text-primary hover:border-[var(--card-hover-border)]",
+                  ].join(" ")}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </fieldset>
         </CardHeader>
 
         <CardContent>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {SAFETY_OFFICIAL.helplines.map((helpline) => {
+            {filteredLocalHelplines.map((helpline) => {
               const statusMeta = SAFETY_STATUS_META[helpline.status];
               return (
                 <li
@@ -332,11 +409,36 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
           {shareText ? (
             <div className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4">
               <p className="break-all font-mono text-xs text-text-primary">{shareText}</p>
-              <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
-                Copy message
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
+                  Copy message
+                </Button>
+                <a
+                  href={`sms:${contacts[0]?.phone ?? ""}?body=${encodeURIComponent(shareText)}`}
+                  className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-navy-brand transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Open SMS draft{contacts[0] ? ` (${contacts[0].name})` : ""}
+                </a>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-accent transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Share on WhatsApp
+                </a>
+              </div>
             </div>
           ) : null}
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-3">
+            <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+              Print pocket safety card
+            </Button>
+            <span className="text-xs text-text-muted">
+              A browser cannot track your location in the background — only you send each message.
+            </span>
+          </div>
         </CardContent>
       </Card>
 
@@ -351,11 +453,30 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
                 individual entries or delete all at any time.
               </CardDescription>
             </div>
-            {contacts.length > 0 ? (
-              <Button type="button" variant="outline" size="sm" onClick={handleClearAll}>
-                Delete all contacts
-              </Button>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              {contacts.length > 0 ? (
+                <Button type="button" variant="outline" size="sm" onClick={handleExportContacts}>
+                  Export JSON
+                </Button>
+              ) : null}
+              <label className="inline-flex min-h-[34px] cursor-pointer items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-text-primary transition-colors hover:bg-surface-elevated">
+                <span>Import JSON</span>
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  className="sr-only"
+                  onChange={(e) => {
+                    void handleImportContacts(e.target.files?.[0] ?? null);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+              {contacts.length > 0 ? (
+                <Button type="button" variant="outline" size="sm" onClick={handleClearAll}>
+                  Delete all
+                </Button>
+              ) : null}
+            </div>
           </div>
         </CardHeader>
 
@@ -427,7 +548,7 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
 
       <p
         role="note"
-        className="rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 text-xs leading-relaxed text-text-muted"
+        className="rounded-xl border border-border-subtle bg-surface-elevated px-4 py-3 pb-6 text-xs leading-relaxed text-text-muted md:pb-3"
       >
         <strong className="text-text-primary">Note:</strong> Helplines and official centre details
         can change without notice. Confirm with the linked official source whenever possible, and in
@@ -435,6 +556,31 @@ export function WomenSafetyExplorer({ evaluatedAtIso }: WomenSafetyExplorerProps
         <strong className="text-text-primary">181</strong> directly. Safar Go provides sourced
         reference information — not legal or safety advice.
       </p>
+
+      {/* Mobile thumb-zone quick-dial bar (Design 3 pattern) */}
+      <section
+        aria-label="Quick emergency dial"
+        className="dhruv-no-print sticky bottom-16 z-20 flex items-center gap-2 rounded-2xl border border-danger/30 bg-surface-elevated/95 p-2 shadow-sm backdrop-blur md:hidden"
+      >
+        <a
+          href="tel:112"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-danger px-3 text-sm font-bold text-white"
+        >
+          Call 112
+        </a>
+        <a
+          href="tel:181"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-danger/40 bg-danger-soft px-3 text-sm font-bold text-danger"
+        >
+          Call 181
+        </a>
+        <Link
+          href="/features/my-travel-kit"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border-subtle bg-surface px-3 text-xs font-semibold text-navy-brand"
+        >
+          Kit
+        </Link>
+      </section>
     </div>
   );
 }

@@ -1,11 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { CurrencyIcon, ShieldIcon } from "@/components/ui/Icons";
+import {
+  formatSnapshotDate,
+  OFFLINE_CACHE_KEYS,
+  readOfflineSnapshot,
+  saveOfflineSnapshot,
+} from "@/features/shared-dhruv/offline-cache";
 import { PAYMENT_RULES_STALE_DAYS, PAYMENTS_OFFICIAL } from "../data/payments-official-data";
+import {
+  compareBankCardFees,
+  estimateDccComparison,
+  estimateTcs206C1G,
+  type TcsPurpose,
+} from "../lib/payment-calculator";
 import { PaymentSourceBanner } from "./PaymentSourceBanner";
 
 interface CurrencyHelperExplorerProps {
@@ -42,6 +55,7 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
   const [liveFx, setLiveFx] = useState<LiveFxData | null>(null);
   const [fxLoading, setFxLoading] = useState(false);
   const [fxError, setFxError] = useState<string | null>(null);
+  const [usingCachedFx, setUsingCachedFx] = useState<string | null>(null);
   const [isAtmWithdrawal, setIsAtmWithdrawal] = useState(false);
   const [useDcc, setUseDcc] = useState(false);
   const [customMarkupPct, setCustomMarkupPct] = useState("3.5");
@@ -50,15 +64,27 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
   const fetchLiveFx = useCallback(async (signal?: AbortSignal) => {
     setFxLoading(true);
     setFxError(null);
+    setUsingCachedFx(null);
     try {
       const response = await fetch("/api/fx", { signal });
       if (!response.ok) throw new Error("unavailable");
       const data = (await response.json()) as LiveFxData;
       setLiveFx(data);
       setRateDate(data.date);
+      saveOfflineSnapshot(OFFLINE_CACHE_KEYS.fx, data);
     } catch (error) {
       if ((error as Error)?.name === "AbortError") return;
-      setFxError("Live rate unavailable right now — enter a rate manually from your bank.");
+      const snap = readOfflineSnapshot<LiveFxData>(OFFLINE_CACHE_KEYS.fx);
+      if (snap) {
+        setLiveFx(snap.data);
+        setRateDate(snap.data.date);
+        setUsingCachedFx(snap.cachedAt);
+        setFxError(
+          `Offline — showing last cached rate from ${formatSnapshotDate(snap.cachedAt)}. Confirm with your bank before paying.`,
+        );
+      } else {
+        setFxError("Live rate unavailable right now — enter a rate manually from your bank.");
+      }
     } finally {
       setFxLoading(false);
     }
@@ -125,6 +151,76 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
     customFlatInr,
   ]);
 
+  const [includeGst, setIncludeGst] = useState(true);
+  const [merchantSpreadPct, setMerchantSpreadPct] = useState(4);
+  const [copiedBreakdown, setCopiedBreakdown] = useState(false);
+  const [tcsPurpose, setTcsPurpose] = useState<TcsPurpose>("other_lrs");
+  const [tcsAmount, setTcsAmount] = useState("1200000");
+  const [tcsHasPan, setTcsHasPan] = useState(true);
+
+  const sideBySideCards = useMemo(
+    () =>
+      calc
+        ? compareBankCardFees({
+            baseInr: calc.baseInr,
+            includeDcc: useDcc,
+            includeAtm: isAtmWithdrawal,
+            includeGst,
+            gstPct: 18,
+          })
+        : [],
+    [calc, useDcc, isAtmWithdrawal, includeGst],
+  );
+
+  const dccCompare = useMemo(() => {
+    if (!calc) return null;
+    const bankForex =
+      selectedBank && selectedBank.forex_markup_pct !== null
+        ? selectedBank.forex_markup_pct
+        : Number(customMarkupPct) || 0;
+    const bankDcc =
+      selectedBank && selectedBank.dcc_markup_pct !== null ? selectedBank.dcc_markup_pct : 0;
+    return estimateDccComparison({
+      baseInr: calc.baseInr,
+      bankForexMarkupPct: bankForex,
+      bankDccMarkupPct: bankDcc,
+      merchantSpreadPct,
+      includeGst,
+    });
+  }, [calc, customMarkupPct, includeGst, merchantSpreadPct, selectedBank]);
+
+  async function handleCopyBreakdown() {
+    if (!calc || !dccCompare) return;
+    const lines = [
+      `Safar Go FX & Card Fee Estimate (${foreignAmount} ${currencyCode})`,
+      `Indicative rate: ₹${effectiveRate} / ${currencyCode} (date: ${rateDate || "manual"})`,
+      `Base INR: ₹${calc.baseInr.toFixed(2)}`,
+      ...sideBySideCards.map(
+        (row) =>
+          `${row.bank} (${row.product}): +₹${row.totalFeeInr.toFixed(2)} → Total ₹${row.totalChargeInr.toFixed(2)}`,
+      ),
+      `Local vs DCC (merchant spread ${merchantSpreadPct}%): Local ₹${dccCompare.localCurrencyTotalInr.toFixed(2)} vs DCC ₹${dccCompare.dccTotalInr.toFixed(2)} (+₹${dccCompare.extraCostInr.toFixed(2)})`,
+      "Note: Estimate only — final settlement depends on your card issuer & merchant rate.",
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedBreakdown(true);
+      window.setTimeout(() => setCopiedBreakdown(false), 2500);
+    } catch {
+      setCopiedBreakdown(false);
+    }
+  }
+
+  const tcsEstimate = useMemo(
+    () =>
+      estimateTcs206C1G({
+        purpose: tcsPurpose,
+        amountInr: Number(tcsAmount) || 0,
+        hasPan: tcsHasPan,
+      }),
+    [tcsAmount, tcsHasPan, tcsPurpose],
+  );
+
   return (
     <div className="space-y-6">
       {/* Dynamic Currency Conversion (DCC) warning */}
@@ -163,7 +259,11 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {liveFx ? (
-                <Badge variant="success">Live rate · {liveFx.date}</Badge>
+                <Badge variant={usingCachedFx ? "amber" : "success"}>
+                  {usingCachedFx
+                    ? `Offline · cached ${formatSnapshotDate(usingCachedFx)}`
+                    : `Live rate · ${liveFx.date}`}
+                </Badge>
               ) : (
                 <Badge variant="muted">
                   {fxLoading ? "Fetching live rate…" : "Manual rate mode"}
@@ -178,6 +278,12 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
               >
                 Refresh
               </Button>
+              <Link
+                href="/features/my-travel-kit"
+                className="inline-flex min-h-[34px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-navy-brand hover:bg-surface-elevated"
+              >
+                Pocket Kit
+              </Link>
             </div>
           </div>
         </CardHeader>
@@ -215,6 +321,23 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
                 onChange={(event) => setForeignAmount(Number(event.target.value) || 0)}
                 className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3 py-2 font-mono text-sm tabular-nums text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
+              <div className="flex flex-wrap gap-1.5">
+                {[50, 100, 500, 1000].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setForeignAmount(preset)}
+                    className={[
+                      "min-h-[28px] rounded-full border px-2.5 text-[11px] font-medium tabular-nums transition-colors",
+                      foreignAmount === preset
+                        ? "border-accent bg-accent-soft text-accent"
+                        : "border-border-subtle bg-surface text-text-muted hover:text-text-primary",
+                    ].join(" ")}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
             </label>
 
             <label className="block min-w-0 space-y-2">
@@ -343,29 +466,142 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
           ) : null}
 
           {calc ? (
-            <div className="grid grid-cols-1 gap-4 rounded-xl border border-accent/35 bg-surface p-4 sm:grid-cols-3">
-              <div className="min-w-0">
-                <p className="text-xs text-text-muted">
-                  Base amount ({rateDate ? `rate date ${rateDate}` : "date not entered"})
-                </p>
-                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-text-primary">
-                  ₹{calc.baseInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </p>
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 rounded-xl border border-accent/35 bg-surface p-4 sm:grid-cols-3">
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">
+                    Base amount ({rateDate ? `rate date ${rateDate}` : "date not entered"})
+                  </p>
+                  <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-text-primary">
+                    ₹{calc.baseInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">
+                    Estimated bank fee ({calc.markupPct}% + ₹{calc.flatInr}, excl. GST)
+                  </p>
+                  <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-amber-brand">
+                    ₹{calc.feeBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-text-muted">Total before GST &amp; ATM operator fee</p>
+                  <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-accent">
+                    ₹{calc.totalBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-xs text-text-muted">
-                  Estimated bank fee ({calc.markupPct}% + ₹{calc.flatInr}, excl. GST)
-                </p>
-                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-amber-brand">
-                  ₹{calc.feeBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </p>
+
+              <div className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-text-label">
+                    Side-by-side verified card comparison
+                  </h3>
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-primary">
+                    <input
+                      type="checkbox"
+                      checked={includeGst}
+                      onChange={(e) => setIncludeGst(e.target.checked)}
+                      className="h-4 w-4 accent-[var(--accent)]"
+                    />
+                    <span>Include 18% GST estimate on bank fee</span>
+                  </label>
+                </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {sideBySideCards.map((row) => (
+                    <div
+                      key={row.id}
+                      className="rounded-xl border border-border-subtle bg-surface-elevated p-3 text-xs"
+                    >
+                      <div className="font-semibold text-navy-brand">{row.bank}</div>
+                      <div className="text-[11px] text-text-muted">{row.product}</div>
+                      <div className="mt-2 font-mono text-base font-bold tabular-nums text-text-primary">
+                        +₹{row.totalFeeInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-text-muted">
+                        Total ₹
+                        {row.totalChargeInr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                        {row.id === "sbi-travelcard" && isAtmWithdrawal
+                          ? " (+ per-FX ATM fee)"
+                          : ""}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-xs text-text-muted">Total before GST &amp; ATM operator fee</p>
-                <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-accent">
-                  ₹{calc.totalBeforeGst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
-                </p>
-              </div>
+
+              {dccCompare ? (
+                <div className="space-y-3 rounded-xl border border-amber-brand/40 bg-amber-soft/50 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-navy-brand">
+                        Pay in {currencyCode} vs Pay in INR (DCC trap estimator)
+                      </h3>
+                      <p className="text-[11px] text-text-muted">
+                        Uses your selected bank&apos;s verified forex/DCC markup plus an adjustable
+                        illustrative merchant rate spread.
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleCopyBreakdown}
+                    >
+                      {copiedBreakdown ? "Copied breakdown" : "Copy breakdown"}
+                    </Button>
+                  </div>
+
+                  <label className="flex flex-wrap items-center gap-3 text-xs text-text-primary">
+                    <span className="font-medium">
+                      Merchant terminal spread: {merchantSpreadPct.toFixed(1)}%
+                    </span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={8}
+                      step={0.5}
+                      value={merchantSpreadPct}
+                      onChange={(e) => setMerchantSpreadPct(Number(e.target.value))}
+                      aria-label="Illustrative merchant DCC exchange spread percentage"
+                      className="w-40 accent-[var(--accent)]"
+                    />
+                  </label>
+
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
+                    <div className="rounded-xl border border-border-subtle bg-surface p-3">
+                      <div className="text-text-muted">Pay in {currencyCode} (local)</div>
+                      <div className="mt-1 font-mono text-base font-bold tabular-nums text-text-primary">
+                        ₹
+                        {dccCompare.localCurrencyTotalInr.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-border-subtle bg-surface p-3">
+                      <div className="text-text-muted">Pay in INR (DCC)</div>
+                      <div className="mt-1 font-mono text-base font-bold tabular-nums text-amber-brand">
+                        ₹
+                        {dccCompare.dccTotalInr.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-border-subtle bg-surface p-3">
+                      <div className="text-text-muted">Estimated difference</div>
+                      <div className="mt-1 font-mono text-base font-bold tabular-nums text-accent">
+                        {dccCompare.extraCostInr >= 0 ? "+" : ""}₹
+                        {dccCompare.extraCostInr.toLocaleString("en-IN", {
+                          maximumFractionDigits: 2,
+                        })}{" "}
+                        <span className="text-xs font-normal">
+                          ({dccCompare.extraCostPct.toFixed(1)}%)
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
           ) : (
             <div className="rounded-xl border border-border-subtle bg-surface p-4 text-sm text-text-muted">
@@ -468,13 +704,55 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
 
         <Card>
           <CardHeader>
-            <CardTitle>TCS on Foreign Remittances</CardTitle>
-            <p className="text-base font-semibold text-amber-brand">
-              Threshold: Unknown (needs verification)
+            <CardTitle>TCS on Foreign Remittances (Section 206C(1G))</CardTitle>
+            <p className="font-mono text-2xl font-semibold tabular-nums text-accent">
+              Threshold: ₹10,00,000 / FY
             </p>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm leading-relaxed text-text-muted">{PAYMENTS_OFFICIAL.tcs.note}</p>
+            <div className="grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-surface p-3 sm:grid-cols-2">
+              <label className="space-y-1 text-xs font-medium text-text-label sm:col-span-2">
+                <span>Purpose</span>
+                <select
+                  value={tcsPurpose}
+                  onChange={(e) => setTcsPurpose(e.target.value as TcsPurpose)}
+                  className="min-h-[40px] w-full rounded-lg border border-border-subtle bg-surface-elevated px-2.5 text-xs text-text-primary"
+                >
+                  <option value="other_lrs">Other LRS remittances (20% above ₹10L)</option>
+                  <option value="tour_package">Overseas tour package (5% to ₹10L, 20% excess)</option>
+                  <option value="education_medical">Education / medical (5% above ₹10L)</option>
+                  <option value="education_loan_80e">Education loan u/s 80E (0% exempt)</option>
+                </select>
+              </label>
+              <label className="space-y-1 text-xs font-medium text-text-label">
+                <span>Annual FY spend (INR)</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={50000}
+                  value={tcsAmount}
+                  onChange={(e) => setTcsAmount(e.target.value)}
+                  className="min-h-[40px] w-full rounded-lg border border-border-subtle bg-surface-elevated px-2.5 font-mono text-xs tabular-nums text-text-primary"
+                />
+              </label>
+              <label className="flex min-h-[40px] cursor-pointer items-center gap-2 self-end text-xs text-text-primary">
+                <input
+                  type="checkbox"
+                  checked={tcsHasPan}
+                  onChange={(e) => setTcsHasPan(e.target.checked)}
+                  className="h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>Valid PAN provided</span>
+              </label>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border-subtle pt-2 sm:col-span-2">
+                <span className="text-xs text-text-muted">{tcsEstimate.ruleSummary}</span>
+                <span className="font-mono text-base font-bold tabular-nums text-navy-brand">
+                  Est. TCS: ₹{tcsEstimate.tcsInr.toLocaleString("en-IN")} (
+                  {tcsEstimate.effectiveRatePct}%)
+                </span>
+              </div>
+            </div>
+            <p className="text-xs leading-relaxed text-text-muted">{PAYMENTS_OFFICIAL.tcs.note}</p>
             <PaymentSourceBanner
               status={PAYMENTS_OFFICIAL.tcs.status}
               sourceUrl={PAYMENTS_OFFICIAL.tcs.source_url}
@@ -490,12 +768,24 @@ export function CurrencyHelperExplorer({ evaluatedAtIso }: CurrencyHelperExplore
       {/* UPI International */}
       <Card>
         <CardHeader>
-          <CardTitle>UPI International acceptance</CardTitle>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CardTitle>UPI International acceptance</CardTitle>
+            <Badge variant="success">
+              {PAYMENTS_OFFICIAL.upi_global.countries.length} countries (PIB)
+            </Badge>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm leading-relaxed text-text-muted">
             {PAYMENTS_OFFICIAL.upi_global.note}
           </p>
+          <div className="flex flex-wrap gap-2">
+            {PAYMENTS_OFFICIAL.upi_global.countries.map((country) => (
+              <Badge key={country} variant="neutral">
+                {country}
+              </Badge>
+            ))}
+          </div>
           <PaymentSourceBanner
             status={PAYMENTS_OFFICIAL.upi_global.status}
             sourceUrl={PAYMENTS_OFFICIAL.upi_global.source_url}
