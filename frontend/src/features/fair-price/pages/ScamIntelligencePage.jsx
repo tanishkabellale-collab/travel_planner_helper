@@ -16,14 +16,21 @@ import {
 } from '../constants';
 import { useFairPrice } from '../context/FairPriceContext';
 import { filterScamGuides } from '../utils/pricingEngine';
+import { computeScamAnalytics } from '../utils/scamAnalytics';
+import { ScamRiskCheckerCard } from '../components/ScamRiskCheckerCard';
 
 export function ScamIntelligencePage() {
-  const { scamGuides } = useFairPrice();
+  const { scamGuides, myReports } = useFairPrice();
   const [search, setSearch] = useState('');
   const [destination, setDestination] = useState('');
   const [category, setCategory] = useState('');
   const [riskLevel, setRiskLevel] = useState('');
   const [selectedScam, setSelectedScam] = useState(null);
+
+  const analytics = useMemo(
+    () => computeScamAnalytics(scamGuides, myReports),
+    [scamGuides, myReports]
+  );
 
   const destinations = useMemo(
     () =>
@@ -41,8 +48,36 @@ export function ScamIntelligencePage() {
       <PageHeader
         badge={<Badge variant="warning">Scam Intelligence</Badge>}
         title="Tourist Scam Alerts & Prevention"
-        description="Search common tourist scams, warning signs, avoidance checklists, and practical steps if affected."
+        description="Analyze suspicious quotes/offers, view reporting trends with sample-size transparency, and search verified prevention guides."
       />
+
+      {/* Interactive Scam Risk Checker (0–100) */}
+      <ScamRiskCheckerCard />
+
+      {/* Intelligence Analytics Summary */}
+      <section aria-label="Scam intelligence analytics" className="space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['Advisories', analytics.totalAdvisories, `${analytics.demoCount} demo / ${analytics.verifiedCount} verified`],
+            ['Critical / High Risk', analytics.riskDistribution.critical + analytics.riskDistribution.high, `${analytics.riskDistribution.critical} critical · ${analytics.riskDistribution.high} high`],
+            ['Medium / Low Risk', analytics.riskDistribution.medium + analytics.riskDistribution.low, `${analytics.riskDistribution.medium} medium · ${analytics.riskDistribution.low} low`],
+            ['Unverified Reports', analytics.communityUnverifiedCount, 'Pending moderation'],
+          ].map(([label, val, hint]) => (
+            <Card key={label}>
+              <CardContent className="py-4">
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  {label}
+                </p>
+                <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{val}</p>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <Alert variant="info" title="Sample size & confidence limitation">
+          {analytics.confidenceNotice}
+        </Alert>
+      </section>
 
       <Card>
         <CardContent className="pt-5">

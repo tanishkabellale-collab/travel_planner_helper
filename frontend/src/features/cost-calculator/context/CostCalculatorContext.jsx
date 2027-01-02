@@ -5,6 +5,24 @@ import { calculateTripCosts } from '../calculationEngine';
 import { normalizeCurrencyCode } from '../currencies';
 import { createEmptyTripBundle } from '../constants';
 import {
+  computeBudgetVariance,
+  computeCostScenarios,
+  generateCostRecommendations,
+} from '../utils/costIntelligence';
+import {
+  readCachedFxRates,
+  writeCachedFxRates,
+} from '../utils/fxCache';
+import {
+  clearLocalCostDraft,
+  readLocalCostDraft,
+  writeLocalCostDraft,
+} from '../utils/localCostDraft';
+import {
+  computeInflationAdjustedCost,
+  filterComparableCpiSeries,
+} from '../utils/cpiAdapter';
+import {
   addTripTraveller,
   createAccommodationItem,
   createExpenseItem,
@@ -38,10 +56,27 @@ function makeLocalId(prefix) {
 
 export function CostCalculatorProvider({ children }) {
   const { session, isAuthenticated } = useAuth();
+  const currentUserId = session?.user?.id || null;
 
-  const [bundle, setBundle] = useState(() => createEmptyTripBundle('INR'));
+  const [isOnline, setIsOnline] = useState(
+    typeof navigator === 'undefined' ? true : navigator.onLine
+  );
+  const [bundle, setBundle] = useState(() => {
+    const saved = readLocalCostDraft(currentUserId);
+    return saved?.bundle || createEmptyTripBundle('INR');
+  });
   const [savedTrips, setSavedTrips] = useState([]);
-  const [rates, setRates] = useState([]);
+  const [rates, setRates] = useState(() => readCachedFxRates().envelope?.rates || []);
+  const [fxCacheInfo, setFxCacheInfo] = useState(() => {
+    const cached = readCachedFxRates();
+    return {
+      source: cached.envelope?.source || null,
+      fetchedAt: cached.envelope?.fetchedAt || null,
+      expiresAt: cached.envelope?.expiresAt || null,
+      isExpired: cached.isExpired,
+      usingOfflineCache: Boolean(cached.envelope),
+    };
+  });
   const [demoScenarios, setDemoScenarios] = useState([]);
   const [officialCpi, setOfficialCpi] = useState([]);
   const [latestCpiSync, setLatestCpiSync] = useState(null);
@@ -56,8 +91,30 @@ export function CostCalculatorProvider({ children }) {
   const [actionError, setActionError] = useState(null);
   const [actionSuccess, setActionSuccess] = useState(null);
 
-  const canPersist = Boolean(config.isSupabaseConfigured && isAuthenticated && session?.accessToken);
+  const canPersist = Boolean(config.isSupabaseConfigured && isAuthenticated && session?.accessToken && isOnline);
   const isSavedTrip = Boolean(bundle.trip?.id);
+
+  // Track browser connectivity for offline fallback & draft state.
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  // Persist local draft isolated by user ID for seamless guest & offline editing.
+  useEffect(() => {
+    if (!bundle?.trip?.id) {
+      writeLocalCostDraft(bundle, currentUserId, 'local_draft');
+    } else if (!isOnline) {
+      writeLocalCostDraft(bundle, currentUserId, 'dirty');
+    }
+  }, [bundle, currentUserId, isOnline]);
 
   const clearFeedback = useCallback(() => {
     setActionError(null);
@@ -115,7 +172,31 @@ export function CostCalculatorProvider({ children }) {
           () => ({ ok: false, data: null })
         ),
       ]);
-      setRates(rateRows);
+      if (rateRows.length > 0) {
+        const envelope = writeCachedFxRates(rateRows, { source: 'supabase_currency_rates' });
+        if (envelope) {
+          setFxCacheInfo({
+            source: envelope.source,
+            fetchedAt: envelope.fetchedAt,
+            expiresAt: envelope.expiresAt,
+            isExpired: false,
+            usingOfflineCache: false,
+          });
+        }
+        setRates(rateRows);
+      } else {
+        const cached = readCachedFxRates();
+        if (cached.envelope) {
+          setRates(cached.envelope.rates);
+          setFxCacheInfo({
+            source: cached.envelope.source,
+            fetchedAt: cached.envelope.fetchedAt,
+            expiresAt: cached.envelope.expiresAt,
+            isExpired: cached.isExpired,
+            usingOfflineCache: true,
+          });
+        }
+      }
       setDemoScenarios(demoRows);
       if (cpiResult.ok) {
         setOfficialCpi(cpiResult.data);
@@ -178,6 +259,33 @@ export function CostCalculatorProvider({ children }) {
     [bundle, rates, effectiveManualRates]
   );
 
+  const scenarios = useMemo(() => computeCostScenarios(calculation), [calculation]);
+  const budgetVariance = useMemo(() => computeBudgetVariance(calculation), [calculation]);
+  const recommendations = useMemo(
+    () =>
+      generateCostRecommendations(calculation, {
+        hasFuelOrTransport: (bundle.transports || []).length > 0,
+        hasHiddenFeeItems: (bundle.expenses || []).some((e) => e.section === 'hidden'),
+      }),
+    [calculation, bundle.transports, bundle.expenses]
+  );
+
+  const cpiAdjustment = useMemo(() => {
+    const series = filterComparableCpiSeries(officialCpi);
+    if (series.length < 2) {
+      return computeInflationAdjustedCost({
+        amount: calculation.grandTotal,
+        fromRecord: null,
+        toRecord: null,
+      });
+    }
+    return computeInflationAdjustedCost({
+      amount: calculation.grandTotal,
+      fromRecord: series[0],
+      toRecord: series[series.length - 1],
+    });
+  }, [officialCpi, calculation.grandTotal]);
+
   const syncCachedTotalIfSaved = useCallback(
     async (nextBundle) => {
       if (!canPersist || !nextBundle?.trip?.id) return;
@@ -227,10 +335,11 @@ export function CostCalculatorProvider({ children }) {
   const startNewDraft = useCallback(
     (currency = 'INR') => {
       clearFeedback();
+      clearLocalCostDraft(currentUserId);
       setBundle(createEmptyTripBundle(currency));
       setActionSuccess('Started a fresh trip draft.');
     },
-    [clearFeedback]
+    [clearFeedback, currentUserId]
   );
 
   const saveTripAndSettings = useCallback(
@@ -583,12 +692,18 @@ export function CostCalculatorProvider({ children }) {
       setBundle,
       savedTrips,
       rates,
+      fxCacheInfo,
+      isOnline,
       demoScenarios,
       officialCpi,
       latestCpiSync,
       cpiError,
       isLoadingCpi,
       calculation,
+      scenarios,
+      budgetVariance,
+      recommendations,
+      cpiAdjustment,
       canPersist,
       isSavedTrip,
       isSupabaseConfigured: config.isSupabaseConfigured,
@@ -620,12 +735,18 @@ export function CostCalculatorProvider({ children }) {
       bundle,
       savedTrips,
       rates,
+      fxCacheInfo,
+      isOnline,
       demoScenarios,
       officialCpi,
       latestCpiSync,
       cpiError,
       isLoadingCpi,
       calculation,
+      scenarios,
+      budgetVariance,
+      recommendations,
+      cpiAdjustment,
       canPersist,
       isSavedTrip,
       isAuthenticated,

@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Car } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Car } from 'lucide-react';
 import { Alert } from '../../../components/ui/Alert';
 import { Badge } from '../../../components/ui/Badge';
+import { Button } from '../../../components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/Card';
 import { Input } from '../../../components/ui/Input';
 import { PageHeader } from '../../../components/ui/PageHeader';
@@ -11,6 +13,10 @@ import { formatCurrency } from '../../cost-calculator/currencies';
 import { SOURCE_TYPE_META, TRANSPORT_TYPES } from '../constants';
 import { useFairPrice } from '../context/FairPriceContext';
 import { estimateTransportFare } from '../utils/pricingEngine';
+import {
+  buildFeature7CalculatorLink,
+  computeNegotiationRange,
+} from '../utils/negotiationHelper';
 
 export function TransportFareEstimatorPage() {
   const { fareRules } = useFairPrice();
@@ -20,7 +26,8 @@ export function TransportFareEstimatorPage() {
     [fareRules]
   );
 
-  const [city, setCity] = useState(cities[0] || '');
+  const [city, setCity] = useState('');
+  const activeCity = cities.includes(city) ? city : cities[0] || '';
   const [transportType, setTransportType] = useState('taxi');
   const [distanceKm, setDistanceKm] = useState('8');
   const [durationMinutes, setDurationMinutes] = useState('25');
@@ -28,10 +35,13 @@ export function TransportFareEstimatorPage() {
   const [isNight, setIsNight] = useState(false);
   const [passengers, setPassengers] = useState('2');
   const [tollsAndFees, setTollsAndFees] = useState('0');
+  const [quotedFare, setQuotedFare] = useState('');
+  const [origin, setOrigin] = useState('');
+  const [destination, setDestination] = useState('');
 
   const activeRule = useMemo(
-    () => fareRules.find((r) => r.city === city && r.transport_type === transportType) || null,
-    [fareRules, city, transportType]
+    () => fareRules.find((r) => r.city === activeCity && r.transport_type === transportType) || null,
+    [fareRules, activeCity, transportType]
   );
 
   const estimate = useMemo(
@@ -47,6 +57,31 @@ export function TransportFareEstimatorPage() {
       }),
     [activeRule, distanceKm, durationMinutes, waitingMinutes, isNight, passengers, tollsAndFees]
   );
+
+  const negotiation = useMemo(
+    () =>
+      estimate.ok
+        ? computeNegotiationRange({
+            estimatedLow: estimate.estimatedLow,
+            estimatedTotal: estimate.estimatedTotal,
+            estimatedHigh: estimate.estimatedHigh,
+            quotedFare: quotedFare ? Number(quotedFare) : null,
+          })
+        : null,
+    [estimate, quotedFare]
+  );
+
+  const feature7Link = estimate.ok
+    ? buildFeature7CalculatorLink({
+        transport_mode: transportType,
+        provider: activeRule?.rule_label || `${activeCity} ${transportType}`,
+        origin: origin || activeCity,
+        destination: destination || activeCity,
+        base_price: estimate.estimatedTotal,
+        currency: estimate.currency,
+        source: 'fair_price_guide',
+      })
+    : null;
 
   return (
     <div className="space-y-6">
@@ -71,7 +106,7 @@ export function TransportFareEstimatorPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Select label="City" value={city} onChange={(e) => setCity(e.target.value)}>
+              <Select label="City" value={activeCity} onChange={(e) => setCity(e.target.value)}>
                 {cities.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -135,6 +170,30 @@ export function TransportFareEstimatorPage() {
                 min="0"
                 value={tollsAndFees}
                 onChange={(e) => setTollsAndFees(e.target.value)}
+              />
+
+              <Input
+                label="Quoted Fare to Compare (Optional)"
+                type="number"
+                step="1"
+                min="0"
+                placeholder="Enter driver quote"
+                value={quotedFare}
+                onChange={(e) => setQuotedFare(e.target.value)}
+              />
+
+              <Input
+                label="Starting Location (Optional)"
+                placeholder="e.g. Airport Terminal 2"
+                value={origin}
+                onChange={(e) => setOrigin(e.target.value)}
+              />
+
+              <Input
+                label="Destination (Optional)"
+                placeholder="e.g. Colaba / City Centre"
+                value={destination}
+                onChange={(e) => setDestination(e.target.value)}
               />
             </div>
 
@@ -217,6 +276,22 @@ export function TransportFareEstimatorPage() {
                   <p className="text-xs font-medium text-brand-700 dark:text-brand-400">
                     Minimum fare floor was applied to the metered subtotal.
                   </p>
+                )}
+
+                {negotiation && (
+                  <Alert
+                    variant={negotiation.overchargeWarning ? 'error' : 'info'}
+                    title={`Negotiation range: ${formatCurrency(negotiation.recommendedMin, estimate.currency)} – ${formatCurrency(negotiation.recommendedMax, estimate.currency)}`}
+                  >
+                    {negotiation.summary}
+                  </Alert>
+                )}
+
+                {feature7Link && (
+                  <Button as={Link} to={feature7Link} variant="secondary" size="sm" className="w-full sm:w-auto">
+                    Add to True Cost Calculator (Feature #7)
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
                 )}
 
                 <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">

@@ -78,21 +78,26 @@ export async function createTravelIncident(session, input, { runtimeConfig } = {
   }
 
   // Always force initial status = 'submitted'; DB trigger also enforces ownership & status.
+  const body = {
+    trip_id: input.trip_id || input.tripId || null,
+    category: input.category,
+    title: String(input.title).trim(),
+    description: String(input.description).trim(),
+    country: String(input.country).trim(),
+    city: String(input.city || '').trim(),
+    incident_date: input.incident_date || input.incidentDate,
+    severity: input.severity || 'medium',
+    preferred_contact_method: input.preferred_contact_method || input.preferredContactMethod || 'email',
+    status: 'submitted',
+    attachment_document_id: input.attachment_document_id || null,
+  };
+  if (input.client_request_id) {
+    body.client_request_id = String(input.client_request_id).trim();
+  }
+
   const rows = await supabaseRestRequest('travel_incidents', {
     method: 'POST',
-    body: {
-      trip_id: input.trip_id || input.tripId || null,
-      category: input.category,
-      title: String(input.title).trim(),
-      description: String(input.description).trim(),
-      country: String(input.country).trim(),
-      city: String(input.city || '').trim(),
-      incident_date: input.incident_date || input.incidentDate,
-      severity: input.severity || 'medium',
-      preferred_contact_method: input.preferred_contact_method || input.preferredContactMethod || 'email',
-      status: 'submitted',
-      attachment_document_id: input.attachment_document_id || null,
-    },
+    body,
     session,
     prefer: 'return=representation',
     runtimeConfig,
@@ -279,6 +284,101 @@ export async function deleteTravelDocument(
   await supabaseRestRequest('travel_documents', {
     method: 'DELETE',
     query: { id: `eq.${docRecord.id}` },
+    session,
+    prefer: 'return=minimal',
+    runtimeConfig,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Incident Activity History (Append-Only Audit Trail)
+// ---------------------------------------------------------------------------
+
+export async function listIncidentActivity(session, incidentId, { signal, runtimeConfig } = {}) {
+  const rows = await supabaseRestRequest('travel_incident_activity', {
+    method: 'GET',
+    query: {
+      select: '*',
+      incident_id: `eq.${incidentId}`,
+      order: 'created_at.desc',
+    },
+    session,
+    signal,
+    runtimeConfig,
+  });
+  return Array.isArray(rows) ? rows : [];
+}
+
+export async function appendIncidentActivity(session, incidentId, { action, summary }, { runtimeConfig } = {}) {
+  const rows = await supabaseRestRequest('travel_incident_activity', {
+    method: 'POST',
+    body: {
+      incident_id: incidentId,
+      action: action || 'note_added',
+      summary: String(summary || '').trim().slice(0, 500),
+    },
+    session,
+    prefer: 'return=representation',
+    runtimeConfig,
+  });
+  return Array.isArray(rows) ? rows[0] : rows;
+}
+
+// ---------------------------------------------------------------------------
+// Personal Emergency Contacts (Private Owner-Scoped Sync)
+// ---------------------------------------------------------------------------
+
+export async function listPersonalContactsRemote(session, { signal, runtimeConfig } = {}) {
+  const rows = await supabaseRestRequest('user_emergency_contacts', {
+    method: 'GET',
+    query: { select: '*', order: 'is_primary.desc,name.asc' },
+    session,
+    signal,
+    runtimeConfig,
+  });
+  return Array.isArray(rows) ? rows : [];
+}
+
+export async function createPersonalContactRemote(session, contact, { runtimeConfig } = {}) {
+  const rows = await supabaseRestRequest('user_emergency_contacts', {
+    method: 'POST',
+    body: {
+      name: String(contact.name || '').trim(),
+      relationship: String(contact.relationship || '').trim(),
+      phone_number: String(contact.phone_number || '').trim(),
+      notes: String(contact.notes || '').trim(),
+      is_primary: Boolean(contact.is_primary),
+    },
+    session,
+    prefer: 'return=representation',
+    runtimeConfig,
+  });
+  return Array.isArray(rows) ? rows[0] : rows;
+}
+
+export async function updatePersonalContactRemote(session, contactId, patch, { runtimeConfig } = {}) {
+  const body = {};
+  if (patch.name !== undefined) body.name = String(patch.name).trim();
+  if (patch.relationship !== undefined) body.relationship = String(patch.relationship).trim();
+  if (patch.phone_number !== undefined) body.phone_number = String(patch.phone_number).trim();
+  if (patch.notes !== undefined) body.notes = String(patch.notes).trim();
+  if (patch.is_primary !== undefined) body.is_primary = Boolean(patch.is_primary);
+
+  const rows = await supabaseRestRequest('user_emergency_contacts', {
+    method: 'PATCH',
+    query: { id: `eq.${contactId}` },
+    body,
+    session,
+    prefer: 'return=representation',
+    runtimeConfig,
+  });
+  return Array.isArray(rows) ? rows[0] : rows;
+}
+
+export async function deletePersonalContactRemote(session, contactId, { runtimeConfig } = {}) {
+  await supabaseRestRequest('user_emergency_contacts', {
+    method: 'DELETE',
+    query: { id: `eq.${contactId}` },
     session,
     prefer: 'return=minimal',
     runtimeConfig,

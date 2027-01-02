@@ -1,4 +1,6 @@
+import { Suspense, lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
+import { Spinner } from '../components/ui/Spinner';
 import { PublicLayout } from '../components/layout/PublicLayout';
 import { AppLayout } from '../components/layout/AppLayout';
 import { LandingPage } from '../pages/LandingPage';
@@ -40,6 +42,54 @@ import { EmergencyContactsPage } from '../features/help-desk/pages/EmergencyCont
 import { IncidentReportPage } from '../features/help-desk/pages/IncidentReportPage';
 import { IncidentDetailsPage } from '../features/help-desk/pages/IncidentDetailsPage';
 import { DocumentVaultPage } from '../features/help-desk/pages/DocumentVaultPage';
+import { CostCalculatorProvider } from '../features/cost-calculator/context/CostCalculatorContext';
+import { CostCalculatorShell } from '../features/cost-calculator/components/CostCalculatorShell';
+
+const CostCalculatorOverviewPage = lazy(() =>
+  import('../features/cost-calculator/pages/CostCalculatorOverviewPage').then((m) => ({
+    default: m.CostCalculatorOverviewPage,
+  }))
+);
+const TripConfigurationPage = lazy(() =>
+  import('../features/cost-calculator/pages/TripConfigurationPage').then((m) => ({
+    default: m.TripConfigurationPage,
+  }))
+);
+const CalculatorExpensesPage = lazy(() =>
+  import('../features/cost-calculator/pages/CalculatorExpensesPage').then((m) => ({
+    default: m.CalculatorExpensesPage,
+  }))
+);
+const BudgetAnalyticsPage = lazy(() =>
+  import('../features/cost-calculator/pages/BudgetAnalyticsPage').then((m) => ({
+    default: m.BudgetAnalyticsPage,
+  }))
+);
+const SavedTripsPage = lazy(() =>
+  import('../features/cost-calculator/pages/SavedTripsPage').then((m) => ({
+    default: m.SavedTripsPage,
+  }))
+);
+const CostReportsPage = lazy(() =>
+  import('../features/cost-calculator/pages/CostReportsPage').then((m) => ({
+    default: m.CostReportsPage,
+  }))
+);
+
+function Feature7RouteFallback() {
+  return (
+    <div className="flex min-h-[200px] items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
+      <Spinner size="md" />
+      <span className="text-sm text-slate-600 dark:text-slate-400">
+        Loading True Cost Calculator...
+      </span>
+    </div>
+  );
+}
+
+function withFeature7Suspense(element) {
+  return <Suspense fallback={<Feature7RouteFallback />}>{element}</Suspense>;
+}
 
 export const router = createBrowserRouter([
   {
@@ -111,6 +161,22 @@ export const router = createBrowserRouter([
           { path: 'report', element: <IncidentReportPage /> },
           { path: 'incidents/:incidentId', element: <IncidentDetailsPage /> },
           { path: 'documents', element: <DocumentVaultPage /> },
+        ],
+      },
+      {
+        path: '/modules/true-cost-calculator',
+        element: (
+          <CostCalculatorProvider>
+            <CostCalculatorShell />
+          </CostCalculatorProvider>
+        ),
+        children: [
+          { index: true, element: withFeature7Suspense(<CostCalculatorOverviewPage />) },
+          { path: 'configure', element: withFeature7Suspense(<TripConfigurationPage />) },
+          { path: 'calculator', element: withFeature7Suspense(<CalculatorExpensesPage />) },
+          { path: 'analytics', element: withFeature7Suspense(<BudgetAnalyticsPage />) },
+          { path: 'trips', element: withFeature7Suspense(<SavedTripsPage />) },
+          { path: 'reports', element: withFeature7Suspense(<CostReportsPage />) },
         ],
       },
       { path: '/modules/:slug', element: <ModulePlaceholderPage /> },

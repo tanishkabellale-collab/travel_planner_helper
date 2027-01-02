@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { PhoneCall, ShieldAlert } from 'lucide-react';
+import { Button } from '../../../components/ui/Button';
 import { PageHeader } from '../../../components/ui/PageHeader';
 import { Badge } from '../../../components/ui/Badge';
 import { Alert } from '../../../components/ui/Alert';
@@ -71,6 +73,12 @@ export function EmergencyPhraseModePage() {
         }
         title="Emergency & Critical Assistance"
         description="Immediate phrases for medical assistance, accidents, lost passports, police help, lost belongings, and emergency accommodation."
+        actions={
+          <Button as={Link} to="/modules/travel-help-desk" variant="danger" size="sm">
+            <PhoneCall className="h-4 w-4" aria-hidden="true" />
+            Open Help Now / SOS
+          </Button>
+        }
       />
 
       <Alert variant="warning" title="Verification notice">

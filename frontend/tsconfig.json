@@ -18,6 +18,10 @@
     "noEmit": true
   },
   "include": [
-    "src/features/trip-planner/utils/**/*.ts"
+    "src/features/trip-planner/utils/**/*.ts",
+    "src/features/help-desk/utils/**/*.ts",
+    "src/features/cost-calculator/utils/**/*.ts",
+    "src/features/fair-price/utils/**/*.ts",
+    "src/features/phrasebook/utils/**/*.ts"
   ]
 }

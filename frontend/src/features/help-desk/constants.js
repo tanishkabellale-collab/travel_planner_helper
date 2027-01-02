@@ -6,12 +6,15 @@ export const HELP_DESK_NAV_ITEMS = Object.freeze([
 ]);
 
 export const EMERGENCY_CATEGORIES = Object.freeze([
-  { value: 'police', label: 'Police' },
+  { value: 'police', label: 'Police & ERSS' },
   { value: 'ambulance', label: 'Ambulance & Medical' },
   { value: 'fire', label: 'Fire Services' },
+  { value: 'womens_safety', label: "Women's Safety" },
+  { value: 'cybercrime', label: 'Cybercrime & Fraud' },
+  { value: 'tourist_assistance', label: 'Tourist Assistance' },
+  { value: 'railway_assistance', label: 'Railway Assistance' },
   { value: 'tourist_police', label: 'Tourist Police' },
   { value: 'embassy_consular', label: 'Embassy & Consular' },
-  { value: 'womens_safety', label: "Women's Safety" },
   { value: 'government_assistance', label: 'Government Travel Assistance' },
 ]);
 

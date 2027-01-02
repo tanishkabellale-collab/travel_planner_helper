@@ -19,7 +19,8 @@ function currencyCode(item) {
 
 export function TripConfigurationPage() {
   const navigate = useNavigate();
-  const { bundle, setBundle, saveTripAndSettings, loading } = useCostCalculator();
+  const { bundle, setBundle, saveTripAndSettings, isLoadingInitial } = useCostCalculator();
+  const loading = isLoadingInitial;
 
   const [trip, setTrip] = useState(bundle.trip);
   const [settings, setSettings] = useState(bundle.budgetSettings);

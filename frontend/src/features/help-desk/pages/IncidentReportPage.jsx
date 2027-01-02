@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Send, ShieldAlert } from 'lucide-react';
+import { ArrowRight, Clock, Send, ShieldAlert } from 'lucide-react';
 import { Alert } from '../../../components/ui/Alert';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
@@ -14,7 +14,17 @@ import { getEscalationGuidance, validateIncidentForm } from '../utils/helpDeskUt
 
 export function IncidentReportPage() {
   const navigate = useNavigate();
-  const { trips, documents, canPersist, isMutating, submitIncident } = useHelpDesk();
+  const {
+    trips,
+    documents,
+    queuedCases,
+    canPersist,
+    isAuthenticated,
+    isSupabaseConfigured,
+    isOnline,
+    isMutating,
+    submitIncident,
+  } = useHelpDesk();
 
   const [form, setForm] = useState({
     category: 'lost_passport',
@@ -35,6 +45,9 @@ export function IncidentReportPage() {
     [form.category, form.severity]
   );
 
+  const canQueueOffline = !canPersist && (!isSupabaseConfigured || isAuthenticated);
+  const pendingItems = queuedCases.filter((c) => c.sync_status !== 'synced');
+
   async function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = validateIncidentForm(form);
@@ -45,8 +58,15 @@ export function IncidentReportPage() {
 
     setErrors({});
     try {
-      const created = await submitIncident(form);
-      navigate(`/modules/travel-help-desk/incidents/${created.id}`);
+      const result = await submitIncident(form);
+      if (result?.queued) {
+        setForm((f) => ({ ...f, title: '', description: '' }));
+        return;
+      }
+      const id = result?.incident?.id || result?.id;
+      if (id) {
+        navigate(`/modules/travel-help-desk/incidents/${id}`);
+      }
     } catch {
       // Error surfaced via HelpDeskShell.
     }
@@ -55,26 +75,34 @@ export function IncidentReportPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        badge={<Badge variant="warning">Incident Log</Badge>}
+        badge={<Badge variant={isOnline ? 'warning' : 'danger'}>{isOnline ? 'Support Case' : 'Offline Queue Mode'}</Badge>}
         title="Report an Incident & Escalation Assistant"
-        description="Log a travel issue in your private account and follow deterministic rule-based next steps."
+        description="Log a non-emergency travel issue with rule-based next steps. When offline, cases are queued locally with idempotency keys until reconnection."
       />
 
-      {!canPersist && (
-        <Alert variant="warning" title="Sign in required to save incident logs">
-          You can review the rule-based escalation guidance below right now. Saving an incident record requires Supabase configuration and an authenticated session.{' '}
+      {isSupabaseConfigured && !isAuthenticated && (
+        <Alert variant="warning" title="Sign in required to save support cases">
+          You can review escalation guidance and call emergency numbers (112, 181, 1930, 1363, 139) right now without signing in. Saving a private support case requires signing in.{' '}
           <Link to="/login" className="font-semibold underline">
             Sign in
           </Link>
         </Alert>
       )}
 
+      {!isOnline && canQueueOffline && (
+        <Alert variant="warning" title="Offline queue active">
+          This case will be saved locally as <strong>PENDING SYNC</strong> — it will <strong>not</strong> be sent to the server until you reconnect online. For urgent emergencies, call <strong>112</strong> directly.
+        </Alert>
+      )}
+
       <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
         <Card>
           <CardHeader>
-            <CardTitle>Incident Details</CardTitle>
+            <CardTitle>Support Case Details</CardTitle>
             <CardDescription>
-              Stored privately in your account with initial status <strong>submitted</strong>.
+              {canPersist
+                ? <>Stored privately in Supabase with initial status <strong>submitted</strong>.</>
+                : <>Queued locally with status <strong>pending sync</strong> until server confirmation.</>}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -211,55 +239,102 @@ export function IncidentReportPage() {
                 </Select>
               )}
 
-              <Button type="submit" isLoading={isMutating} disabled={!canPersist}>
-                <Send className="h-4 w-4" aria-hidden="true" />
-                Save Incident Log
+              <Button
+                type="submit"
+                isLoading={isMutating}
+                disabled={!canPersist && !canQueueOffline}
+                className="min-h-[44px]"
+              >
+                {canPersist ? (
+                  <>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    Submit Support Case
+                  </>
+                ) : (
+                  <>
+                    <Clock className="h-4 w-4" aria-hidden="true" />
+                    Queue Locally (Pending Sync)
+                  </>
+                )}
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Rule-Based Escalation Assistant */}
-        <Card className="h-fit">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2">
-                <ShieldAlert className="h-5 w-5 text-brand-700 dark:text-brand-400" aria-hidden="true" />
-                Escalation Guidance
-              </CardTitle>
-              <Badge variant={guidance.isUrgent ? 'danger' : 'brand'}>
-                {guidance.isUrgent ? 'Urgent' : 'Rule-based'}
-              </Badge>
-            </div>
-            <CardDescription>
-              Structured recommended steps for your selected category and severity.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Alert variant={guidance.isUrgent ? 'error' : 'info'}>
-              {guidance.disclaimer}
-            </Alert>
+        {/* Rule-Based Escalation Assistant + Pending Queue */}
+        <div className="space-y-6">
+          <Card className="h-fit">
+            <CardHeader>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2">
+                  <ShieldAlert className="h-5 w-5 text-brand-700 dark:text-brand-400" aria-hidden="true" />
+                  Escalation Guidance
+                </CardTitle>
+                <Badge variant={guidance.isUrgent ? 'danger' : 'brand'}>
+                  {guidance.isUrgent ? 'Urgent' : 'Rule-based'}
+                </Badge>
+              </div>
+              <CardDescription>
+                Structured recommended steps for your selected category and severity.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Alert variant={guidance.isUrgent ? 'error' : 'info'}>
+                {guidance.disclaimer}
+              </Alert>
 
-            <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-300">
-              {guidance.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+              <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-300">
+                {guidance.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
 
-            <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-              {guidance.links.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-brand-700 hover:bg-slate-50 dark:border-slate-800 dark:text-brand-400 dark:hover:bg-slate-800"
-                >
-                  <span>{link.label}</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+              <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                {guidance.links.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-brand-700 hover:bg-slate-50 dark:border-slate-800 dark:text-brand-400 dark:hover:bg-slate-800"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {pendingItems.length > 0 && (
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Pending Offline Queue ({pendingItems.length})</CardTitle>
+                <CardDescription>
+                  Waiting for connectivity and server confirmation.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {pendingItems.map((item) => (
+                  <div
+                    key={item.client_request_id}
+                    className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs dark:border-amber-900/60 dark:bg-amber-950/25"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100">
+                        {item.payload.title}
+                      </span>
+                      <Badge variant={item.sync_status === 'failed' ? 'danger' : 'warning'}>
+                        {item.sync_status}
+                      </Badge>
+                    </div>
+                    {item.last_error && (
+                      <p className="mt-1 text-rose-600">{item.last_error}</p>
+                    )}
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </div>
     </div>
   );

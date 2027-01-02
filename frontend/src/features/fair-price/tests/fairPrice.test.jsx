@@ -6,6 +6,7 @@ import { FairPriceProvider } from '../context/FairPriceContext';
 import { FairPriceOverviewPage } from '../pages/FairPriceOverviewPage';
 import { ScamIntelligencePage } from '../pages/ScamIntelligencePage';
 import { CommunityReportsPage } from '../pages/CommunityReportsPage';
+import { TransportFareEstimatorPage } from '../pages/TransportFareEstimatorPage';
 import { DEMO_BENCHMARKS, DEMO_FARE_RULES, DEMO_SCAM_GUIDES } from '../constants';
 import {
   assessFairPrice,
@@ -14,6 +15,12 @@ import {
   filterBenchmarks,
   filterScamGuides,
 } from '../utils/pricingEngine';
+import { analyzeScamRisk, classifyRiskLevel } from '../utils/scamRiskDetector';
+import { computeScamAnalytics } from '../utils/scamAnalytics';
+import {
+  buildFeature7CalculatorLink,
+  computeNegotiationRange,
+} from '../utils/negotiationHelper';
 import { buildReportFingerprint, validateCommunityReport } from '../utils/validators';
 import { submitCommunityPriceReport } from '../services/fairPriceService';
 
@@ -266,5 +273,98 @@ describe('Feature 8 – UI Pages', () => {
     wrap(<CommunityReportsPage />);
     expect(await screen.findByText(/Moderation safeguard/i)).toBeInTheDocument();
     expect(await screen.findByText(/Sign in required/i)).toBeInTheDocument();
+  });
+
+  it('renders Scam Risk Checker and computes critical risk for multi-signal fraud description', async () => {
+    wrap(<ScamIntelligencePage />);
+    expect(await screen.findByText(/Interactive Scam Risk Checker/i)).toBeInTheDocument();
+    expect(screen.getByText(/Sample size & confidence limitation/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Situation Description/i), {
+      target: { value: 'Driver says broken meter, locked doors, pay now and scan QR code' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Assess Scam Risk/i }));
+    expect(await screen.findByText(/Risk Score: 96\/100/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/critical risk/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('link', { name: /Open Help Now \/ SOS/i })).toHaveAttribute('href', '/modules/travel-help-desk');
+  });
+
+  it('renders negotiation range and Feature #7 True Cost Calculator handoff link', async () => {
+    wrap(<TransportFareEstimatorPage />);
+    expect(await screen.findByText(/Negotiation range:/i)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Quoted Fare to Compare/i), { target: { value: '900' } });
+    expect(await screen.findByText(/exceeds the upper reasonable bound/i)).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /Add to True Cost Calculator/i });
+    expect(link.getAttribute('href')).toContain('/modules/true-cost-calculator/calculator?from=fair-price');
+  });
+});
+
+describe('Feature 8 – Scam Risk Detector, Analytics & Negotiation Engine', () => {
+  it('classifies scam risk levels accurately across 0–100 score bands', () => {
+    expect(classifyRiskLevel(10)).toBe('low');
+    expect(classifyRiskLevel(25)).toBe('medium');
+    expect(classifyRiskLevel(50)).toBe('high');
+    expect(classifyRiskLevel(80)).toBe('critical');
+
+    const benign = analyzeScamRisk({ description: 'Official prepaid counter with printed receipt' });
+    expect(benign.level).toBe('low');
+    expect(benign.disclaimer).toMatch(/not legal advice/i);
+
+    const highRisk = analyzeScamRisk({
+      description: 'Driver insists broken meter, detour to gem shop, scan QR code',
+      quotedPrice: 1200,
+      expectedTypicalPrice: 400,
+      approachedByStranger: true,
+      pressureToPayNow: true,
+    });
+    expect(highRisk.score).toBe(100);
+    expect(highRisk.level).toBe('critical');
+    expect(highRisk.matchedSignals.length).toBeGreaterThanOrEqual(4);
+    expect(highRisk.immediateActions.some((a) => a.includes('1930'))).toBe(true);
+
+    const escrowDiscount = analyzeScamRisk({
+      description: 'Booking via official hotel app',
+      paymentMethod: 'platform_escrow',
+    });
+    expect(escrowDiscount.score).toBe(0);
+  });
+
+  it('computes honest scam analytics with sample-size and demo limitations', () => {
+    const empty = computeScamAnalytics([], []);
+    expect(empty.totalAdvisories).toBe(0);
+    expect(empty.confidenceNotice).toMatch(/sample size is zero/i);
+
+    const summary = computeScamAnalytics(DEMO_SCAM_GUIDES, [
+      { category: 'taxi_overcharging', moderation_status: 'awaiting_review' },
+    ]);
+    expect(summary.totalAdvisories).toBe(DEMO_SCAM_GUIDES.length);
+    expect(summary.demoCount).toBe(DEMO_SCAM_GUIDES.length);
+    expect(summary.communityUnverifiedCount).toBe(1);
+    expect(summary.confidenceNotice).toMatch(/Low statistical confidence/i);
+  });
+
+  it('computes negotiation range and builds safe Feature #7 calculator handoff URL', () => {
+    const neg = computeNegotiationRange({
+      estimatedLow: 120,
+      estimatedTotal: 150,
+      estimatedHigh: 180,
+      quotedFare: 250,
+    });
+    expect(neg.overchargeWarning).toBe(true);
+    expect(neg.recommendedMin).toBe(120);
+    expect(neg.recommendedMax).toBe(157.5);
+    expect(neg.quotedDifferencePct).toBeCloseTo(66.7, 1);
+
+    const url = buildFeature7CalculatorLink({
+      transport_mode: 'taxi',
+      provider: 'Airport Taxi',
+      origin: 'T2',
+      destination: 'Colaba',
+      base_price: 450.555,
+      currency: 'inr',
+      source: 'fair_price_guide',
+    });
+    expect(url).toContain('/modules/true-cost-calculator/calculator?');
+    expect(url).toContain('amount=450.56');
+    expect(url).toContain('currency=INR');
   });
 });

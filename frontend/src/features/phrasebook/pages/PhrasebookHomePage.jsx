@@ -12,6 +12,7 @@ import { PhrasebookShell } from '../components/PhrasebookShell';
 import { PhraseItemCard } from '../components/PhraseItemCard';
 import { PhraseSkeletonGrid } from '../components/PhraseSkeletonGrid';
 import { ShowLocalModal } from '../components/ShowLocalModal';
+import { TranslationWorkspaceCard } from '../components/TranslationWorkspaceCard';
 import { TRAVEL_CONTEXTS } from '../constants';
 import { fetchPhrases } from '../api';
 import { listLocalRecent } from '../offline/indexedDb';
@@ -94,6 +95,9 @@ export function PhrasebookHomePage() {
           {state.speechNotice}
         </Alert>
       )}
+
+      {/* Provider-independent Multilingual Translation Workspace */}
+      <TranslationWorkspaceCard defaultTargetLang={state.selectedLanguage || 'hi'} />
 
       {/* Context-Aware Suggestions */}
       <section aria-labelledby="context-heading" className="space-y-4">

@@ -1,0 +1,32 @@
+{
+  "name": "Safar Go — Traveler Helper Platform",
+  "short_name": "Safar Go",
+  "description": "Offline-ready emergency SOS numbers, trip planning, fair prices, true cost calculator, and travel phrasebook.",
+  "start_url": "/modules/travel-help-desk",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Help Now / Emergency SOS",
+      "short_name": "SOS",
+      "url": "/modules/travel-help-desk",
+      "description": "Open verified emergency numbers and safety assistance offline."
+    },
+    {
+      "name": "Emergency Contacts",
+      "short_name": "Contacts",
+      "url": "/modules/travel-help-desk/emergency-contacts",
+      "description": "View official helplines and personal emergency contacts."
+    }
+  ]
+}

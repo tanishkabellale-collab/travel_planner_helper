@@ -1,4 +1,28 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import {
+  ESSENTIAL_EMERGENCY_PHRASES,
+  SUPPORTED_LANGUAGES,
+  getLanguageMeta,
+} from './utils/languageConfig';
+import {
+  appendTranslationHistory,
+  createBhashiniProxyProvider,
+  getTranslationHistoryKey,
+  readTranslationHistory,
+  recommendPhrasesForContext,
+  unconfiguredTranslationProvider,
+  validateTranslationRequest,
+} from './utils/translationEngine';
+import {
+  detectSpeechCapabilities,
+  findBestVoiceForLanguage,
+} from './utils/speechCapabilities';
+import {
+  unconfiguredOcrProvider,
+  validateOcrImageFile,
+} from './utils/ocrAdapter';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, RouterProvider, createMemoryRouter } from 'react-router-dom';
 import { PhraseItemCard } from './components/PhraseItemCard';
@@ -342,5 +366,115 @@ describe('Feature 9 – Smart Travel Phrasebook Frontend', () => {
       });
       unmount();
     }
+  });
+});
+
+describe('Feature 9 – Multilingual Engine, Bhashini Adapter, Speech, OCR & Emergency', () => {
+  it('configures all 15 required languages (10 Indian + 5 international) with RTL metadata', () => {
+    const codes = SUPPORTED_LANGUAGES.map((l) => l.code);
+    for (const required of ['en', 'hi', 'mr', 'bn', 'gu', 'ta', 'te', 'kn', 'ml', 'pa', 'ja', 'fr', 'es', 'de', 'ar']) {
+      expect(codes).toContain(required);
+    }
+    expect(SUPPORTED_LANGUAGES.filter((l) => l.region === 'indian')).toHaveLength(10);
+    expect(SUPPORTED_LANGUAGES.filter((l) => l.region === 'international')).toHaveLength(5);
+    expect(getLanguageMeta('ar')?.direction).toBe('rtl');
+    expect(getLanguageMeta('hi')?.native_name).toBe('हिन्दी');
+    expect(ESSENTIAL_EMERGENCY_PHRASES.length).toBeGreaterThanOrEqual(7);
+  });
+
+  it('validates translation requests and handles unconfigured, 503, 429, timeout, and ok Bhashini proxy responses', async () => {
+    expect(validateTranslationRequest({ text: '', sourceLang: 'en', targetLang: 'hi' })).toBeTruthy();
+    expect(validateTranslationRequest({ text: 'Hello', sourceLang: 'en', targetLang: 'en' })).toBeTruthy();
+    expect(validateTranslationRequest({ text: 'Hello', sourceLang: 'en', targetLang: 'zz' })).toBeTruthy();
+
+    const unconf = await unconfiguredTranslationProvider.translate({
+      text: 'Help',
+      sourceLang: 'en',
+      targetLang: 'hi',
+    });
+    expect(unconf.ok).toBe(false);
+    expect(unconf.status).toBe('unconfigured');
+
+    const proxy = createBhashiniProxyProvider({
+      endpointUrl: 'https://example.supabase.co/functions/v1/bhashini-translate',
+      retries: 0,
+    });
+
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ translated_text: 'मदद', transliteration: 'madad' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+      .mockResolvedValueOnce(new Response('', { status: 429 }))
+      .mockResolvedValueOnce(new Response('', { status: 503 }))
+      .mockRejectedValueOnce(Object.assign(new Error('Aborted'), { name: 'AbortError' }));
+
+    const okRes = await proxy.translate({ text: 'Help', sourceLang: 'en', targetLang: 'hi' });
+    expect(okRes.ok).toBe(true);
+    expect(okRes.source).toBe('live_bhashini');
+    expect(okRes.translatedText).toBe('मदद');
+
+    expect((await proxy.translate({ text: 'Help', sourceLang: 'en', targetLang: 'hi' })).status).toBe('rate_limited');
+    expect((await proxy.translate({ text: 'Help', sourceLang: 'en', targetLang: 'hi' })).status).toBe('unconfigured');
+    expect((await proxy.translate({ text: 'Help', sourceLang: 'en', targetLang: 'hi' })).status).toBe('timeout');
+  });
+
+  it('isolates translation history by userId and ranks explainable contextual recommendations', () => {
+    expect(getTranslationHistoryKey('u1')).not.toBe(getTranslationHistoryKey('u2'));
+    appendTranslationHistory(
+      {
+        sourceLang: 'en',
+        targetLang: 'hi',
+        sourceText: 'Where is the station?',
+        translatedText: 'स्टेशन कहाँ है?',
+        transliteration: 'station kahan hai?',
+        context: 'transport',
+        source: 'curated_offline',
+      },
+      'u1'
+    );
+    expect(readTranslationHistory('u1')).toHaveLength(1);
+    expect(readTranslationHistory('u2')).toHaveLength(0);
+
+    const recs = recommendPhrasesForContext(
+      [
+        { id: '1', context_tags: ['airport'], category_slug: 'transport' },
+        { id: '2', context_tags: ['restaurant'], category_slug: 'food' },
+      ],
+      'airport'
+    );
+    expect(recs).toHaveLength(1);
+    expect(recs[0].reason).toContain('airport');
+  });
+
+  it('detects speech capabilities, matches language voices, and validates OCR honesty', async () => {
+    const caps = detectSpeechCapabilities();
+    expect(typeof caps.ttsSupported).toBe('boolean');
+    expect(typeof caps.sttSupported).toBe('boolean');
+
+    const voice = findBestVoiceForLanguage(
+      [{ lang: 'en-US', name: 'English' }, { lang: 'hi-IN', name: 'Hindi' }],
+      'hi-IN'
+    );
+    expect(voice?.lang).toBe('hi-IN');
+    expect(findBestVoiceForLanguage([{ lang: 'en-US' }], 'ja-JP')).toBeNull();
+
+    expect(validateOcrImageFile({ type: 'application/pdf', size: 1000 })).toBeTruthy();
+    expect(validateOcrImageFile({ type: 'image/png', size: 10 * 1024 * 1024 })).toBeTruthy();
+    expect(validateOcrImageFile({ type: 'image/jpeg', size: 5000 })).toBeNull();
+
+    const ocrRes = await unconfiguredOcrProvider.extractText({ type: 'image/jpeg', size: 2048 });
+    expect(ocrRes.ok).toBe(false);
+    expect(ocrRes.status).toBe('unconfigured');
+
+    const fnSource = readFileSync(
+      resolve(process.cwd(), '../supabase/functions/bhashini-translate/index.ts'),
+      'utf8'
+    );
+    expect(fnSource).toContain("Deno.env.get('BHASHINI_API_KEY')");
+    expect(fnSource).toContain('BHASHINI_UNCONFIGURED');
+    expect(fnSource).not.toMatch(/VITE_.*KEY/);
   });
 });

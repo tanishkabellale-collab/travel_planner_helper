@@ -5,9 +5,28 @@ import App from './app/App';
 
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Service worker registration is progressive; ignore if blocked.
-    });
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .then((registration) => {
+        registration.addEventListener('updatefound', () => {
+          const worker = registration.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+              window.dispatchEvent(
+                new CustomEvent('safargo:sw-update-available', { detail: { registration } })
+              );
+            }
+          });
+        });
+      })
+      .catch((err) => {
+        window.dispatchEvent(
+          new CustomEvent('safargo:sw-error', {
+            detail: { message: err instanceof Error ? err.message : 'Service worker registration failed.' },
+          })
+        );
+      });
   });
 }
 

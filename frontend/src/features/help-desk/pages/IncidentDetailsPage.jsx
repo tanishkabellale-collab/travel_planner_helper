@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, History } from 'lucide-react';
 import { Alert } from '../../../components/ui/Alert';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
@@ -13,10 +13,23 @@ import { getEscalationGuidance } from '../utils/helpDeskUtils';
 
 export function IncidentDetailsPage() {
   const { incidentId } = useParams();
-  const { incidents, isMutating, appendIncidentUpdate } = useHelpDesk();
+  const {
+    incidents,
+    activityByIncident,
+    isMutating,
+    loadIncidentActivity,
+    appendIncidentUpdate,
+  } = useHelpDesk();
   const incident = incidents.find((i) => i.id === incidentId);
+  const activity = activityByIncident[incidentId] || [];
 
   const [updateNote, setUpdateNote] = useState(incident?.additional_updates || '');
+
+  useEffect(() => {
+    if (incidentId) {
+      loadIncidentActivity(incidentId);
+    }
+  }, [incidentId, loadIncidentActivity]);
 
   if (!incident) {
     return (
@@ -25,7 +38,7 @@ export function IncidentDetailsPage() {
         description="This incident may not exist or belongs to another account."
         action={
           <Button as={Link} to="/modules/travel-help-desk">
-            Back to Help Desk
+            Back to Help Now
           </Button>
         }
       />
@@ -50,7 +63,7 @@ export function IncidentDetailsPage() {
           <div className="flex flex-wrap gap-2">
             <Button as={Link} to="/modules/travel-help-desk" variant="secondary" size="sm">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Help Desk
+              Help Now
             </Button>
             {incident.status !== 'closed' && (
               <Button
@@ -99,6 +112,39 @@ export function IncidentDetailsPage() {
                   Save Updates
                 </Button>
               </form>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <History className="h-4 w-4 text-brand-700 dark:text-brand-400" aria-hidden="true" />
+                Case Activity History
+              </CardTitle>
+              <CardDescription>Append-only audit trail recorded in Supabase.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {activity.length === 0 ? (
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  No activity entries recorded yet.
+                </p>
+              ) : (
+                <ul className="space-y-2 text-xs">
+                  {activity.map((entry) => (
+                    <li
+                      key={entry.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60"
+                    >
+                      <span className="font-medium text-slate-800 dark:text-slate-200">
+                        {entry.summary}
+                      </span>
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {new Date(entry.created_at).toLocaleString()}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </CardContent>
           </Card>
         </div>
